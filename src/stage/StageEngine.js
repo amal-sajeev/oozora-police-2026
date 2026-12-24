@@ -1,0 +1,515 @@
+import { clamp01, ease, lerpPose, makePose } from "./easings.js";
+
+export const DESIGN_W = 1440;
+export const DESIGN_H = 860;
+export const NARROW_BREAKPOINT = 960;
+
+export const ROUTES = [
+  { id: "hq", key: "1", num: "01", en: "HQ OVERVIEW", ja: "捜査本部", poster: "OOZORA HQ", vertical: "大空警察 2026 ─ 本部" },
+  { id: "evidence", key: "2", num: "02", en: "EVIDENCE", ja: "証拠映像室", poster: "EVIDENCE", vertical: "証拠映像 ─ クリップ" },
+  { id: "suspects", key: "3", num: "03", en: "SUSPECTS", ja: "容疑者一覧", poster: "SUSPECTS", vertical: "容疑者 ─ 調書一覧" },
+  { id: "stats", key: "4", num: "04", en: "CRIME STATS", ja: "統計分析", poster: "INDICTMENT", vertical: "罪状分析 ─ 統計資料" },
+  { id: "archive", key: "5", num: "05", en: "ARCHIVE", ja: "全通報調書", poster: "CASE FILES", vertical: "市民通報 ─ アーカイブ" },
+];
+
+export const ROUTE_CAMERA = {
+  hq: { cx: 740, cy: 430, scale: 1, rx: 0, ry: 0, rz: 0 },
+  evidence: { cx: 750, cy: 425, scale: 1.0, rx: 0.5, ry: -1.1, rz: 0 },
+  suspects: { cx: 760, cy: 435, scale: 1.0, rx: 0.2, ry: 0.9, rz: 0 },
+  stats: { cx: 740, cy: 425, scale: 1.0, rx: -0.6, ry: -0.6, rz: 0 },
+  archive: { cx: 745, cy: 430, scale: 1.0, rx: 0.3, ry: 0.5, rz: 0 },
+};
+
+/**
+ * Computes responsive scale mapping the 1440x860 virtual stage to fit inside the viewport.
+ */
+export function computeDesignViewport(vw, vh) {
+  const narrow = vw < NARROW_BREAKPOINT;
+  if (narrow) {
+    return { vw, vh, w: vw, h: vh, scale: 1, narrow: true };
+  }
+  const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H);
+  return { vw, vh, w: DESIGN_W, h: DESIGN_H, scale, narrow: false };
+}
+
+/**
+ * Route transition choreography specs: every card physically enters along a 3D arc/slide/bank
+ * and exits behind/around the camera pivot.
+ */
+export function getChoreoSpec(fromId, toId) {
+  const fromIdx = Math.max(0, ROUTES.findIndex((r) => r.id === fromId));
+  const toIdx = Math.max(0, ROUTES.findIndex((r) => r.id === toId));
+  const dir = toIdx >= fromIdx ? 1 : -1;
+
+  return {
+    dir,
+    dur: 680,
+    leaveMs: 460,
+    enter: ({ target, i }) => {
+      const stagger = Math.min(5, i) * 48;
+      switch (toId) {
+        case "evidence":
+          return {
+            pose: makePose({
+              ...target,
+              x: target.x + (i % 2 === 0 ? -360 : 380),
+              y: target.y + (i % 2 === 0 ? 110 : -80),
+              z: i === 1 ? 160 : -140,
+              ry: i % 2 === 0 ? 28 : -24,
+              rx: i === 1 ? 14 : -10,
+              rz: dir * (i % 2 === 0 ? -5 : 4),
+              s: 0.88,
+              o: 0,
+            }),
+            dur: 640,
+            delay: stagger,
+            ease: ease.expoOut,
+          };
+        case "suspects":
+          return {
+            pose: makePose({
+              ...target,
+              x: target.x + dir * 240,
+              y: target.y + 180 + i * 25,
+              z: -220,
+              rx: -18,
+              ry: -dir * 22,
+              rz: -dir * 6,
+              s: 0.82,
+              o: 0,
+            }),
+            dur: 680,
+            delay: stagger,
+            ease: ease.outBack,
+          };
+        case "stats":
+          return {
+            pose: makePose({
+              ...target,
+              x: target.x + (i % 2 === 0 ? -280 : 280),
+              y: target.y + (i < 2 ? -180 : 180),
+              z: -160 + i * 35,
+              ry: i % 2 === 0 ? -38 : 38,
+              rx: i < 2 ? -12 : 12,
+              rz: (i % 2 === 0 ? -1 : 1) * 5,
+              s: 0.84,
+              o: 0,
+            }),
+            dur: 660,
+            delay: stagger,
+            ease: ease.expoOut,
+          };
+        case "archive":
+          return {
+            pose: makePose({
+              ...target,
+              x: target.x + (i === 0 ? -260 : 320),
+              y: target.y + 90,
+              z: i === 0 ? -150 : 120,
+              ry: i === 0 ? 22 : -28,
+              rz: i === 0 ? -3 : 4,
+              s: 0.9,
+              o: 0,
+            }),
+            dur: 600,
+            delay: stagger,
+            ease: ease.expoOut,
+          };
+        default: // hq
+          return {
+            pose: makePose({
+              ...target,
+              x: target.x - dir * 320,
+              y: target.y + 130 * (i % 2 === 0 ? 1 : -0.6),
+              z: -180 + i * 30,
+              rx: 8,
+              ry: 18,
+              rz: (i % 2 === 0 ? -1 : 1) * 4,
+              s: 0.86,
+              o: 0,
+            }),
+            dur: 660,
+            delay: stagger,
+            ease: ease.expoOut,
+          };
+      }
+    },
+    exit: ({ target, i }) => {
+      const stagger = Math.min(5, i) * 28;
+      return {
+        pose: makePose({
+          ...target,
+          x: target.x - dir * (220 + (i % 2) * 90),
+          y: target.y - 70 + (i % 3) * 45,
+          z: -240 - i * 24,
+          rx: -8,
+          ry: -dir * 20,
+          rz: -dir * 5,
+          s: 0.86,
+          o: 0,
+        }),
+        dur: 400,
+        delay: stagger,
+        ease: ease.in3,
+      };
+    },
+  };
+}
+
+/**
+ * Imperative 60fps 3D stage controller. Owns all card pose tweens, pointer tilt,
+ * camera rig transforms, shockwave pulses, and background canvas synchronization.
+ */
+export class StageEngine {
+  constructor() {
+    this.cards = new Map();
+    this.cameraRigEl = null;
+    this.bgCanvas = null;
+    this.rafId = null;
+    this.lastTime = 0;
+    this.route = "hq";
+    this.posterText = "OOZORA HQ";
+    this.posterVertical = "大空警察 2026 ─ 本部";
+    this.accentColor = "#38d6ff";
+    this.reducedMotion = false;
+    this.tiltEnabled = true;
+
+    this.pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    this.cam = { rx: 0, ry: 0, rz: 0, sx: 0, sy: 0 };
+    this.camTarget = { rx: 0, ry: 0, rz: 0 };
+    this.viewport = computeDesignViewport(window.innerWidth, window.innerHeight);
+
+    this.pulses = [];
+    this.onFrameListeners = new Set();
+  }
+
+  setCameraRig(el) {
+    this.cameraRigEl = el;
+    this.applyCameraTransform();
+  }
+
+  setBgCanvas(bg) {
+    this.bgCanvas = bg;
+  }
+
+  setViewport(vw, vh) {
+    this.viewport = computeDesignViewport(vw, vh);
+    this.applyCameraTransform();
+  }
+
+  setRoute(routeId, opts = {}) {
+    this.route = routeId;
+    const def = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
+    this.posterText = opts.posterText || def.poster;
+    this.posterVertical = opts.posterVertical || def.vertical;
+    const rc = ROUTE_CAMERA[routeId] || ROUTE_CAMERA.hq;
+    this.camTarget.rx = rc.rx;
+    this.camTarget.ry = rc.ry;
+    this.camTarget.rz = rc.rz;
+    if (opts.pulse !== false) {
+      this.spawnPulse(DESIGN_W * 0.54, DESIGN_H * 0.48, opts.accentColor || this.accentColor, 1.0);
+    }
+  }
+
+  setPosterOverride(posterText, posterVertical, accentColor) {
+    if (posterText) {
+      this.posterText = posterText;
+    } else {
+      const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
+      this.posterText = def.poster;
+    }
+    if (posterVertical) {
+      this.posterVertical = posterVertical;
+    } else {
+      const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
+      this.posterVertical = def.vertical;
+    }
+    if (accentColor) this.accentColor = accentColor;
+  }
+
+  setReducedMotion(flag) {
+    this.reducedMotion = Boolean(flag);
+    document.documentElement.dataset.reducedMotion = flag ? "true" : "false";
+    if (flag) {
+      this.cam.rx = 0;
+      this.cam.ry = 0;
+      this.cam.sx = 0;
+      this.cam.sy = 0;
+      for (const card of this.cards.values()) {
+        if (card.tween) {
+          card.pose = { ...card.tween.to };
+          card.tween = null;
+          card.pathFn = null;
+          this.applyCardDom(card);
+        }
+      }
+    }
+  }
+
+  setTiltEnabled(flag) {
+    this.tiltEnabled = Boolean(flag);
+  }
+
+  setPointerNormalized(nx, ny) {
+    this.pointer.x = Math.max(-0.5, Math.min(0.5, nx));
+    this.pointer.y = Math.max(-0.5, Math.min(0.5, ny));
+  }
+
+  spawnPulse(x = DESIGN_W * 0.5, y = DESIGN_H * 0.5, color = "#38d6ff", strength = 0.85) {
+    if (this.reducedMotion) return;
+    this.pulses.push({
+      x,
+      y,
+      color,
+      strength,
+      age: 0,
+      maxAge: 1.05,
+    });
+    if (this.pulses.length > 6) this.pulses.shift();
+  }
+
+  addCard(id, el, w, h, initialPose) {
+    const card = {
+      id,
+      el,
+      w,
+      h,
+      pose: makePose(initialPose),
+      tween: null,
+      pathFn: null,
+      impulse: { z: 0, rx: 0, ry: 0, rz: 0, vz: 0, vrx: 0, vry: 0, vrz: 0 },
+      castShadow: true,
+    };
+    this.cards.set(id, card);
+    this.applyCardDom(card);
+    return card;
+  }
+
+  updateCardSize(id, w, h, castShadow = true) {
+    const card = this.cards.get(id);
+    if (!card) return;
+    card.w = w;
+    card.h = h;
+    card.castShadow = castShadow;
+    this.applyCardDom(card);
+  }
+
+  removeCard(id) {
+    this.cards.delete(id);
+  }
+
+  getPose(id) {
+    return this.cards.get(id)?.pose || null;
+  }
+
+  animate(id, toPose, dur = 580, delay = 0, easing = ease.expoOut) {
+    const card = this.cards.get(id);
+    if (!card) return;
+    const target = makePose(toPose);
+    if (dur <= 0 || this.reducedMotion) {
+      card.pose = target;
+      card.tween = null;
+      card.pathFn = null;
+      this.applyCardDom(card);
+      return;
+    }
+    card.pathFn = null;
+    card.tween = {
+      from: { ...card.pose },
+      to: target,
+      start: performance.now() + delay,
+      dur,
+      easing,
+    };
+  }
+
+  animatePath(id, pathFn, toPose, dur = 640, delay = 0, easing = ease.inOut3) {
+    const card = this.cards.get(id);
+    if (!card) return;
+    const target = makePose(toPose);
+    if (dur <= 0 || this.reducedMotion) {
+      card.pose = target;
+      card.tween = null;
+      card.pathFn = null;
+      this.applyCardDom(card);
+      return;
+    }
+    card.pathFn = pathFn;
+    card.tween = {
+      from: { ...card.pose },
+      to: target,
+      start: performance.now() + delay,
+      dur,
+      easing,
+    };
+  }
+
+  /**
+   * Fires a crisp physical knock/bank impulse on a card (used for clip swaps, dossier flips, seeks).
+   */
+  impulseCard(id, { z = -22, rx = 3.2, ry = -4.5, rz = 0.8 } = {}) {
+    if (this.reducedMotion) return;
+    const card = this.cards.get(id);
+    if (!card) return;
+    card.impulse.z = z;
+    card.impulse.rx = rx;
+    card.impulse.ry = ry;
+    card.impulse.rz = rz;
+  }
+
+  start() {
+    if (this.rafId !== null) return;
+    this.lastTime = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
+      this.lastTime = now;
+      this.step(now, dt);
+      this.rafId = requestAnimationFrame(tick);
+    };
+    this.rafId = requestAnimationFrame(tick);
+  }
+
+  stop() {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  step(now, dt) {
+    // 1. Pointer tilt smoothing (matching demo's { ry: 3.2, rx: 2.4, shift: 14 })
+    const useTilt = this.tiltEnabled && !this.reducedMotion && !this.viewport.narrow;
+    const tx = useTilt ? this.pointer.x : 0;
+    const ty = useTilt ? this.pointer.y : 0;
+    const camEase = Math.min(1, dt * 4.5);
+
+    this.pointer.smoothX += (tx - this.pointer.smoothX) * camEase;
+    this.pointer.smoothY += (ty - this.pointer.smoothY) * camEase;
+
+    const targetRy = (useTilt ? this.camTarget.ry : 0) + this.pointer.smoothX * 2.6;
+    const targetRx = (useTilt ? this.camTarget.rx : 0) - this.pointer.smoothY * 1.9;
+    this.cam.ry += (targetRy - this.cam.ry) * camEase;
+    this.cam.rx += (targetRx - this.cam.rx) * camEase;
+    this.cam.rz += ((useTilt ? this.camTarget.rz : 0) - this.cam.rz) * camEase;
+    this.cam.sx += (-this.pointer.smoothX * 14 - this.cam.sx) * camEase;
+    this.cam.sy += (-this.pointer.smoothY * 10 - this.cam.sy) * camEase;
+
+    this.applyCameraTransform();
+
+    // 2. Step all physical card tweens and impulses
+    const shadowCards = [];
+    for (const card of this.cards.values()) {
+      if (card.tween) {
+        const raw = (now - card.tween.start) / card.tween.dur;
+        if (raw >= 1) {
+          card.pose = { ...card.tween.to };
+          card.tween = null;
+          card.pathFn = null;
+        } else if (raw >= 0) {
+          const e = card.tween.easing(clamp01(raw));
+          if (card.pathFn) {
+            card.pose = card.pathFn(e);
+          } else {
+            card.pose = lerpPose(card.tween.from, card.tween.to, e);
+          }
+        }
+      }
+
+      // Exponentially damp impulses back to zero
+      const imp = card.impulse;
+      if (Math.abs(imp.z) > 0.05 || Math.abs(imp.rx) > 0.02 || Math.abs(imp.ry) > 0.02 || Math.abs(imp.rz) > 0.02) {
+        const damp = Math.exp(-dt * 11);
+        imp.z *= damp;
+        imp.rx *= damp;
+        imp.ry *= damp;
+        imp.rz *= damp;
+        if (Math.abs(imp.z) <= 0.05) imp.z = 0;
+        if (Math.abs(imp.rx) <= 0.02) imp.rx = 0;
+        if (Math.abs(imp.ry) <= 0.02) imp.ry = 0;
+        if (Math.abs(imp.rz) <= 0.02) imp.rz = 0;
+      }
+
+      this.applyCardDom(card);
+
+      if (card.castShadow && card.pose.o > 0.04) {
+        shadowCards.push({
+          x: card.pose.x,
+          y: card.pose.y,
+          z: card.pose.z + imp.z,
+          rz: card.pose.rz + imp.rz,
+          s: card.pose.s,
+          o: card.pose.o,
+          w: card.w,
+          h: card.h,
+        });
+      }
+    }
+
+    // 3. Step shockwave pulses
+    for (let i = this.pulses.length - 1; i >= 0; i--) {
+      this.pulses[i].age += dt;
+      if (this.pulses[i].age >= this.pulses[i].maxAge) {
+        this.pulses.splice(i, 1);
+      }
+    }
+
+    // 4. Render Layer 0 procedural canvas backdrop & live projected shadows
+    if (this.bgCanvas) {
+      this.bgCanvas.render({
+        dt,
+        now,
+        route: this.route,
+        posterText: this.posterText,
+        posterVertical: this.posterVertical,
+        accentColor: this.accentColor,
+        viewport: this.viewport,
+        pointer: this.pointer,
+        cam: this.cam,
+        shadowCards,
+        pulses: this.pulses,
+        reducedMotion: this.reducedMotion,
+      });
+    }
+  }
+
+  applyCameraTransform() {
+    if (!this.cameraRigEl) return;
+    if (this.viewport.narrow) {
+      this.cameraRigEl.style.transform = "none";
+      this.cameraRigEl.style.width = "100%";
+      this.cameraRigEl.style.height = "auto";
+      return;
+    }
+    const { scale } = this.viewport;
+    this.cameraRigEl.style.width = `${DESIGN_W}px`;
+    this.cameraRigEl.style.height = `${DESIGN_H}px`;
+    this.cameraRigEl.style.transform =
+      `translate(-50%, -50%) scale(${scale.toFixed(4)}) ` +
+      `translate3d(${this.cam.sx.toFixed(2)}px, ${this.cam.sy.toFixed(2)}px, 0px) ` +
+      `rotateX(${this.cam.rx.toFixed(3)}deg) rotateY(${this.cam.ry.toFixed(3)}deg) rotateZ(${this.cam.rz.toFixed(3)}deg)`;
+  }
+
+  applyCardDom(card) {
+    const el = card.el;
+    if (!el || this.viewport.narrow) return;
+    const p = card.pose;
+    const imp = card.impulse;
+    const x = p.x - card.w * 0.5;
+    const y = p.y - card.h * 0.5;
+    const z = p.z + imp.z;
+    const rx = p.rx + imp.rx;
+    const ry = p.ry + imp.ry;
+    const rz = p.rz + imp.rz;
+    const o = clamp01(p.o);
+
+    el.style.width = `${card.w}px`;
+    el.style.height = `${card.h}px`;
+    el.style.opacity = o.toFixed(3);
+    el.style.zIndex = String(Math.max(1, Math.round(500 + z * 2)));
+    el.style.visibility = o <= 0.008 ? "hidden" : "visible";
+    el.style.transform =
+      `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) ` +
+      `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg) ` +
+      `scale(${p.s.toFixed(4)})`;
+  }
+}

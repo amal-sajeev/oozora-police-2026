@@ -1,0 +1,23 @@
+{
+  "name": "oozora-police-2026-visualizer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup:fonts": "node scripts/setup-fonts.mjs",
+    "fetch:vtubers": "node scripts/fetch-vtuber-assets.mjs",
+    "build:data": "node scripts/build-dataset.mjs",
+    "prepare:all": "node scripts/setup-fonts.mjs && node scripts/fetch-vtuber-assets.mjs && node scripts/build-dataset.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --outDir docs --port 4173"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}
