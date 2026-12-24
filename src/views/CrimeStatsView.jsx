@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { StageCard } from "../stage/StageContext.jsx";
 import { makePose } from "../stage/easings.js";
+import { t, categoryName, divisionName, pickReportHeadline } from "../i18n/translations.js";
 import {
   CornerAccent,
   Icon,
@@ -10,7 +11,8 @@ import {
   formatNumber,
 } from "../components/TacticalPrimitives.jsx";
 
-export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateArchive }) {
+export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpenDateArchive }) {
+  const s = t(lang);
   const maxCrime = Math.max(1, ...data.crimeCategories.map((c) => c.count));
   const maxDiv = Math.max(1, ...data.divisions.map((d) => d.reports));
   const maxHour = Math.max(1, ...data.hourlyJst);
@@ -25,18 +27,17 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
 
   return (
     <>
-      {/* 1. Crime Category Breakdown */}
       <StageCard
         id="stats-crimes"
         w={560}
         h={356}
         pose={makePose({ x: 548, y: 210, z: 18, rx: 0, ry: 2.2, rz: -0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
-        label="Crime category breakdown"
+        label={s.statsCharges}
       >
         <CornerAccent color="#f03c2e" size={16} />
-        <SkewBand code="CAT-01" tone="red" right="CLICK TO FILTER ARCHIVE">
-          <span>CHARGE CLASSIFICATION // 罪状分類</span>
+        <SkewBand tone="red">
+          <span>{s.statsCharges}</span>
         </SkewBand>
         <div className="op-stats-bars">
           {data.crimeCategories.map((cat) => (
@@ -47,8 +48,7 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
               onClick={() => onFilterCrime(cat.id)}
             >
               <span className="op-stats-row-name">
-                <b>{cat.labelJa}</b>
-                <small className="mono">{cat.labelEn}</small>
+                <b>{categoryName(cat, lang)}</b>
               </span>
               <span className="op-stats-row-meter">
                 <SegGauge
@@ -56,7 +56,7 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
                   max={maxCrime}
                   tone={cat.id === "assault" ? "red" : cat.id === "other" ? "ink" : "cyan"}
                   height={11}
-                  label={cat.labelEn}
+                  label={categoryName(cat, lang)}
                 />
               </span>
               <span className="mono op-stats-row-val">{cat.count}</span>
@@ -65,29 +65,28 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
         </div>
       </StageCard>
 
-      {/* 2. Division Indictment Matrix */}
       <StageCard
         id="stats-divisions"
         w={566}
         h={356}
         pose={makePose({ x: 1129, y: 210, z: 28, rx: 0, ry: -2.2, rz: 0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
-        label="Division indictment matrix"
+        label={s.statsDivisions}
       >
-        <SkewBand code="DIV-02" tone="ink" right="CASES / SUSPECTS / LIKES">
-          <span>DIVISION INDICTMENT MATRIX</span>
+        <SkewBand tone="ink">
+          <span>{s.statsDivisions}</span>
         </SkewBand>
         <div className="op-div-matrix">
           {data.divisions.map((div) => (
             <div key={div.division} className="op-div-row">
               <div className="op-div-row-head">
-                <b>{div.division}</b>
+                <b>{divisionName(div, lang)}</b>
                 <span className="mono op-div-nums">
-                  {div.suspects} talents · {div.clips} clips · {formatCompact(div.likes)}♥
+                  {div.suspects} · {div.clips} {s.clipShort} · {formatCompact(div.likes)}♥
                 </span>
               </div>
               <div className="op-div-row-bar">
-                <SegGauge value={div.reports} max={maxDiv} tone="amber" height={12} label={div.division} />
+                <SegGauge value={div.reports} max={maxDiv} tone="amber" height={12} label={divisionName(div, lang)} />
                 <strong className="mono">{div.reports}</strong>
               </div>
             </div>
@@ -95,21 +94,20 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
         </div>
       </StageCard>
 
-      {/* 3. Hourly JST Heatmap & Daily Wave */}
       <StageCard
         id="stats-time"
         w={560}
         h={368}
         pose={makePose({ x: 548, y: 590, z: 22, rx: 0.8, ry: 1.8, rz: 0.3, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
-        label="Hourly JST and daily activity"
+        label={s.statsActivity}
       >
-        <SkewBand code="TIME-03" tone="amber" right="JST (UTC+9)">
-          <span>SUBMISSION CLOCK &amp; SURGE</span>
+        <SkewBand tone="amber" right="JST">
+          <span>{s.statsActivity}</span>
         </SkewBand>
 
         <div className="op-time-sec">
-          <div className="op-time-label mono">HOURLY SUBMISSION DENSITY (00:00 — 23:00 JST)</div>
+          <div className="op-time-label mono">{s.hourlyLabel}</div>
           <div className="op-hour-grid">
             {data.hourlyJst.map((cnt, hr) => {
               const intensity = cnt / maxHour;
@@ -121,7 +119,7 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
                     background: `rgba(15, 23, 30, ${(0.06 + intensity * 0.88).toFixed(2)})`,
                     color: intensity > 0.48 ? "#f8fafc" : "#0f171e",
                   }}
-                  title={`${String(hr).padStart(2, "0")}:00 JST — ${cnt} reports`}
+                  title={`${String(hr).padStart(2, "0")}:00 JST — ${cnt}`}
                 >
                   <span className="mono op-hr-num">{String(hr).padStart(2, "0")}</span>
                   <b className="mono op-hr-val">{cnt}</b>
@@ -132,7 +130,7 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
         </div>
 
         <div className="op-time-sec">
-          <div className="op-time-label mono">DAILY SURGE (CLICK TO OPEN ARCHIVE)</div>
+          <div className="op-time-label mono">{s.dailyLabel}</div>
           <div className="op-wave-bars op-wave-compact">
             {data.dailyTimeline.map((day) => {
               const hPct = Math.max(6, Math.round((day.total / maxDaily) * 100));
@@ -142,7 +140,7 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
                   type="button"
                   className={`op-wave-col ${day.annotation ? "is-peak" : ""}`}
                   onClick={() => onOpenDateArchive(day.date)}
-                  title={`${day.date}: ${day.total} reports`}
+                  title={`${day.date}: ${day.total}`}
                 >
                   <span className="op-wave-bar-track">
                     <span className="op-wave-bar-fill" style={{ height: `${hPct}%` }} />
@@ -154,17 +152,16 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
         </div>
       </StageCard>
 
-      {/* 4. Viral Hall of Infamy & Language Breakdown */}
       <StageCard
         id="stats-viral"
         w={566}
         h={368}
         pose={makePose({ x: 1129, y: 590, z: 34, rx: 0.6, ry: -2.0, rz: -0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
-        label="Viral reports and languages"
+        label={s.statsTop}
       >
-        <SkewBand code="TOP-04" tone="cyan" right="MOST LIKED">
-          <span>VIRAL HALL OF INFAMY &amp; LANGUAGES</span>
+        <SkewBand tone="cyan">
+          <span>{s.statsTop}</span>
         </SkewBand>
 
         <div className="op-lang-strip">
@@ -189,8 +186,8 @@ export function CrimeStatsView({ data, onFilterCrime, onOpenReport, onOpenDateAr
             >
               <span className="op-viral-rank mono">#{idx + 1}</span>
               <span className="op-viral-body">
-                <b>{r.author.name}</b>
-                <small>{r.charges?.[0] || r.fullText.replace(/\s+/g, " ").slice(0, 52)}</small>
+                <b>{pickReportHeadline(r, lang)}</b>
+                <small className="mono">@{r.author.screenName}</small>
               </span>
               <span className="mono op-viral-likes">
                 <Icon name="heart" size={10} /> {formatNumber(r.metrics.likes)}

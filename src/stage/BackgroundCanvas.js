@@ -109,7 +109,7 @@ export class BackgroundCanvas {
     this.canvas.style.height = `${vh}px`;
   }
 
-  render({ dt, route, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
+  render({ dt, route, lang, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
     const ctx = this.ctx;
     if (!ctx || this.width === 0 || this.height === 0) return;
 
@@ -218,16 +218,16 @@ export class BackgroundCanvas {
 
       // Secondary ghost echo at bottom
       ctx.save();
-      ctx.font = '400 130px "Anton", sans-serif';
-      ctx.fillStyle = "rgba(15, 23, 30, 0.04)";
+      ctx.font = '400 116px "Anton", sans-serif';
+      ctx.fillStyle = "rgba(15, 23, 30, 0.035)";
       ctx.textAlign = "left";
       ctx.translate(250 - pxShift * 0.3, DESIGN_H - 96);
       ctx.transform(1, 0, -0.18, 1, 0, 0);
-      ctx.fillText("2026 // CASE FILES // 大空警察", 0, 0);
+      ctx.fillText(lang === "ja" ? "大空警察 2026" : "2026 ARCHIVE", 0, 0);
       ctx.restore();
 
-      // Vertical Dela Gothic watermark on far right margin
-      if (posterVertical) {
+      // Vertical Dela Gothic watermark on far right margin (Japanese mode only)
+      if (lang === "ja" && posterVertical) {
         ctx.save();
         ctx.font = '400 18px "Dela Gothic One", "Noto Sans JP Variable", sans-serif';
         ctx.fillStyle = "rgba(15, 23, 30, 0.18)";

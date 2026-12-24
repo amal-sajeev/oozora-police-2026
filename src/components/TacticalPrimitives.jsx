@@ -148,18 +148,15 @@ export function Icon({ name, size = 14, className = "" }) {
   }
 }
 
-/* Modeled directly on .r2-band from demo-html-in-canvas-bot-dashboard */
-export function SkewBand({ code, tone = "ink", right, children, className = "" }) {
+/* Single clean skewed header band — no decorative code stubs */
+export function SkewBand({ tone = "ink", right, children, className = "" }) {
   return (
     <div className={`op-band op-band-${tone} ${className}`}>
-      {code && (
-        <b className="op-band-code" aria-hidden="true">
-          {code}
-        </b>
-      )}
       <span className="op-band-body">
         <span className="op-band-inner">{children}</span>
-        {right && <span className="op-band-r mono">{right}</span>}
+        {right !== undefined && right !== null && right !== "" && (
+          <span className="op-band-r mono">{right}</span>
+        )}
       </span>
     </div>
   );

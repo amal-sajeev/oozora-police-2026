@@ -1,17 +1,19 @@
 import React, { useMemo } from "react";
 import { StageCard, ROUTES, useStage } from "../stage/StageContext.jsx";
 import { makePose } from "../stage/easings.js";
-import { Barcode, Icon, TickRuler, VtuberAvatar, formatCompact, formatNumber } from "./TacticalPrimitives.jsx";
+import { t, talentName } from "../i18n/translations.js";
+import { Barcode, Icon, TickRuler, VtuberAvatar, formatNumber } from "./TacticalPrimitives.jsx";
 
-export function CommandMenuCard({ route, onNavigate, data }) {
-  const { viewport, reducedMotion, setReducedMotion, tiltEnabled, setTiltEnabled } = useStage();
+export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang }) {
+  const { viewport } = useStage();
+  const s = t(lang);
   const isHq = route === "hq";
 
   const officers = useMemo(() => {
     const list = data?.suspects || [];
     return {
-      subaru: list.find((s) => s.id === "oozora_subaru"),
-      bae: list.find((s) => s.id === "hakos_baelz"),
+      subaru: list.find((x) => x.id === "oozora_subaru"),
+      bae: list.find((x) => x.id === "hakos_baelz"),
     };
   }, [data]);
 
@@ -21,7 +23,7 @@ export function CommandMenuCard({ route, onNavigate, data }) {
       hq: formatNumber(k.totalReports || 812),
       evidence: formatNumber(k.playableVideos || 0),
       suspects: formatNumber(k.accusedSuspects || 0),
-      stats: "8 CAT",
+      stats: "8",
       archive: formatNumber(k.caseReports || 0),
     };
   }, [data]);
@@ -29,12 +31,23 @@ export function CommandMenuCard({ route, onNavigate, data }) {
   if (viewport.narrow) {
     return (
       <header className="narrow-header">
-        <div className="narrow-brand">
-          <span className="op-badge-mark">OP</span>
-          <div>
-            <b>大空警察2026</b>
-            <small>OOZORA POLICE</small>
+        <div className="narrow-top-row">
+          <div className="narrow-brand">
+            <span className="op-badge-mark">OP</span>
+            <div>
+              <b>{s.brandMain}</b>
+              <small className="mono">{s.brandYear}</small>
+            </div>
           </div>
+          <button
+            type="button"
+            className="op-lang-switch"
+            onClick={onToggleLang}
+            aria-label="Switch language"
+          >
+            <span className={lang === "en" ? "is-on" : ""}>EN</span>
+            <span className={lang === "ja" ? "is-on" : ""}>日本語</span>
+          </button>
         </div>
         <nav className="narrow-nav" aria-label="Primary">
           {ROUTES.map((r) => (
@@ -45,7 +58,7 @@ export function CommandMenuCard({ route, onNavigate, data }) {
               onClick={() => onNavigate(r.id)}
             >
               <span className="mono">{r.num}</span>
-              <span>{r.en.split(" ")[0]}</span>
+              <span>{s.nav[r.id]}</span>
             </button>
           ))}
         </nav>
@@ -53,9 +66,8 @@ export function CommandMenuCard({ route, onNavigate, data }) {
     );
   }
 
-  // Morphs between wide command deck on HQ and compact docked left rail on sub-views!
   const cardW = isHq ? 338 : 226;
-  const cardH = isHq ? 746 : 746;
+  const cardH = 746;
   const pose = makePose(
     isHq
       ? { x: 196, y: 404, z: 42, rx: 0.6, ry: 5.5, rz: -0.6, s: 1, o: 1 }
@@ -70,7 +82,7 @@ export function CommandMenuCard({ route, onNavigate, data }) {
       pose={pose}
       moveMs={680}
       className={`op-plate op-menu-plate ${isHq ? "is-wide" : "is-rail"}`}
-      label="Command navigation"
+      label="Navigation"
     >
       <div className="op-menu-top">
         <div className="op-brand-lockup">
@@ -78,15 +90,10 @@ export function CommandMenuCard({ route, onNavigate, data }) {
             <Icon name="shield" size={isHq ? 22 : 17} />
           </span>
           <div className="op-brand-text">
-            <strong>大空警察2026</strong>
-            <span>OOZORA POLICE</span>
+            <strong>{s.brandMain}</strong>
+            <span className="mono">{s.brandYear}</span>
           </div>
         </div>
-        {isHq && (
-          <p className="op-brand-sub">
-            2026年 年末恒例タレコミ捜査コンソール — 市民通報 {formatNumber(data?.kpis?.totalReports || 812)} 件収録
-          </p>
-        )}
       </div>
 
       <TickRuler count={isHq ? 36 : 24} className="op-menu-ruler" />
@@ -106,8 +113,7 @@ export function CommandMenuCard({ route, onNavigate, data }) {
               <span className="op-blade-surface">
                 <span className="op-blade-num mono">{item.num}</span>
                 <span className="op-blade-labels">
-                  <b>{item.en}</b>
-                  <small>{item.ja}</small>
+                  <b>{s.nav[item.id]}</b>
                 </span>
                 {isHq && <span className="op-blade-count mono">{counts[item.id]}</span>}
               </span>
@@ -119,68 +125,30 @@ export function CommandMenuCard({ route, onNavigate, data }) {
       {isHq && (
         <div className="op-menu-officers">
           <div className="op-menu-sec-h">
-            <span>OFFICERS ON DUTY</span>
-            <span className="mono">2026</span>
+            <span>{s.officers}</span>
           </div>
           <div className="op-officer-pair">
             {officers.subaru && (
               <div className="op-officer-chip">
-                <VtuberAvatar suspect={officers.subaru} size={44} showRole />
+                <VtuberAvatar suspect={officers.subaru} size={46} showRole />
                 <div>
-                  <b>大空スバル</b>
-                  <small>CHIEF / 署長</small>
+                  <b>{talentName(officers.subaru, lang)}</b>
+                  <small>{s.chief}</small>
                 </div>
               </div>
             )}
             {officers.bae && (
               <div className="op-officer-chip">
-                <VtuberAvatar suspect={officers.bae} size={44} showRole />
+                <VtuberAvatar suspect={officers.bae} size={46} showRole />
                 <div>
-                  <b>ハコス・ベールズ</b>
-                  <small>OFFICER / 警官</small>
+                  <b>{talentName(officers.bae, lang)}</b>
+                  <small>{s.officer}</small>
                 </div>
               </div>
             )}
           </div>
         </div>
       )}
-
-      {!isHq && (
-        <div className="op-rail-stats">
-          <div className="op-rail-stat-row">
-            <span>REPORTS</span>
-            <b className="mono">{formatNumber(data?.kpis?.totalReports)}</b>
-          </div>
-          <div className="op-rail-stat-row">
-            <span>CLIPS / YT</span>
-            <b className="mono">{formatNumber(data?.kpis?.playableVideos)}</b>
-          </div>
-          <div className="op-rail-stat-row">
-            <span>SUSPECTS</span>
-            <b className="mono">{formatNumber(data?.kpis?.accusedSuspects)}</b>
-          </div>
-        </div>
-      )}
-
-      <div className="op-menu-controls">
-        <button
-          type="button"
-          className={`op-toggle-btn ${tiltEnabled ? "is-on" : ""}`}
-          onClick={() => setTiltEnabled(!tiltEnabled)}
-          title="Toggle 3D pointer tilt"
-        >
-          <Icon name="motion" size={12} />
-          <span>{isHq ? `3D TILT: ${tiltEnabled ? "ON" : "OFF"}` : `TILT ${tiltEnabled ? "ON" : "OFF"}`}</span>
-        </button>
-        <button
-          type="button"
-          className={`op-toggle-btn ${reducedMotion ? "is-on" : ""}`}
-          onClick={() => setReducedMotion(!reducedMotion)}
-          title="Toggle reduced motion mode"
-        >
-          <span>{isHq ? `MOTION: ${reducedMotion ? "CALM" : "FULL"}` : reducedMotion ? "CALM" : "FULL"}</span>
-        </button>
-      </div>
 
       <div className="op-menu-foot">
         <a
@@ -190,26 +158,20 @@ export function CommandMenuCard({ route, onNavigate, data }) {
           className="op-stream-cta"
         >
           <Icon name="siren" size={14} />
-          <span>{isHq ? "LIVE FRAME 12/28 21:00 JST" : "12/28 LIVE"}</span>
+          <span>{isHq ? s.liveFull : s.liveShort}</span>
           <Icon name="external" size={12} />
         </a>
-        {isHq && (
-          <div className="op-menu-meta mono">
-            <span>VIEWS {formatCompact(data?.kpis?.totalViews)}</span>
-            <span>LIKES {formatNumber(data?.kpis?.totalLikes)}</span>
-          </div>
-        )}
       </div>
     </StageCard>
   );
 }
 
-export function BroadcastBadgeCard({ data, route }) {
+export function BroadcastBadgeCard({ data, route, lang }) {
   const { viewport } = useStage();
+  const s = t(lang);
   if (viewport.narrow) return null;
 
   const isHq = route === "hq";
-  const k = data?.kpis || {};
   return (
     <StageCard
       id="broadcast-badge"
@@ -223,14 +185,14 @@ export function BroadcastBadgeCard({ data, route }) {
       moveMs={520}
       interactive={isHq}
       className="op-plate op-badge-card"
-      label="Broadcast schedule badge"
+      label="Broadcast schedule"
     >
       <div className="op-badge-top">
         <span className="op-live-pill">
           <i className="op-live-dot" />
-          BROADCAST
+          {s.dec28}
         </span>
-        <span className="op-badge-date mono">2026 / 12 / 28 MON</span>
+        <span className="op-badge-date mono">2026</span>
       </div>
       <div className="op-badge-main">
         <strong className="mono">21:00 JST</strong>
@@ -246,34 +208,25 @@ export function BroadcastBadgeCard({ data, route }) {
       </div>
       <div className="op-badge-foot">
         <Barcode text="OP-2026-1228" height={13} />
-        <span className="mono op-badge-counts">
-          <b>{formatNumber(k.caseReports || 0)}</b> CASES / <b>{formatNumber(k.playableVideos || 0)}</b> VID
-        </span>
       </div>
     </StageCard>
   );
 }
 
-export function BottomGuideCard({ data, onOpenReport }) {
-  const { viewport } = useStage();
-  const topTicker = useMemo(() => {
-    const reps = (data?.reports || []).filter((r) => r.recordKind !== "stream_room").slice(0, 6);
-    if (!reps.length) return "OOZORA POLICE 2026 — CITIZEN TIP-OFF ARCHIVE READY";
-    return reps
-      .map((r) => `[${r.metrics.likes}♥] ${r.author.name}: ${r.charges[0] || r.fullText.replace(/\s+/g, " ").slice(0, 34)}`)
-      .join("   ///   ");
-  }, [data]);
+export function BottomGuideCard({ data, lang, onToggleLang }) {
+  const { viewport, reducedMotion, setReducedMotion, tiltEnabled, setTiltEnabled } = useStage();
+  const s = t(lang);
 
   if (viewport.narrow) {
     return (
       <footer className="narrow-footer mono">
-        <span>大空警察2026 // {formatNumber(data?.kpis?.totalReports || 0)} REPORTS</span>
+        <span>{s.brandMain} {s.brandYear}</span>
         <a
           href={data?.meta?.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
           target="_blank"
           rel="noopener noreferrer"
         >
-          12/28 21:00 JST ↗
+          {s.liveShort} ↗
         </a>
       </footer>
     );
@@ -283,20 +236,46 @@ export function BottomGuideCard({ data, onOpenReport }) {
     <StageCard
       id="bottom-guide"
       w={1396}
-      h={36}
+      h={38}
       pose={makePose({ x: 720, y: 822, z: 24, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
       className="op-plate op-guide-bar"
-      label="Status ticker and keyboard shortcuts"
+      label="Controls and shortcuts"
     >
       <div className="op-guide-hazard" aria-hidden="true" />
-      <span className="op-guide-tag mono">OP-2026</span>
-      <div className="op-guide-ticker-wrap" onClick={() => onOpenReport?.(data?.reports?.[0]?.id)}>
-        <div className="op-guide-ticker mono">{topTicker}</div>
+      <button
+        type="button"
+        className="op-lang-switch"
+        onClick={onToggleLang}
+        aria-label="Switch language"
+      >
+        <span className={lang === "en" ? "is-on" : ""}>EN</span>
+        <span className={lang === "ja" ? "is-on" : ""}>日本語</span>
+      </button>
+
+      <div className="op-guide-toggles">
+        <button
+          type="button"
+          className={`op-strip-btn ${tiltEnabled ? "is-on" : ""}`}
+          onClick={() => setTiltEnabled(!tiltEnabled)}
+        >
+          <Icon name="motion" size={11} />
+          <span>{s.tilt}: {tiltEnabled ? "ON" : "OFF"}</span>
+        </button>
+        <button
+          type="button"
+          className={`op-strip-btn ${reducedMotion ? "is-on" : ""}`}
+          onClick={() => setReducedMotion(!reducedMotion)}
+        >
+          <span>{s.motion}: {reducedMotion ? s.calm : s.full}</span>
+        </button>
       </div>
+
+      <div className="op-guide-spacer" />
+
       <div className="op-guide-keys">
-        <kbd>1–5</kbd><span>VIEW</span>
-        <kbd>/</kbd><span>SEARCH</span>
-        <kbd>ESC</kbd><span>BACK</span>
+        <kbd>1–5</kbd><span>{s.keysView}</span>
+        <kbd>/</kbd><span>{s.keysSearch}</span>
+        <kbd>ESC</kbd><span>{s.keysBack}</span>
       </div>
     </StageCard>
   );

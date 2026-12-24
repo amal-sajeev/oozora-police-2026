@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { StageCard } from "../stage/StageContext.jsx";
 import { makePose } from "../stage/easings.js";
+import { t, talentName, pickReportHeadline } from "../i18n/translations.js";
 import {
   BigNum,
   CornerAccent,
@@ -14,6 +15,7 @@ import {
 
 export function HqOverviewView({
   data,
+  lang,
   onSelectSuspect,
   onPlaySuspectClips,
   onOpenEvidence,
@@ -21,8 +23,9 @@ export function HqOverviewView({
   onOpenReport,
   onNavigate,
 }) {
+  const s = t(lang);
   const k = data.kpis;
-  const topSuspects = useMemo(() => data.suspects.filter((s) => s.reportCount > 0).slice(0, 8), [data]);
+  const topSuspects = useMemo(() => data.suspects.filter((x) => x.reportCount > 0).slice(0, 8), [data]);
   const maxReportCount = Math.max(1, topSuspects[0]?.reportCount || 1);
 
   const kaelaPlea = useMemo(
@@ -45,35 +48,26 @@ export function HqOverviewView({
 
   return (
     <>
-      {/* 1. Hero Recruitment & Urgent Line Slab */}
+      {/* Hero — no eyebrow/kicker above h1, no redundant paragraph */}
       <StageCard
         id="hq-hero"
         w={696}
         h={250}
         pose={makePose({ x: 734, y: 156, z: 14, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-hero"
-        label="Oozora Police 2026 headline"
+        label="Oozora Police 2026"
       >
         <CornerAccent color="#ffd026" size={18} />
         <div className="op-hq-hero-grid">
           <div className="op-hq-hero-copy">
-            <SkewBand code="HQ-01" tone="ink" right="2026.11.20 — 12.24">
-              <span>OPERATION OOZORA POLICE 2026</span>
-            </SkewBand>
-            <h1 className="op-hero-title">大空警察2026</h1>
-            <p className="op-hero-desc">
-              Citizens submitted <b>{formatNumber(k.totalReports)}</b> reports targeting{" "}
-              <b>{formatNumber(k.accusedSuspects)}</b> Hololive talents &amp; staff, including{" "}
-              <b>{formatNumber(k.playableVideos)}</b> playable clips and timestamped YouTube links.
-            </p>
+            <h1 className={`op-hero-title ${lang === "en" ? "is-en" : ""}`}>
+              {lang === "ja" ? "大空警察2026" : "OOZORA POLICE 2026"}
+            </h1>
+            <span className="op-hero-dates mono">{s.dateRange}</span>
             <div className="op-hero-actions">
-              <button type="button" className="op-btn op-btn-primary" onClick={() => onNavigate("evidence")}>
+              <button type="button" className="op-btn op-btn-primary op-btn-lg" onClick={() => onNavigate("evidence")}>
                 <Icon name="play" size={13} />
-                <span>WATCH EVIDENCE ({formatNumber(k.playableVideos)})</span>
-              </button>
-              <button type="button" className="op-btn" onClick={() => onNavigate("suspects")}>
-                <Icon name="siren" size={13} />
-                <span>SUSPECT BOARD</span>
+                <span>{s.watchClips} ({formatNumber(k.playableVideos)})</span>
               </button>
             </div>
           </div>
@@ -82,7 +76,7 @@ export function HqOverviewView({
             {data.meta.officialBanner && (
               <img
                 src={data.meta.officialBanner}
-                alt="Official Oozora Police 2026 recruitment visual"
+                alt="Oozora Police 2026 banner"
                 className="op-hq-banner-img"
               />
             )}
@@ -92,9 +86,9 @@ export function HqOverviewView({
                 className="op-plea-strip"
                 onClick={() => onOpenReport(kaelaPlea.id)}
               >
-                <span className="op-plea-badge mono">URGENT</span>
+                <span className="op-plea-badge mono">{s.pleaBadge}</span>
                 <span className="op-plea-txt">
-                  @{kaelaPlea.author.screenName}: &ldquo;{kaelaPlea.text.replace(/@oozorasubaru\s*/i, "").slice(0, 30)}&rdquo;
+                  @{kaelaPlea.author.screenName}: &ldquo;hello please help&rdquo;
                 </span>
                 <span className="mono op-plea-likes">
                   <Icon name="heart" size={10} /> {formatNumber(kaelaPlea.metrics.likes)}
@@ -105,87 +99,87 @@ export function HqOverviewView({
         </div>
       </StageCard>
 
-      {/* 2. KPI Telemetry Plate */}
+      {/* Metrics */}
       <StageCard
         id="hq-kpis"
         w={316}
         h={168}
         pose={makePose({ x: 1254, y: 214, z: 22, rx: 0, ry: -2, rz: 0.6, s: 1, o: 1 })}
         className="op-plate op-hq-kpi"
-        label="Dataset KPI telemetry"
+        label={s.metrics}
       >
-        <SkewBand code="STAT" tone="cyan" right="LIVE INDEX">
-          <span>CASE METRICS</span>
+        <SkewBand tone="cyan">
+          <span>{s.metrics}</span>
         </SkewBand>
         <div className="op-kpi-grid">
           <div className="op-kpi-cell">
-            <BigNum label="REPORTS" value={formatNumber(k.totalReports)} tone="ink" size="lg" />
-            <small>{formatNumber(k.caseReports)} substantive</small>
+            <BigNum label={s.reportsLabel.toUpperCase()} value={formatNumber(k.totalReports)} tone="ink" size="lg" />
+            <small>{formatNumber(k.caseReports)} {s.substantive}</small>
           </div>
           <div className="op-kpi-cell">
-            <BigNum label="PLAYABLE" value={formatNumber(k.playableVideos)} tone="red" size="lg" />
-            <small>{formatNumber(k.timestampedYt)} timestamped</small>
+            <BigNum label={s.clipsLabel.toUpperCase()} value={formatNumber(k.playableVideos)} tone="red" size="lg" />
+            <small>{formatNumber(k.timestampedYt)} {s.timed}</small>
           </div>
           <div className="op-kpi-cell">
-            <BigNum label="SUSPECTS" value={formatNumber(k.accusedSuspects)} tone="cyan" size="md" />
-            <small>talents &amp; staff</small>
+            <BigNum label={s.suspectsLabel.toUpperCase()} value={formatNumber(k.accusedSuspects)} tone="cyan" size="md" />
+            <small>{s.talents}</small>
           </div>
           <div className="op-kpi-cell">
-            <BigNum label="VIEWS" value={formatCompact(k.totalViews)} tone="ink" size="md" />
-            <small>{formatNumber(k.totalLikes)} likes</small>
+            <BigNum label={s.viewsLabel.toUpperCase()} value={formatCompact(k.totalViews)} tone="ink" size="md" />
+            <small>{formatNumber(k.totalLikes)} {s.likesLabel}</small>
           </div>
         </div>
       </StageCard>
 
-      {/* 3. Top 8 Most Wanted Plate */}
+      {/* Most Wanted */}
       <StageCard
         id="hq-wanted"
         w={696}
         h={314}
         pose={makePose({ x: 734, y: 452, z: 10, rx: 0.5, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-wanted"
-        label="Most wanted suspects"
+        label={s.mostWanted}
       >
-        <SkewBand code="TOP-8" tone="ink" right="CLICK TO OPEN RAP-SHEET">
-          <span>MOST WANTED SUSPECTS // 最多通報容疑者</span>
+        <SkewBand tone="ink">
+          <span>{s.mostWanted}</span>
         </SkewBand>
         <div className="op-wanted-grid">
-          {topSuspects.map((s, idx) => (
-            <div key={s.id} className="op-wanted-tile">
+          {topSuspects.map((x, idx) => (
+            <div key={x.id} className="op-wanted-tile">
               <button
                 type="button"
                 className="op-wanted-main"
-                onClick={() => onSelectSuspect(s.id)}
+                onClick={() => onSelectSuspect(x.id)}
               >
                 <span className="op-wanted-rank mono">#{idx + 1}</span>
-                <VtuberAvatar suspect={s} size={46} />
+                <VtuberAvatar suspect={x} size={48} />
                 <span className="op-wanted-info">
-                  <b>{s.nameJa}</b>
-                  <small>{s.nameEn}</small>
+                  <b>{talentName(x, lang)}</b>
                   <SegGauge
-                    value={s.reportCount}
+                    value={x.reportCount}
                     max={maxReportCount}
                     tone={idx < 3 ? "red" : "cyan"}
                     height={6}
-                    label={`${s.nameEn} reports`}
+                    label={`${talentName(x, lang)} reports`}
                   />
                 </span>
               </button>
               <div className="op-wanted-foot">
                 <span className="mono op-wanted-cnt">
-                  <b>{s.reportCount}</b> cases
+                  <b>{x.reportCount}</b>
                 </span>
-                {s.playableCount > 0 ? (
+                {x.playableCount > 0 ? (
                   <button
                     type="button"
                     className="op-mini-play"
-                    onClick={() => onPlaySuspectClips(s.id)}
+                    onClick={() => onPlaySuspectClips(x.id)}
+                    aria-label={`${s.playClip} ${talentName(x, lang)}`}
                   >
                     <Icon name="play" size={10} />
-                    <span className="mono">{s.playableCount}</span>
+                    <span className="mono">{x.playableCount}</span>
                   </button>
                 ) : (
-                  <span className="mono op-wanted-likes">{formatCompact(s.totalLikes)}♥</span>
+                  <span className="mono op-wanted-likes">{formatCompact(x.totalLikes)}♥</span>
                 )}
               </div>
             </div>
@@ -193,17 +187,17 @@ export function HqOverviewView({
         </div>
       </StageCard>
 
-      {/* 4. Featured Playable Exhibits Plate */}
+      {/* Top Clips */}
       <StageCard
         id="hq-featured"
         w={316}
         h={304}
         pose={makePose({ x: 1254, y: 462, z: 26, rx: 0, ry: -2.4, rz: -0.5, s: 1, o: 1 })}
         className="op-plate op-hq-featured"
-        label="Featured video exhibits"
+        label={s.topClips}
       >
-        <SkewBand code="CLIP" tone="red" right="INSTANT PLAY">
-          <span>HOT EXHIBITS</span>
+        <SkewBand tone="red">
+          <span>{s.topClips}</span>
         </SkewBand>
         <div className="op-featured-list">
           {featuredVideos.map((ev) => (
@@ -224,27 +218,27 @@ export function HqOverviewView({
               </span>
               <span className="op-feat-body">
                 <span className="op-feat-meta mono">
-                  <span>{ev.mediaKind === "x_video" ? "X CLIP" : "YOUTUBE"}</span>
+                  <span>{ev.mediaKind === "x_video" ? "X" : "YT"}</span>
                   <span>{formatNumber(ev.likes)}♥</span>
                 </span>
-                <b>{ev.charges?.[0] || ev.previewText.slice(0, 44)}</b>
+                <b>{pickReportHeadline(ev, lang)}</b>
               </span>
             </button>
           ))}
         </div>
       </StageCard>
 
-      {/* 5. Daily Tip-Off Surge Timeline Plate */}
+      {/* Daily Reports Timeline */}
       <StageCard
         id="hq-timeline"
         w={1026}
         h={146}
         pose={makePose({ x: 899, y: 702, z: 16, rx: 1, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-timeline"
-        label="Daily tip-off surge timeline"
+        label={s.dailyReports}
       >
-        <SkewBand code="WAVE" tone="amber" right="CLICK A DAY TO FILTER ARCHIVE">
-          <span>DAILY TIP-OFF WAVE // 2026.11.20 — 2026.12.24</span>
+        <SkewBand tone="amber" right={s.dateRange}>
+          <span>{s.dailyReports}</span>
         </SkewBand>
         <div className="op-wave-bars">
           {data.dailyTimeline.map((day) => {
@@ -256,7 +250,7 @@ export function HqOverviewView({
                 type="button"
                 className={`op-wave-col ${isPeak ? "is-peak" : ""}`}
                 onClick={() => onOpenDateArchive(day.date)}
-                title={`${day.date}: ${day.total} reports (${day.clips} video/clip links)`}
+                title={`${day.date}: ${day.total}`}
               >
                 {day.annotation && <span className="op-wave-pin mono">{day.annotation}</span>}
                 <span className="op-wave-bar-track">

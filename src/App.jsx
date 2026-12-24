@@ -1,15 +1,25 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { StageHost, StageProvider, ROUTES } from "./stage/StageContext.jsx";
+import { StageHost, StageProvider, ROUTES, useStage } from "./stage/StageContext.jsx";
 import { BottomGuideCard, BroadcastBadgeCard, CommandMenuCard } from "./components/PersistentChrome.jsx";
 import { HqOverviewView } from "./views/HqOverviewView.jsx";
 import { EvidenceTheaterView } from "./views/EvidenceTheaterView.jsx";
 import { SuspectBoardView } from "./views/SuspectBoardView.jsx";
 import { CrimeStatsView } from "./views/CrimeStatsView.jsx";
 import { CaseArchiveView } from "./views/CaseArchiveView.jsx";
+import { getInitialLang, t } from "./i18n/translations.js";
+
+function LangBridge({ lang }) {
+  const { engine } = useStage();
+  useEffect(() => {
+    engine?.setLang(lang);
+  }, [lang, engine]);
+  return null;
+}
 
 function OozoraAppShell() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const [lang, setLang] = useState(() => getInitialLang());
 
   const [route, setRoute] = useState("hq");
   const [selectedSuspectId, setSelectedSuspectId] = useState(null);
@@ -18,6 +28,20 @@ function OozoraAppShell() {
   const [selectedReportId, setSelectedReportId] = useState(null);
   const [archiveCrimeFilter, setArchiveCrimeFilter] = useState("");
   const [archiveDateFilter, setArchiveDateFilter] = useState("");
+
+  const s = t(lang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = s.docTitle;
+    try {
+      window.localStorage?.setItem("op2026_lang", lang);
+    } catch {}
+  }, [lang, s.docTitle]);
+
+  const toggleLang = useCallback(() => {
+    setLang((prev) => (prev === "en" ? "ja" : "en"));
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -39,9 +63,6 @@ function OozoraAppShell() {
 
   const navigate = useCallback((nextRoute) => {
     setRoute(nextRoute);
-    if (nextRoute !== "suspects") {
-      // Keep selection cleared unless explicitly jumped
-    }
   }, []);
 
   const openSuspect = useCallback((suspectId) => {
@@ -84,7 +105,6 @@ function OozoraAppShell() {
     setRoute("archive");
   }, []);
 
-  // Global keyboard shortcuts (1-5 views, / search focus, Esc close dossier)
   useEffect(() => {
     const onKeyDown = (e) => {
       const inInput = e.target?.closest?.("input, textarea, select, [contenteditable='true']");
@@ -119,9 +139,9 @@ function OozoraAppShell() {
     return (
       <div className="op-boot-screen">
         <div className="op-boot-card">
-          <h1>DATA LOAD ERROR</h1>
+          <h1>{s.loadError}</h1>
           <p>{error}</p>
-          <p className="mono">Run `node scripts/build-dataset.mjs` to generate public/data/oozora_police_2026_enriched.json.</p>
+          <p className="mono">{s.loadHint}</p>
         </div>
       </div>
     );
@@ -132,8 +152,8 @@ function OozoraAppShell() {
       <div className="op-boot-screen">
         <div className="op-boot-card">
           <div className="op-boot-siren" />
-          <h1>大空警察2026</h1>
-          <p className="mono">LOADING CASE FILES...</p>
+          <h1>{s.brandMain}</h1>
+          <p className="mono">{s.loading}</p>
         </div>
       </div>
     );
@@ -141,8 +161,9 @@ function OozoraAppShell() {
 
   return (
     <StageProvider>
-      <CommandMenuCard route={route} onNavigate={navigate} data={data} />
-      <BroadcastBadgeCard data={data} route={route} />
+      <LangBridge lang={lang} />
+      <CommandMenuCard route={route} onNavigate={navigate} data={data} lang={lang} onToggleLang={toggleLang} />
+      <BroadcastBadgeCard data={data} route={route} lang={lang} />
       <StageHost
         route={route}
         renderRoute={(routeId) => {
@@ -151,6 +172,7 @@ function OozoraAppShell() {
               return (
                 <EvidenceTheaterView
                   data={data}
+                  lang={lang}
                   selectedEvidenceId={selectedEvidenceId}
                   suspectFilter={evidenceSuspectFilter}
                   onSelectEvidence={setSelectedEvidenceId}
@@ -163,6 +185,7 @@ function OozoraAppShell() {
               return (
                 <SuspectBoardView
                   data={data}
+                  lang={lang}
                   selectedSuspectId={selectedSuspectId}
                   onSelectSuspect={setSelectedSuspectId}
                   onClearSuspect={() => setSelectedSuspectId(null)}
@@ -174,6 +197,7 @@ function OozoraAppShell() {
               return (
                 <CrimeStatsView
                   data={data}
+                  lang={lang}
                   onFilterCrime={openCrimeArchive}
                   onOpenReport={openReport}
                   onOpenDateArchive={openDateArchive}
@@ -183,6 +207,7 @@ function OozoraAppShell() {
               return (
                 <CaseArchiveView
                   data={data}
+                  lang={lang}
                   selectedReportId={selectedReportId}
                   initialCrimeFilter={archiveCrimeFilter}
                   initialDateFilter={archiveDateFilter}
@@ -199,6 +224,7 @@ function OozoraAppShell() {
               return (
                 <HqOverviewView
                   data={data}
+                  lang={lang}
                   onSelectSuspect={openSuspect}
                   onPlaySuspectClips={openSuspectClips}
                   onOpenEvidence={openEvidence}
@@ -210,7 +236,7 @@ function OozoraAppShell() {
           }
         }}
       />
-      <BottomGuideCard data={data} onOpenReport={openReport} />
+      <BottomGuideCard data={data} lang={lang} onToggleLang={toggleLang} />
     </StageProvider>
   );
 }

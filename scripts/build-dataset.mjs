@@ -12,60 +12,212 @@ const outPath = path.join(outDir, "oozora_police_2026_enriched.json");
 
 fs.mkdirSync(outDir, { recursive: true });
 
+const DIVISION_EN_MAP = {
+  "HOLOLIVE JP": "hololive JP",
+  "ReGLOSS & FLOW GLOW": "DEV_IS",
+  "アソビ☆まわり隊！ & holoAN": "Asobi & holoAN",
+  "HOLOLIVE EN": "hololive EN",
+  "HOLOLIVE ID": "hololive ID",
+  SPECIAL: "Special",
+};
+
+const UNIT_EN_MAP = {
+  "アソビ☆まわり隊！": "Asobi Mawaritai!",
+  "Gen 2 / Chief": "Gen 2 · Chief",
+  "Promise / Officer": "Promise · Officer",
+  "COVER Corp. CEO": "COVER CEO",
+  "Illustrator / VTuber": "Artist · VTuber",
+};
+
+const CHARGE_EN_EXACT = {
+  "後輩使用後のトイレ匂い嗅ぎ罪": "Bathroom Sniffing",
+  "窃盗罪": "Theft",
+  "殺人罪": "Murder",
+  "詐欺罪": "Fraud",
+  "詐欺": "Fraud",
+  "スバ友身代わり罪": "Fan Human Shield",
+  "カカオ窃盗罪": "Cocoa Theft",
+  "恐喝未遂罪": "Attempted Extortion",
+  "脅迫罪": "Intimidation",
+  "過剰防衛と放火罪": "Excessive Force & Arson",
+  "やーらし!濡れ衣罪": "False Lewd Accusation",
+  "やーらし！濡れ衣罪": "False Lewd Accusation",
+  "ぼったくり詐欺罪": "Price-Gouging Scam",
+  "コロシ★まわり罪": "Minecraft Killing Spree",
+  "食品衛生法違反": "Health Code Violation",
+  "ラーメン屋のお金横領罪": "Ramen Shop Embezzlement",
+  "ぼいんぼいん罪": "Excessive Boing-Boing",
+  "暗殺未遂(?)、テロリズム(??)": "Attempted Assassination",
+  "暗殺未遂(？)、テロリズム(？？)": "Attempted Assassination",
+  "虚偽告訴等罪": "False Accusation",
+  "セクハラ": "Harassment",
+  "クローン量産罪": "Illegal Cloning",
+  "先輩後輩ホロメンへの脅迫罪": "Intimidating Holomems",
+  "後輩をツーキル罪": "Double-Killing a Junior",
+  "下ネタ強要罪": "Forcing Lewd Jokes",
+  "本物の森カリオペを生成した疑い": "Summoning Real Calliope",
+  "下ネタ共同行為罪": "Joint Lewd Jokes",
+  "猥褻行為配信罪": "Lewd Broadcast",
+  "国家錬金法違反の疑い": "Forbidden Alchemy",
+  "望遠鏡無断覗き見罪、クレームネズミ罪、および勝手な評論罪": "Peeping & Unsolicited Critique",
+  "勝手に産卵捏造罪・悪徳ぼったくり商法罪": "Fake Egg Price-Gouging",
+  "業務上横領罪": "Embezzlement",
+  "横領": "Embezzlement",
+  "つまみ食い罪": "Snacking Theft",
+  "MVエッッッッッ罪": "Too Spicy MV",
+  "わいせつ強要罪": "Coerced Lewdness",
+  "マイクラ内殺人と殺人未遂": "Minecraft Murder",
+  "限界飯ハラスメント罪": "Cursed Meal Harassment",
+  "妄想暴走罪": "Runaway Delusions",
+  "五十歩百歩罪": "Pot Calling Kettle",
+  "競馬場においてたくさんのホロメンのスカートを覗いていた容疑": "Racetrack Peeping",
+  "ラーメンバイト中にてレジの中のお金を盗み、ギャンブルを行った容疑": "Register Theft for Gambling",
+  "食品文化毀損罪": "Food Culture Crime",
+  "ダイナミックPP罪": "Dynamic PP",
+  "無限連鎖講防止法違反": "Pyramid Scheme Violation",
+  "犯行宣言罪": "Declaring Crimes",
+  "脅迫罪、傷害罪": "Intimidation & Assault",
+  "金策優先・DV彼氏ムーブ罪": "Toxic Boyfriend Moves",
+  "自演罪": "Sockpuppet Self-Call",
+  "じった先輩を斧を持って脅した脅迫罪": "Axe Intimidation",
+  "外部コラボでのGartic Phoneにてゴールデンシャワー(2:09:14)": "Gartic Phone Golden Shower",
+  "傷害、及び監禁罪": "Assault & Confinement",
+  "オホ声配信罪": "Wild Noises on Stream",
+  "頭の中がやーらし過ぎ罪": "Down-Bad Thoughts",
+  "パンチラ行為": "Indecent Peek",
+  "拉致・監禁": "Kidnapping & Confinement",
+  "為了討獎勵而自導自演(假自首)罪": "Staged Confession",
+  "隱瞞貓咪身份詐欺,和誘發社內修羅場罪": "Catfish Fraud & Drama",
+  "犯罪予告と銅のダジャレ": "Crime Threats & Copper Puns",
+  "フィッシングショート動画罪": "Bait Shorts Scam",
+  "棒読み罪": "Deadpan Script Reading",
+  "ラキハラ罪": "Lucky-Phrase Harassment",
+  "女児だから無罪": "\"Too Young\" Defense",
+  "ブッキー放置罪": "Abandoning Fubuki",
+  "○人教唆、○人企図": "Murder Incitement",
+  "●人罪": "Murder",
+  "無自覚主人公": "Oblivious Protagonist",
+  "葬送のおかーレン罪": "Frieren Parody Crime",
+  "人体実験罪、○人推奨罪": "Human Experiments",
+  "暴行罪、横領罪": "Assault & Embezzlement",
+  "あそび★まわり隊の子に圧をかける": "Pressuring Juniors",
+  "業務上横領(ギャンブル)": "Gambling Embezzlement",
+  "オカズTier表でホロライブ全土を困惑させる": "Curated Tier List Chaos",
+  "バナナをセンシティブに扱い35Pを困惑させ、逆ギレ": "Banana Bit & Rage",
+};
+
+function translateChargeEn(raw) {
+  const clean = String(raw || "").trim();
+  if (!clean) return null;
+  if (CHARGE_EN_EXACT[clean]) return CHARGE_EN_EXACT[clean];
+  // Already mostly English
+  if (/^[A-Za-z0-9\s'".,!?()/:&\-]+$/.test(clean)) return clean;
+  if (/詐欺|ぼったくり/.test(clean)) return "Fraud";
+  if (/横領/.test(clean)) return "Embezzlement";
+  if (/窃盗|盗み/.test(clean)) return "Theft";
+  if (/殺人|殺害|コロシ|○人|●人/.test(clean)) return "Murder";
+  if (/放火|マグマ/.test(clean)) return "Arson";
+  if (/脅迫|恐喝/.test(clean)) return "Intimidation";
+  if (/傷害|暴行/.test(clean)) return "Assault";
+  if (/監禁|拉致|誘拐/.test(clean)) return "Kidnapping";
+  if (/セクハラ|下ネタ|猥褻|わいせつ|やーらし/.test(clean)) return "Harassment";
+  if (/衛生/.test(clean)) return "Health Violation";
+  if (/自演/.test(clean)) return "Self-Staging";
+  if (/未遂/.test(clean)) return "Attempted Offense";
+  return null;
+}
+
+const CURATED_SUMMARIES_EN = {
+  "2123898706613399896": "Kaela begs Subaru directly for help",
+  "2129184058366382162": "Fanart: Subaru calls out Raden's loud outfit",
+  "2123795507458056323": "Akirose shocks the cast with her New Year's comedy bit",
+  "2124482260686741533": "Riona sniffs the bathroom right after junior Mela leaves",
+  "2124290230174056776": "Tsuzuri eats gifted meat; Kyoko commits Minecraft murder",
+  "2124378110405771349": "Roboco checks 'I am not a robot' to launch a game",
+  "2125623091598684410": "Subaru uses her own fans as a shield against Kronii",
+  "2126528987908477084": "Noel and Vivi mishear Okayu identically — twice",
+  "2123992245003243687": "Pekora accused of stealing cocoa in Minecraft",
+  "2128556144750916022": "Vivi wraps up a year of questionable moments on stream",
+  "2123753006298775585": "YAGOO reads his cue cards deadpan while Fubuki runs wild",
+  "2127896007967142279": "Baelz makes fans cry during REGALIA live",
+  "2123981042684228082": "Mela demands 51% of COVER Corp. stock during a quiz",
+  "2123773348945784922": "Su intimidates Tsuzuri, Mela & Sopia in Minecraft",
+  "2124062169172209815": "Firefighter Mela snaps and fills the area with magma",
+  "2124758071599915095": "Vivi accuses seniors and chat after her own mishearings",
+  "2123786880869335542": "Subaru posts silent Shorts to bait a 'seiso' image",
+  "2123794401751396813": "Biboo drops a baby off a cliff right in front of its mom",
+  "2123986634568012200": "Miko steals a grandma's scooter and takes a selfie",
+  "2129927111783923819": "Subaru resells Ina's gifted egg as 'Official Ina's Egg'",
+  "2124813432604233828": "Subaru wrecks Chihaya's car trying to park it",
+  "2124336935795884460": "Kyoko claims to be a 'pro puppy killer' on stream",
+  "2123817941628252559": "Su goes on a 5-member Minecraft killing spree",
+  "2124130199809954084": "Korone serves day-old tonkatsu with a marshmallow hat",
+  "2124409862629343377": "Mela admits: 'I can't put out fires unless there's fire'",
+  "2124102134774071640": "Fubuki embezzles cash from the ramen shop register",
+  "2124041097903247856": "Gigi exposes Calliope's real-world look on stream",
+  "2124129426409738584": "Korone lures viewers with blatant 'boing-boing' bait",
+  "2127059727251333364": "Subaru & Kanade clip too incriminating to air",
+  "2123751443333316941": "Akirose's unhinged New Year's morning broadcast",
+  "2124367705398731218": "Kanata visits holomems to fix PCs after graduation",
+  "2123834861152854517": "Ollie makes wild demands on No-Bra Day",
+  "2123958810675122321": "Noel clones herself in Tomodachi Life",
+  "2124064631459365058": "Tsuzuri & Kyoko frame Sopia over stolen Minecraft food",
+};
+
 const CRIME_CATEGORIES = [
   {
     id: "fraud",
     labelJa: "詐欺・ぼったくり",
-    labelEn: "FRAUD / SCAM",
+    labelEn: "Fraud & Scams",
     color: "#f59e0b",
     patterns: [/詐欺/, /ぼったくり/, /詐称/, /捏造/, /虚偽/, /偽装/, /釣りショート/, /釣って/, /騙/, /冤罪/, /濡れ衣/, /scam/i, /fraud/i, /fake/i, /lie/i],
   },
   {
     id: "assault",
     labelJa: "殺人・暴行・凶行",
-    labelEn: "ASSAULT / MAYHEM",
+    labelEn: "Assault & Mayhem",
     color: "#f03c2e",
     patterns: [/殺人/, /殺害/, /暗殺/, /テロ/, /コロシ/, /ツーキル/, /〇し/, /○し/, /殺し/, /殺す/, /殴/, /暴行/, /虐待/, /傷害/, /誘拐/, /軟禁/, /脅迫/, /恐喝/, /murder/i, /kill/i, /kidnap/i, /beat/i, /abuse/i, /threat/i, /assault/i, /crime/i],
   },
   {
     id: "harassment",
     labelJa: "セクハラ・匂い嗅ぎ",
-    labelEn: "HARASSMENT / SUS",
+    labelEn: "Harassment & Sus",
     color: "#ec4899",
     patterns: [/セクハラ/, /匂い嗅ぎ/, /ｸﾝｸﾝ/, /クンクン/, /下ネタ/, /ノーブラ/, /ぼいんぼいん/, /やーらし/, /ピンク脳/, /変態/, /盗撮/, /痴漢/, /ラキハラ/, /胸に顔/, /トイレ/, /harass/i, /perv/i, /lewd/i, /nsfw/i, /sus/i],
   },
   {
     id: "theft",
     labelJa: "窃盗・横領",
-    labelEn: "THEFT / EMBEZZLE",
+    labelEn: "Theft",
     color: "#8b5cf6",
     patterns: [/窃盗/, /横領/, /盗み/, /盗んだ/, /泥棒/, /奪/, /パク/, /食い逃げ/, /無銭/, /steal/i, /stole/i, /theft/i, /rob/i, /embezzl/i],
   },
   {
     id: "chaos",
     labelJa: "放火・爆破・衛生違反",
-    labelEn: "ARSON / CHAOS",
+    labelEn: "Arson & Chaos",
     color: "#ea580c",
     patterns: [/放火/, /爆発/, /大破/, /火種/, /マッチポンプ/, /食品衛生/, /不法/, /違法/, /闇討ち/, /器物損壊/, /破壊/, /ピンボール/, / arson/i, /fire/i, /bomb/i, /explode/i, /chaos/i],
   },
   {
     id: "pon",
     labelJa: "失言・PON・棒読み",
-    labelEn: "PON / GAFFE",
+    labelEn: "PON & Gaffes",
     color: "#0ea5e9",
     patterns: [/PON/i, /失言/, /棒読み/, /忘却/, /聞き間違い/, /噛み/, /誤訳/, /ギャンブル/, /公営/, /自演/, /カンペ/, /遅刻/, /身代わり/],
   },
   {
     id: "charm",
     labelJa: "てぇてぇ・涙腺崩壊",
-    labelEn: "WHOLESOME / TEARS",
+    labelEn: "Wholesome",
     color: "#14b8a6",
     patterns: [/てぇてぇ/, /涙腺/, /感動/, /可愛すぎ/, /かわいすぎ/, /善行/, /天使/, /メロ/, /尊い/, /cute/i, /wholesome/i, /cry/i],
   },
   {
     id: "other",
     labelJa: "その他事情聴取",
-    labelEn: "OTHER INQUIRY",
+    labelEn: "Other",
     color: "#64748b",
     patterns: [],
   },
@@ -493,6 +645,8 @@ function main() {
     }
 
     const charges = extractCharges(normBase);
+    const chargesEn = charges.map((c) => translateChargeEn(c)).filter(Boolean);
+    const uniqueChargesEn = [...new Set(chargesEn)];
     const crimeCategories = classifyCrimes(normCombined, charges);
 
     // Classify recordKind
@@ -563,6 +717,20 @@ function main() {
     const hasPlayableVideo = Boolean(primaryYt || videos.length > 0);
     const hasEvidence = Boolean(hasPlayableVideo || photos.length > 0);
 
+    const primarySuspectNameEn = suspects[0] ? rosterById.get(suspects[0])?.nameEn : null;
+    const isLatin = rec.lang === "en" || rec.lang === "es" || rec.lang === "sv" || rec.lang === "in";
+    const summaryEn =
+      CURATED_SUMMARIES_EN[rec.id] ||
+      (isLatin
+        ? baseText.replace(/\s+/g, " ").replace(/@oozorasubaru\s*/gi, "").trim().slice(0, 120)
+        : uniqueChargesEn.length && primarySuspectNameEn
+        ? `${primarySuspectNameEn} — ${uniqueChargesEn[0]}`
+        : uniqueChargesEn.length
+        ? uniqueChargesEn[0]
+        : primarySuspectNameEn
+        ? `Report on ${primarySuspectNameEn}`
+        : null);
+
     const enriched = {
       id: rec.id,
       url: rec.url,
@@ -580,6 +748,7 @@ function main() {
       },
       text: rec.text || "",
       fullText: baseText,
+      summaryEn,
       continuations: (rec.continuation_tweets || []).map((c) => ({
         id: c.id,
         createdAtJst: c.created_at_jst,
@@ -604,6 +773,7 @@ function main() {
       recordKind,
       suspects,
       charges,
+      chargesEn: uniqueChargesEn,
       crimeCategories,
       youtubeLinks: substantiveYt,
       hasStreamRoomLink,
@@ -666,6 +836,8 @@ function main() {
             thumbnailUrl: `https://i.ytimg.com/vi/${primaryYt.videoId}/hqdefault.jpg`,
             suspects,
             charges,
+            chargesEn: uniqueChargesEn,
+            summaryEn,
             crimeCategories,
             likes,
             views,
@@ -689,6 +861,8 @@ function main() {
           startSeconds: 0,
           suspects,
           charges,
+          chargesEn: uniqueChargesEn,
+          summaryEn,
           crimeCategories,
           likes,
           views,
@@ -711,6 +885,8 @@ function main() {
           startSeconds: 0,
           suspects,
           charges,
+          chargesEn: uniqueChargesEn,
+          summaryEn,
           crimeCategories,
           likes,
           views,
@@ -731,7 +907,9 @@ function main() {
       nameJa: s.nameJa,
       nameEn: s.nameEn,
       division: s.division,
+      divisionEn: DIVISION_EN_MAP[s.division] || s.division,
       unit: s.unit,
+      unitEn: UNIT_EN_MAP[s.unit] || s.unit,
       officerRole: s.officerRole || null,
       accentColor: s.accentColor,
       twitterHandle: s.twitterHandle,
@@ -746,7 +924,7 @@ function main() {
       topCharges: [...s.charges.entries()]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 6)
-        .map(([label, count]) => ({ label, count })),
+        .map(([label, count]) => ({ label, labelEn: translateChargeEn(label) || null, count })),
       crimeBreakdown: [...s.crimeCounts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([id, count]) => ({ id, count })),
@@ -771,7 +949,14 @@ function main() {
   const divisionMap = new Map();
   for (const s of suspectsList) {
     if (!divisionMap.has(s.division)) {
-      divisionMap.set(s.division, { division: s.division, suspects: 0, reports: 0, clips: 0, likes: 0 });
+      divisionMap.set(s.division, {
+        division: s.division,
+        divisionEn: DIVISION_EN_MAP[s.division] || s.division,
+        suspects: 0,
+        reports: 0,
+        clips: 0,
+        likes: 0,
+      });
     }
     const d = divisionMap.get(s.division);
     if (s.reportCount > 0) d.suspects++;
@@ -786,13 +971,13 @@ function main() {
       ...d,
       annotation:
         d.date === "2026-11-20"
-          ? "RECRUITMENT OPEN"
+          ? "OPEN"
           : d.date === "2026-11-24"
-          ? "EN CALLOUT"
+          ? "EN"
           : d.date === "2026-12-07"
-          ? "DEADLINE SURGE"
+          ? "DEADLINE"
           : d.date === "2026-12-24"
-          ? "STREAM FRAME LIVE"
+          ? "LIVE"
           : null,
     }));
 

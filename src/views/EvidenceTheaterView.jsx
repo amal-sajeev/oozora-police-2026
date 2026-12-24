@@ -2,6 +2,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { makePose } from "../stage/easings.js";
 import {
+  t,
+  talentName,
+  pickCharges,
+  pickReportHeadline,
+  isMostlyLatin,
+  googleTranslateUrl,
+} from "../i18n/translations.js";
+import {
   CornerAccent,
   Icon,
   SkewBand,
@@ -11,16 +19,9 @@ import {
   formatSecondsLabel,
 } from "../components/TacticalPrimitives.jsx";
 
-const MEDIA_FILTERS = [
-  { id: "playable", label: "ALL VIDEO" },
-  { id: "yt_timestamped", label: "TIMESTAMPED" },
-  { id: "youtube", label: "YOUTUBE" },
-  { id: "x_video", label: "X CLIPS" },
-  { id: "photo", label: "PHOTOS" },
-];
-
 export function EvidenceTheaterView({
   data,
+  lang,
   selectedEvidenceId,
   suspectFilter,
   onSelectEvidence,
@@ -29,13 +30,23 @@ export function EvidenceTheaterView({
   onOpenReport,
 }) {
   const { engine } = useStage();
+  const s = t(lang);
   const [mediaFilter, setMediaFilter] = useState("playable");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("likes");
   const [activeStartSec, setActiveStartSec] = useState(0);
   const [autoplayTick, setAutoplayTick] = useState(0);
+  const [showOriginal, setShowOriginal] = useState(false);
 
-  const suspectMap = useMemo(() => new Map(data.suspects.map((s) => [s.id, s])), [data]);
+  const mediaFilters = [
+    { id: "playable", label: s.filterAll },
+    { id: "yt_timestamped", label: s.filterTimed },
+    { id: "youtube", label: s.filterYt },
+    { id: "x_video", label: s.filterXmp4 },
+    { id: "photo", label: s.filterPhoto },
+  ];
+
+  const suspectMap = useMemo(() => new Map(data.suspects.map((x) => [x.id, x])), [data]);
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -48,7 +59,7 @@ export function EvidenceTheaterView({
       if (suspectFilter && !ev.suspects.includes(suspectFilter)) return false;
       if (q) {
         const names = ev.suspects.map((id) => `${suspectMap.get(id)?.nameJa || ""} ${suspectMap.get(id)?.nameEn || ""}`).join(" ");
-        const hay = `${ev.previewText} ${ev.charges.join(" ")} ${ev.authorName} ${ev.authorScreenName} ${names}`.toLowerCase();
+        const hay = `${ev.previewText} ${ev.summaryEn || ""} ${ev.charges.join(" ")} ${(ev.chargesEn || []).join(" ")} ${ev.authorName} ${ev.authorScreenName} ${names}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -77,13 +88,12 @@ export function EvidenceTheaterView({
     [activeItem, data.reports]
   );
 
-  // Sync startSeconds when activeItem switches
   useEffect(() => {
     if (!activeItem) return;
     setActiveStartSec(activeItem.startSeconds || activeItem.timestamps?.[0]?.seconds || 0);
+    setShowOriginal(false);
   }, [activeItem?.id]);
 
-  // If user jumped in directly to a photo or specific item, ensure filter doesn't hide context
   useEffect(() => {
     if (!activeItem) return;
     if (activeItem.mediaKind === "photo" && mediaFilter === "playable") {
@@ -100,7 +110,6 @@ export function EvidenceTheaterView({
 
   const handleSelectCartridge = (item) => {
     onSelectEvidence(item.id);
-    // Physical 3D cartridge swap impulse on monitor & context plates!
     engine?.impulseCard(findCardKey("theater-monitor"), { z: -26, rx: 3.5, ry: -5.2, rz: 0.9 });
     engine?.spawnPulse(1025, 290, "#f03c2e", 0.55);
   };
@@ -131,27 +140,29 @@ export function EvidenceTheaterView({
     : null;
 
   const suspectOptions = useMemo(
-    () => data.suspects.filter((s) => s.playableCount > 0 || s.reportCount > 0),
+    () => data.suspects.filter((x) => x.playableCount > 0 || x.reportCount > 0),
     [data]
   );
 
+  const reportIsJp = activeReport ? !isMostlyLatin(activeReport.fullText) : false;
+  const activeCharges = activeReport ? pickCharges(activeReport, lang) : [];
+
   return (
     <>
-      {/* Left Plate: Evidence Cartridge Deck */}
       <StageCard
         id="theater-deck"
         w={386}
         h={746}
         pose={makePose({ x: 462, y: 404, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-deck"
-        label="Evidence cartridge deck"
+        label={s.clipsBand}
       >
-        <SkewBand code="EV-DECK" tone="ink" right={`${filteredItems.length} ITEMS`}>
-          <span>EVIDENCE CARTRIDGES</span>
+        <SkewBand tone="ink" right={`${filteredItems.length}`}>
+          <span>{s.clipsBand}</span>
         </SkewBand>
 
         <div className="op-filter-tabs">
-          {MEDIA_FILTERS.map((f) => (
+          {mediaFilters.map((f) => (
             <button
               key={f.id}
               type="button"
@@ -171,26 +182,26 @@ export function EvidenceTheaterView({
               data-search-input="true"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search charge, clip, author..."
+              placeholder={s.searchClips}
             />
           </label>
           <div className="op-deck-selects">
             <select
-              aria-label="Filter by suspect"
+              aria-label={s.allSuspects}
               value={suspectFilter || ""}
               onChange={(e) => onSetSuspectFilter(e.target.value || null)}
             >
-              <option value="">All Suspects</option>
-              {suspectOptions.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nameJa} ({s.playableCount})
+              <option value="">{s.allSuspects}</option>
+              {suspectOptions.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {talentName(x, lang)} ({x.playableCount})
                 </option>
               ))}
             </select>
-            <select aria-label="Sort evidence" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="likes">Most Liked</option>
-              <option value="timestamp">Timestamped First</option>
-              <option value="newest">Newest</option>
+            <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="likes">{s.sortLikes}</option>
+              <option value="timestamp">{s.sortTimed}</option>
+              <option value="newest">{s.sortNewest}</option>
             </select>
           </div>
         </div>
@@ -198,7 +209,7 @@ export function EvidenceTheaterView({
         <div className="op-cartridge-list">
           {filteredItems.length === 0 && (
             <div className="op-empty-state">
-              <p>No evidence matched this filter.</p>
+              <p>{s.noMatch}</p>
               <button
                 type="button"
                 className="op-btn"
@@ -208,13 +219,14 @@ export function EvidenceTheaterView({
                   onSetSuspectFilter(null);
                 }}
               >
-                RESET FILTERS
+                {s.reset}
               </button>
             </div>
           )}
           {filteredItems.slice(0, 120).map((item) => {
             const active = activeItem?.id === item.id;
             const primarySuspect = suspectMap.get(item.suspects[0]);
+            const headline = pickReportHeadline(item, lang);
             return (
               <button
                 key={item.id}
@@ -226,11 +238,11 @@ export function EvidenceTheaterView({
                   <img src={item.thumbnailUrl} alt="" referrerPolicy="no-referrer" loading="lazy" />
                   <span className={`op-cart-badge mono is-${item.mediaKind}`}>
                     {item.mediaKind === "x_video"
-                      ? "X-MP4"
+                      ? "MP4"
                       : item.mediaKind === "photo"
                       ? "IMG"
                       : item.mediaKind === "yt_timestamped"
-                      ? "YT-TS"
+                      ? "TIMED"
                       : item.mediaKind === "yt_shorts"
                       ? "SHORT"
                       : "YT"}
@@ -238,17 +250,14 @@ export function EvidenceTheaterView({
                 </span>
                 <span className="op-cart-body">
                   <span className="op-cart-head">
-                    <span className="op-cart-suspect">{primarySuspect?.nameJa || item.authorName}</span>
+                    <span className="op-cart-suspect">{primarySuspect ? talentName(primarySuspect, lang) : item.authorName}</span>
                     <span className="mono op-cart-likes">{formatNumber(item.likes)}♥</span>
                   </span>
-                  <span className="op-cart-text">
-                    {item.charges?.[0] ? `【${item.charges[0]}】 ` : ""}
-                    {item.previewText.slice(0, 56)}
-                  </span>
+                  <span className="op-cart-text">{headline.slice(0, 62)}</span>
                   {item.timestamps?.length > 0 && (
                     <span className="op-cart-ts mono">
                       <Icon name="clock" size={10} />
-                      {item.timestamps.slice(0, 3).map((t) => t.label).join(" / ")}
+                      {item.timestamps.slice(0, 3).map((ts) => ts.label).join(" / ")}
                     </span>
                   )}
                 </span>
@@ -258,38 +267,30 @@ export function EvidenceTheaterView({
         </div>
       </StageCard>
 
-      {/* Right Foreground Plate: Live Monitor Theater */}
       <StageCard
         id="theater-monitor"
         w={740}
         h={478}
         pose={makePose({ x: 1044, y: 270, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-monitor"
-        label="Evidence video monitor"
+        label="Video monitor"
       >
         <CornerAccent color="#f03c2e" size={16} />
         <SkewBand
-          code={isXVideo ? "X-CLIP" : isPhoto ? "EXHIBIT" : "YT-MON"}
           tone={isXVideo ? "red" : isPhoto ? "amber" : "ink"}
           right={activeItem ? formatJstShort(activeItem.createdAtJst) : ""}
         >
-          <span>
-            {isXVideo
-              ? "NATIVE X VIDEO PLAYBACK"
-              : isPhoto
-              ? "PHOTO EXHIBIT VIEWER"
-              : "TIMESTAMPED YOUTUBE MONITOR"}
-          </span>
+          <span>{isXVideo ? s.monX : isPhoto ? s.monPhoto : s.monYt}</span>
         </SkewBand>
 
         <div className="op-monitor-screen">
-          {!activeItem && <div className="op-empty-state">Select an evidence cartridge.</div>}
+          {!activeItem && <div className="op-empty-state">{s.emptySelect}</div>}
 
           {isYouTube && (
             <iframe
               key={`${activeItem.videoId}-${activeStartSec}-${autoplayTick}`}
               src={ytEmbedUrl}
-              title={`YouTube evidence ${activeItem.videoId}`}
+              title={`YouTube ${activeItem.videoId}`}
               className="op-monitor-iframe"
               referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -313,7 +314,7 @@ export function EvidenceTheaterView({
             <div className="op-monitor-photo-wrap">
               <img
                 src={activeItem.photoUrl}
-                alt="Evidence exhibit"
+                alt=""
                 referrerPolicy="no-referrer"
                 className="op-monitor-photo"
               />
@@ -321,12 +322,11 @@ export function EvidenceTheaterView({
           )}
         </div>
 
-        {/* Timestamp Jump Rail + External Safe Fallbacks */}
         <div className="op-monitor-bar">
           <div className="op-ts-rail">
             {isYouTube && activeItem.timestamps?.length > 0 ? (
               <>
-                <span className="op-ts-label mono">JUMP:</span>
+                <span className="op-ts-label mono">{s.jump}:</span>
                 {activeItem.timestamps.map((ts) => (
                   <button
                     key={ts.seconds}
@@ -339,15 +339,9 @@ export function EvidenceTheaterView({
                   </button>
                 ))}
               </>
-            ) : (
-              <span className="op-ts-hint mono">
-                {isXVideo && activeItem.duration
-                  ? `CLIP DURATION: ${activeItem.duration.toFixed(1)}s`
-                  : isPhoto
-                  ? `PHOTO EXHIBIT (${activeItem.photoCount || 1} FILE)`
-                  : "NO EXPLICIT TIMESTAMP — FULL VIDEO"}
-              </span>
-            )}
+            ) : isXVideo && activeItem.duration ? (
+              <span className="op-ts-hint mono">{activeItem.duration.toFixed(1)}s</span>
+            ) : null}
           </div>
 
           <div className="op-monitor-links">
@@ -359,7 +353,7 @@ export function EvidenceTheaterView({
                 className="op-btn op-btn-primary op-btn-sm"
               >
                 <Icon name="external" size={11} />
-                <span>YT{activeStartSec > 0 ? ` @ ${formatSecondsLabel(activeStartSec)}` : ""}</span>
+                <span>YT{activeStartSec > 0 ? ` ${formatSecondsLabel(activeStartSec)}` : ""}</span>
               </a>
             )}
             {activeReport && (
@@ -370,36 +364,65 @@ export function EvidenceTheaterView({
                 className="op-btn op-btn-sm"
               >
                 <Icon name="external" size={11} />
-                <span>X POST</span>
+                <span>{s.xPost}</span>
               </a>
             )}
           </div>
         </div>
       </StageCard>
 
-      {/* Right Lower Plate: Active Evidence Context Dossier */}
       <StageCard
         id="theater-context"
         w={740}
         h={244}
         pose={makePose({ x: 1044, y: 655, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-context"
-        label="Evidence case context"
+        label="Report details"
       >
-        <SkewBand code="REPORT" tone="cyan" right={activeReport ? `@${activeReport.author.screenName}` : ""}>
-          <span>CITIZEN ACCUSATION &amp; SUSPECTS</span>
+        <SkewBand
+          tone="cyan"
+          right={activeReport ? `${formatNumber(activeReport.metrics.likes)}♥` : ""}
+        >
+          <span>{activeReport ? `@${activeReport.author.screenName}` : ""}</span>
         </SkewBand>
         {activeReport ? (
           <div className="op-ctx-body">
             <div className="op-ctx-main">
-              {activeReport.charges?.length > 0 && (
+              {activeCharges.length > 0 && (
                 <div className="op-charge-row">
-                  {activeReport.charges.map((ch) => (
+                  {activeCharges.map((ch) => (
                     <span key={ch} className="op-charge-stamp">{ch}</span>
                   ))}
                 </div>
               )}
-              <p className="op-ctx-text">{activeReport.fullText}</p>
+
+              {lang === "en" && reportIsJp && activeReport.summaryEn ? (
+                <>
+                  <p className="op-ctx-summary">{activeReport.summaryEn}</p>
+                  <div className="op-ctx-inline-actions">
+                    <button
+                      type="button"
+                      className="op-link-btn mono"
+                      onClick={() => setShowOriginal((v) => !v)}
+                    >
+                      {showOriginal ? s.hideOriginal : s.showOriginal}
+                    </button>
+                    <a
+                      href={googleTranslateUrl(activeReport.fullText)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="op-link-btn mono"
+                    >
+                      <span>{s.translate}</span>
+                      <Icon name="external" size={10} />
+                    </a>
+                  </div>
+                  {showOriginal && <p className="op-ctx-text op-is-orig">{activeReport.fullText}</p>}
+                </>
+              ) : (
+                <p className="op-ctx-text">{activeReport.fullText}</p>
+              )}
+
               {activeReport.continuations?.length > 0 && (
                 <button
                   type="button"
@@ -407,21 +430,19 @@ export function EvidenceTheaterView({
                   onClick={() => onOpenReport(activeReport.id)}
                 >
                   <Icon name="thread" size={12} />
-                  <span>OPEN FULL THREAD ({activeReport.continuations.length + 1} TWEETS) IN ARCHIVE</span>
+                  <span>{s.threadBtn} ({activeReport.continuations.length + 1})</span>
                 </button>
               )}
             </div>
 
             <div className="op-ctx-side">
               <div className="op-ctx-metrics mono">
-                <span><Icon name="heart" size={11} /> {formatNumber(activeReport.metrics.likes)}</span>
                 <span><Icon name="eye" size={12} /> {formatNumber(activeReport.metrics.views)}</span>
               </div>
               <div className="op-ctx-suspects">
-                {activeReport.suspects.length === 0 && <span className="op-muted mono">NO NAMED TALENT</span>}
                 {activeReport.suspects.map((sid) => {
-                  const s = suspectMap.get(sid);
-                  if (!s) return null;
+                  const x = suspectMap.get(sid);
+                  if (!x) return null;
                   return (
                     <button
                       key={sid}
@@ -429,8 +450,8 @@ export function EvidenceTheaterView({
                       className="op-suspect-pill"
                       onClick={() => onSelectSuspect(sid)}
                     >
-                      <VtuberAvatar suspect={s} size={28} />
-                      <span>{s.nameJa}</span>
+                      <VtuberAvatar suspect={x} size={28} />
+                      <span>{talentName(x, lang)}</span>
                     </button>
                   );
                 })}
@@ -438,7 +459,7 @@ export function EvidenceTheaterView({
             </div>
           </div>
         ) : (
-          <div className="op-empty-state">Select a clip to inspect the accompanying report.</div>
+          <div className="op-empty-state">{s.emptySelect}</div>
         )}
       </StageCard>
     </>

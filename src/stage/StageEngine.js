@@ -5,11 +5,11 @@ export const DESIGN_H = 860;
 export const NARROW_BREAKPOINT = 960;
 
 export const ROUTES = [
-  { id: "hq", key: "1", num: "01", en: "HQ OVERVIEW", ja: "捜査本部", poster: "OOZORA HQ", vertical: "大空警察 2026 ─ 本部" },
-  { id: "evidence", key: "2", num: "02", en: "EVIDENCE", ja: "証拠映像室", poster: "EVIDENCE", vertical: "証拠映像 ─ クリップ" },
-  { id: "suspects", key: "3", num: "03", en: "SUSPECTS", ja: "容疑者一覧", poster: "SUSPECTS", vertical: "容疑者 ─ 調書一覧" },
-  { id: "stats", key: "4", num: "04", en: "CRIME STATS", ja: "統計分析", poster: "INDICTMENT", vertical: "罪状分析 ─ 統計資料" },
-  { id: "archive", key: "5", num: "05", en: "ARCHIVE", ja: "全通報調書", poster: "CASE FILES", vertical: "市民通報 ─ アーカイブ" },
+  { id: "hq", key: "1", num: "01", poster: "OOZORA 2026", vertical: "大空警察 2026" },
+  { id: "evidence", key: "2", num: "02", poster: "CLIPS", vertical: "証拠映像" },
+  { id: "suspects", key: "3", num: "03", poster: "SUSPECTS", vertical: "容疑者一覧" },
+  { id: "stats", key: "4", num: "04", poster: "STATS", vertical: "統計分析" },
+  { id: "archive", key: "5", num: "05", poster: "ARCHIVE", vertical: "全通報調書" },
 ];
 
 export const ROUTE_CAMERA = {
@@ -168,8 +168,9 @@ export class StageEngine {
     this.rafId = null;
     this.lastTime = 0;
     this.route = "hq";
-    this.posterText = "OOZORA HQ";
-    this.posterVertical = "大空警察 2026 ─ 本部";
+    this.lang = "en";
+    this.posterText = "OOZORA 2026";
+    this.posterVertical = "";
     this.accentColor = "#38d6ff";
     this.reducedMotion = false;
     this.tiltEnabled = true;
@@ -197,11 +198,16 @@ export class StageEngine {
     this.applyCameraTransform();
   }
 
+  setLang(lang) {
+    this.lang = lang === "ja" ? "ja" : "en";
+    this.setPosterOverride(null, null);
+  }
+
   setRoute(routeId, opts = {}) {
     this.route = routeId;
     const def = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
     this.posterText = opts.posterText || def.poster;
-    this.posterVertical = opts.posterVertical || def.vertical;
+    this.posterVertical = opts.posterVertical !== undefined ? opts.posterVertical : this.lang === "ja" ? def.vertical : "";
     const rc = ROUTE_CAMERA[routeId] || ROUTE_CAMERA.hq;
     this.camTarget.rx = rc.rx;
     this.camTarget.ry = rc.ry;
@@ -212,17 +218,12 @@ export class StageEngine {
   }
 
   setPosterOverride(posterText, posterVertical, accentColor) {
-    if (posterText) {
-      this.posterText = posterText;
+    const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
+    this.posterText = posterText || def.poster;
+    if (posterVertical !== null && posterVertical !== undefined) {
+      this.posterVertical = this.lang === "ja" ? posterVertical : "";
     } else {
-      const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
-      this.posterText = def.poster;
-    }
-    if (posterVertical) {
-      this.posterVertical = posterVertical;
-    } else {
-      const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
-      this.posterVertical = def.vertical;
+      this.posterVertical = this.lang === "ja" ? def.vertical : "";
     }
     if (accentColor) this.accentColor = accentColor;
   }
@@ -459,6 +460,7 @@ export class StageEngine {
         dt,
         now,
         route: this.route,
+        lang: this.lang,
         posterText: this.posterText,
         posterVertical: this.posterVertical,
         accentColor: this.accentColor,

@@ -2,6 +2,17 @@ import React, { useEffect, useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { makePose } from "../stage/easings.js";
 import {
+  t,
+  talentName,
+  divisionName,
+  unitName,
+  categoryName,
+  pickCharges,
+  pickReportHeadline,
+  isMostlyLatin,
+  googleTranslateUrl,
+} from "../i18n/translations.js";
+import {
   BigNum,
   CornerAccent,
   Icon,
@@ -13,18 +24,9 @@ import {
   formatNumber,
 } from "../components/TacticalPrimitives.jsx";
 
-const DIVISIONS = [
-  "ALL",
-  "HOLOLIVE JP",
-  "ReGLOSS & FLOW GLOW",
-  "アソビ☆まわり隊！ & holoAN",
-  "HOLOLIVE EN",
-  "HOLOLIVE ID",
-  "SPECIAL",
-];
-
 export function SuspectBoardView({
   data,
+  lang,
   selectedSuspectId,
   onSelectSuspect,
   onClearSuspect,
@@ -32,20 +34,31 @@ export function SuspectBoardView({
   onOpenReport,
 }) {
   const { engine } = useStage();
+  const s = t(lang);
   const [division, setDivision] = useState("ALL");
   const [sortBy, setSortBy] = useState("reports");
   const [search, setSearch] = useState("");
 
+  const divChips = [
+    { id: "ALL", label: s.divAll },
+    { id: "HOLOLIVE JP", label: s.divJp },
+    { id: "ReGLOSS & FLOW GLOW", label: s.divDevis },
+    { id: "アソビ☆まわり隊！ & holoAN", label: s.divAsobi },
+    { id: "HOLOLIVE EN", label: s.divEn },
+    { id: "HOLOLIVE ID", label: s.divId },
+    { id: "SPECIAL", label: s.divStaff },
+  ];
+
   const crimeMap = useMemo(() => new Map(data.crimeCategories.map((c) => [c.id, c])), [data]);
-  const suspectMap = useMemo(() => new Map(data.suspects.map((s) => [s.id, s])), [data]);
+  const suspectMap = useMemo(() => new Map(data.suspects.map((x) => [x.id, x])), [data]);
 
   const filteredSuspects = useMemo(() => {
     const q = search.trim().toLowerCase();
-    let list = data.suspects.filter((s) => {
-      if (s.reportCount === 0 && !s.officerRole) return false;
-      if (division !== "ALL" && s.division !== division) return false;
+    let list = data.suspects.filter((x) => {
+      if (x.reportCount === 0 && !x.officerRole) return false;
+      if (division !== "ALL" && x.division !== division) return false;
       if (q) {
-        const hay = `${s.nameJa} ${s.nameEn} ${s.unit} ${s.topCharges.map((c) => c.label).join(" ")}`.toLowerCase();
+        const hay = `${x.nameJa} ${x.nameEn} ${x.unit} ${x.unitEn || ""} ${x.topCharges.map((c) => `${c.label} ${c.labelEn || ""}`).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -75,12 +88,10 @@ export function SuspectBoardView({
     return m;
   }, [data.evidenceItems]);
 
-  // Update background poster typography when locked onto a suspect!
   useEffect(() => {
     if (activeSuspect) {
-      engine?.setPosterOverride(activeSuspect.nameEn, `${activeSuspect.nameJa} ─ 容疑者調書`, activeSuspect.accentColor);
+      engine?.setPosterOverride(activeSuspect.nameEn, activeSuspect.nameJa, activeSuspect.accentColor);
       engine?.spawnPulse(820, 404, activeSuspect.accentColor, 0.9);
-      // Fire subtle bank impulse when switching between dossiers
       for (const key of engine?.cards?.keys() || []) {
         if (key.endsWith(":suspect-dossier") || key.endsWith(":suspect-cases")) {
           engine.impulseCard(key, { z: -18, rx: 2.2, ry: -3.2, rz: 0.6 });
@@ -104,10 +115,19 @@ export function SuspectBoardView({
   };
 
   const hasSelection = Boolean(activeSuspect);
+  const activeCharges = useMemo(() => {
+    if (!activeSuspect) return [];
+    if (lang === "ja") return activeSuspect.topCharges.map((c) => ({ label: c.label, count: c.count }));
+    const seen = new Map();
+    for (const c of activeSuspect.topCharges) {
+      const lbl = c.labelEn || c.label;
+      seen.set(lbl, (seen.get(lbl) || 0) + c.count);
+    }
+    return [...seen.entries()].map(([label, count]) => ({ label, count }));
+  }, [activeSuspect, lang]);
 
   return (
     <>
-      {/* 1. Primary Physical Plate: Mugshot Wall (RECEDES INTO -Z BEHIND DOSSIERS WHEN SELECTED!) */}
       <StageCard
         id="mugshot-wall"
         w={1148}
@@ -120,22 +140,22 @@ export function SuspectBoardView({
         moveMs={620}
         className={`op-plate op-mugshot-wall ${hasSelection ? "is-recessed" : ""}`}
         onClick={hasSelection ? onClearSuspect : undefined}
-        label="Suspect mugshot wall"
+        label={s.suspectsBand}
       >
-        <SkewBand code="WANTED" tone="ink" right={`${filteredSuspects.length} TALENTS`}>
-          <span>SUSPECT MUGSHOT WALL // 容疑者一覧（身長スケール背景）</span>
+        <SkewBand tone="ink" right={`${filteredSuspects.length}`}>
+          <span>{s.suspectsBand}</span>
         </SkewBand>
 
         <div className="op-wall-toolbar" onClick={(e) => e.stopPropagation()}>
           <div className="op-filter-tabs">
-            {DIVISIONS.map((d) => (
+            {divChips.map((d) => (
               <button
-                key={d}
+                key={d.id}
                 type="button"
-                className={`op-chip ${division === d ? "is-active" : ""}`}
-                onClick={() => handleDivisionChange(d)}
+                className={`op-chip ${division === d.id ? "is-active" : ""}`}
+                onClick={() => handleDivisionChange(d.id)}
               >
-                {d === "アソビ☆まわり隊！ & holoAN" ? "ASOBI / holoAN" : d === "ReGLOSS & FLOW GLOW" ? "DEV_IS" : d}
+                {d.label}
               </button>
             ))}
           </div>
@@ -147,50 +167,50 @@ export function SuspectBoardView({
                 data-search-input="true"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Filter talent..."
+                placeholder={s.searchTalent}
               />
             </label>
-            <select aria-label="Sort suspects" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="reports">Most Reports</option>
-              <option value="likes">Most Likes</option>
-              <option value="clips">Most Clips</option>
+            <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="reports">{s.sortReports}</option>
+              <option value="likes">{s.sortLikes}</option>
+              <option value="clips">{s.sortClips}</option>
             </select>
           </div>
         </div>
 
         <div className="op-mugshot-grid" onClick={(e) => hasSelection && e.stopPropagation()}>
-          {filteredSuspects.map((s) => {
-            const rankIdx = data.suspects.findIndex((x) => x.id === s.id);
-            const selected = activeSuspect?.id === s.id;
+          {filteredSuspects.map((x) => {
+            const rankIdx = data.suspects.findIndex((y) => y.id === x.id);
+            const selected = activeSuspect?.id === x.id;
             return (
               <button
-                key={s.id}
+                key={x.id}
                 type="button"
                 className={`op-mug-card ${selected ? "is-selected" : ""}`}
-                style={{ "--accent": s.accentColor }}
-                onClick={() => onSelectSuspect(s.id)}
+                style={{ "--accent": x.accentColor }}
+                onClick={() => onSelectSuspect(x.id)}
               >
                 <span className="op-mug-top">
                   <span className="mono op-mug-rank">#{rankIdx + 1}</span>
-                  <span className="op-mug-unit">{s.unit}</span>
+                  {x.playableCount > 0 && (
+                    <span className="mono op-mug-vid">▶ {x.playableCount}</span>
+                  )}
                 </span>
                 <span className="op-mug-avatar-wrap">
-                  <VtuberAvatar suspect={s} size={74} showRole />
+                  <VtuberAvatar suspect={x} size={74} showRole />
                 </span>
-                <b className="op-mug-ja">{s.nameJa}</b>
-                <small className="op-mug-en">{s.nameEn}</small>
+                <b className="op-mug-ja">{talentName(x, lang)}</b>
                 <div className="op-mug-stats mono">
-                  <span><b>{s.reportCount}</b> CASE</span>
-                  <span><b>{s.playableCount}</b> VID</span>
+                  <span><b>{x.reportCount}</b></span>
+                  <span className="op-mug-likes">{formatCompact(x.totalLikes)}♥</span>
                 </div>
-                <SegGauge value={s.reportCount} max={maxReports} tone={rankIdx < 3 ? "red" : "cyan"} height={5} />
+                <SegGauge value={x.reportCount} max={maxReports} tone={rankIdx < 3 ? "red" : "cyan"} height={5} />
               </button>
             );
           })}
         </div>
       </StageCard>
 
-      {/* 2. Foreground Plate A: Suspect Rap-Sheet Dossier (FLIES IN FRONT OF RECESSED WALL!) */}
       <StageCard
         id="suspect-dossier"
         w={532}
@@ -203,7 +223,7 @@ export function SuspectBoardView({
         moveMs={560}
         interactive={hasSelection}
         className="op-plate op-dossier-plate"
-        label="Suspect rap sheet dossier"
+        label="Suspect dossier"
       >
         {activeSuspect && (
           <>
@@ -211,60 +231,56 @@ export function SuspectBoardView({
             <div className="op-dossier-bar">
               <button type="button" className="op-btn op-btn-sm" onClick={onClearSuspect}>
                 <Icon name="back" size={12} />
-                <span>WALL</span>
+                <span>{s.backWall}</span>
               </button>
-              <span className="mono op-dossier-id">
-                CASE-ID // {activeSuspect.id.toUpperCase()}
-              </span>
-              <button type="button" className="op-icon-btn" onClick={onClearSuspect} aria-label="Close dossier">
+              <button type="button" className="op-icon-btn" onClick={onClearSuspect} aria-label="Close">
                 <Icon name="close" size={14} />
               </button>
             </div>
 
             <div className="op-dossier-head">
-              <VtuberAvatar suspect={activeSuspect} size={110} showRole className="op-dossier-avatar" />
+              <VtuberAvatar suspect={activeSuspect} size={108} showRole className="op-dossier-avatar" />
               <div className="op-dossier-meta">
                 <span className="op-div-tag" style={{ background: activeSuspect.accentColor }}>
-                  {activeSuspect.division} · {activeSuspect.unit}
+                  {divisionName(activeSuspect, lang)} · {unitName(activeSuspect, lang)}
                 </span>
-                <h2 className="op-dossier-name-ja">{activeSuspect.nameJa}</h2>
-                <p className="op-dossier-name-en">{activeSuspect.nameEn}</p>
+                <h2 className="op-dossier-name-ja">{talentName(activeSuspect, lang)}</h2>
                 <div className="op-dossier-kpis">
-                  <BigNum label="CASES" value={activeSuspect.reportCount} tone="red" size="md" />
-                  <BigNum label="VIDEO" value={activeSuspect.playableCount} tone="cyan" size="md" />
-                  <BigNum label="LIKES" value={formatCompact(activeSuspect.totalLikes)} tone="ink" size="md" />
+                  <BigNum label={s.reportsLabel.toUpperCase()} value={activeSuspect.reportCount} tone="red" size="md" />
+                  <BigNum label={s.clipsLabel.toUpperCase()} value={activeSuspect.playableCount} tone="cyan" size="md" />
+                  <BigNum label={s.likesLabel.toUpperCase()} value={formatCompact(activeSuspect.totalLikes)} tone="ink" size="md" />
                 </div>
               </div>
             </div>
 
             <div className="op-dossier-scroll">
               <section className="op-dossier-sec">
-                <SkewBand code="CHG" tone="red" right={`${activeSuspect.topCharges.length} RECORDED`}>
-                  <span>EXTRACTED CHARGES // 罪状一覧</span>
+                <SkewBand tone="red" right={`${activeCharges.length}`}>
+                  <span>{s.chargesBand}</span>
                 </SkewBand>
-                {activeSuspect.topCharges.length > 0 ? (
+                {activeCharges.length > 0 ? (
                   <div className="op-charge-cloud">
-                    {activeSuspect.topCharges.map((c) => (
+                    {activeCharges.map((c) => (
                       <span key={c.label} className="op-charge-stamp">
                         {c.label} {c.count > 1 && <em className="mono">×{c.count}</em>}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <p className="op-muted">No structured 罪状 label extracted; check case stack for full text.</p>
+                  <p className="op-muted">{s.noCharges}</p>
                 )}
               </section>
 
               <section className="op-dossier-sec">
-                <SkewBand code="CAT" tone="ink">
-                  <span>CRIME BREAKDOWN</span>
+                <SkewBand tone="ink">
+                  <span>{s.typesBand}</span>
                 </SkewBand>
                 <div className="op-mini-breakdown">
                   {activeSuspect.crimeBreakdown.slice(0, 5).map((b) => {
                     const cat = crimeMap.get(b.id);
                     return (
                       <div key={b.id} className="op-mini-b-row">
-                        <span className="op-mini-b-label">{cat?.labelJa || b.id}</span>
+                        <span className="op-mini-b-label">{categoryName(cat, lang) || b.id}</span>
                         <SegGauge value={b.count} max={Math.max(1, activeSuspect.reportCount)} tone="cyan" height={8} />
                         <b className="mono">{b.count}</b>
                       </div>
@@ -274,8 +290,8 @@ export function SuspectBoardView({
               </section>
 
               <section className="op-dossier-sec">
-                <SkewBand code="LINK" tone="amber" right="CLICK TO CROSS-JUMP">
-                  <span>CO-ACCUSED ACCOMPLICES // 共犯・関連</span>
+                <SkewBand tone="amber">
+                  <span>{s.linkedBand}</span>
                 </SkewBand>
                 {activeSuspect.accomplices.length > 0 ? (
                   <div className="op-accomplice-grid">
@@ -288,14 +304,14 @@ export function SuspectBoardView({
                       >
                         <VtuberAvatar suspect={ac} size={32} />
                         <span>
-                          <b>{ac.nameJa}</b>
-                          <small className="mono">{ac.count} shared</small>
+                          <b>{talentName(ac, lang)}</b>
+                          <small className="mono">{ac.count}</small>
                         </span>
                       </button>
                     ))}
                   </div>
                 ) : (
-                  <p className="op-muted">Solo offender in collected reports.</p>
+                  <p className="op-muted">{s.solo}</p>
                 )}
               </section>
             </div>
@@ -303,7 +319,6 @@ export function SuspectBoardView({
         )}
       </StageCard>
 
-      {/* 3. Foreground Plate B: Suspect Case & Clip Stack (EVEN CLOSER IN +Z!) */}
       <StageCard
         id="suspect-cases"
         w={588}
@@ -317,37 +332,42 @@ export function SuspectBoardView({
         moveDelay={45}
         interactive={hasSelection}
         className="op-plate op-dossier-cases"
-        label="Suspect case and clip stack"
+        label={s.reportsBand}
       >
         {activeSuspect && (
           <>
-            <SkewBand code="FILES" tone="ink" right={`${suspectReports.length} REPORTS`}>
-              <span>REPORTS &amp; EVIDENCE FOR {activeSuspect.nameEn.toUpperCase()}</span>
+            <SkewBand tone="ink" right={`${suspectReports.length}`}>
+              <span>{s.reportsBand}</span>
             </SkewBand>
             <div className="op-case-stack-list">
               {suspectReports.map((r) => {
                 const ev = evidenceByReportId.get(r.id);
+                const rCharges = pickCharges(r, lang);
+                const isJp = !isMostlyLatin(r.fullText);
                 return (
                   <div key={r.id} className="op-case-stack-card">
                     <div className="op-csc-head">
                       <span className="op-csc-author">
-                        <b>{r.author.name}</b>
-                        <small className="mono">@{r.author.screenName}</small>
+                        <b>@{r.author.screenName}</b>
                       </span>
                       <span className="mono op-csc-stats">
                         {formatJstShort(r.createdAtJst)} · <b>{formatNumber(r.metrics.likes)}♥</b>
                       </span>
                     </div>
 
-                    {r.charges?.length > 0 && (
+                    {rCharges.length > 0 && (
                       <div className="op-charge-row">
-                        {r.charges.map((ch) => (
+                        {rCharges.map((ch) => (
                           <span key={ch} className="op-charge-stamp">{ch}</span>
                         ))}
                       </div>
                     )}
 
-                    <p className="op-csc-text">{r.fullText.slice(0, 240)}{r.fullText.length > 240 ? "…" : ""}</p>
+                    <p className="op-csc-text">
+                      {lang === "en" && isJp && r.summaryEn
+                        ? r.summaryEn
+                        : `${r.fullText.slice(0, 220)}${r.fullText.length > 220 ? "…" : ""}`}
+                    </p>
 
                     <div className="op-csc-actions">
                       {ev && (
@@ -358,22 +378,31 @@ export function SuspectBoardView({
                         >
                           <Icon name={ev.mediaKind === "photo" ? "photo" : "play"} size={11} />
                           <span>
-                            {ev.mediaKind === "x_video"
-                              ? "PLAY X CLIP"
-                              : ev.mediaKind === "photo"
-                              ? "VIEW PHOTO"
+                            {ev.mediaKind === "photo"
+                              ? s.viewPhoto
                               : ev.timestamps?.[0]
-                              ? `PLAY YT @ ${ev.timestamps[0].label}`
-                              : "PLAY YOUTUBE"}
+                              ? ev.timestamps[0].label
+                              : s.playClip}
                           </span>
                         </button>
                       )}
                       <button type="button" className="op-btn op-btn-sm" onClick={() => onOpenReport(r.id)}>
-                        <span>FULL FILE</span>
+                        <span>{s.fileBtn}</span>
                       </button>
+                      {lang === "en" && isJp && (
+                        <a
+                          href={googleTranslateUrl(r.fullText)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="op-btn op-btn-sm"
+                        >
+                          <span>{s.translate}</span>
+                          <Icon name="external" size={10} />
+                        </a>
+                      )}
                       <a href={r.url} target="_blank" rel="noopener noreferrer" className="op-btn op-btn-sm">
                         <Icon name="external" size={11} />
-                        <span>X</span>
+                        <span>{s.xPost}</span>
                       </a>
                     </div>
                   </div>
