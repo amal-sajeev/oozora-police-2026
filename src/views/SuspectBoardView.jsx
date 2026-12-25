@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import {
   t,
@@ -31,11 +32,25 @@ export function SuspectBoardView({
   onPlayEvidence,
   onOpenReport,
 }) {
-  const { engine } = useStage();
+  const { engine, viewport } = useStage();
+  const L = computeStageLayout(viewport.w, viewport.h).suspects;
   const s = t(lang);
   const [division, setDivision] = useState("ALL");
   const [sortBy, setSortBy] = useState("reports");
   const [search, setSearch] = useState("");
+  const [visibleWallCount, setVisibleWallCount] = useState(20);
+
+  // Progressively hydrate remaining portraits after first paint so entrance animation stays smooth
+  useEffect(() => {
+    let raf = 0;
+    const id = window.setTimeout(() => {
+      raf = requestAnimationFrame(() => setVisibleWallCount(999));
+    }, 120);
+    return () => {
+      clearTimeout(id);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const divChips = [
     { id: "ALL", label: s.divAll },
@@ -128,12 +143,12 @@ export function SuspectBoardView({
     <>
       <StageCard
         id="mugshot-wall"
-        w={1148}
-        h={746}
+        w={L.wall.w}
+        h={L.wall.h}
         pose={makePose(
           hasSelection
-            ? { x: 778, y: 404, z: -165, rx: 2, ry: 13, rz: -1.4, s: 0.88, o: 0.48 }
-            : { x: 842, y: 404, z: 10, rx: 0, ry: 0, rz: 0, s: 1, o: 1 }
+            ? { x: L.wall.x - 60, y: L.wall.y, z: -165, rx: 2, ry: 13, rz: -1.4, s: 0.88, o: 0.48 }
+            : { x: L.wall.x, y: L.wall.y, z: 10, rx: 0, ry: 0, rz: 0, s: 1, o: 1 }
         )}
         moveMs={620}
         className={`op-plate op-mugshot-wall ${hasSelection ? "is-recessed" : ""}`}
@@ -177,7 +192,7 @@ export function SuspectBoardView({
         </div>
 
         <div className="op-mugshot-grid" onClick={(e) => hasSelection && e.stopPropagation()}>
-          {filteredSuspects.map((x) => {
+          {filteredSuspects.slice(0, visibleWallCount).map((x) => {
             const rankIdx = data.suspects.findIndex((y) => y.id === x.id);
             const selected = activeSuspect?.id === x.id;
             return (
@@ -195,7 +210,7 @@ export function SuspectBoardView({
                   )}
                 </span>
                 <span className="op-mug-avatar-wrap">
-                  <VtuberAvatar suspect={x} size={74} showRole />
+                  <VtuberAvatar suspect={x} size={viewport.compact ? 58 : 72} showRole />
                 </span>
                 <b className="op-mug-ja">{talentName(x, lang)}</b>
                 <div className="op-mug-stats mono">
@@ -211,12 +226,12 @@ export function SuspectBoardView({
 
       <StageCard
         id="suspect-dossier"
-        w={532}
-        h={746}
+        w={L.dossier.w}
+        h={L.dossier.h}
         pose={makePose(
           hasSelection
-            ? { x: 540, y: 404, z: 58, rx: 0, ry: 2.2, rz: -0.4, s: 1, o: 1 }
-            : { x: 320, y: 450, z: 220, rx: 12, ry: -26, rz: -4, s: 0.86, o: 0 }
+            ? { x: L.dossier.x, y: L.dossier.y, z: 58, rx: 0, ry: 2.2, rz: -0.4, s: 1, o: 1 }
+            : { x: L.dossier.x - 160, y: L.dossier.y + 46, z: 220, rx: 12, ry: -26, rz: -4, s: 0.86, o: 0 }
         )}
         moveMs={560}
         interactive={hasSelection}
@@ -319,12 +334,12 @@ export function SuspectBoardView({
 
       <StageCard
         id="suspect-cases"
-        w={588}
-        h={746}
+        w={L.reports.w}
+        h={L.reports.h}
         pose={makePose(
           hasSelection
-            ? { x: 1122, y: 404, z: 76, rx: 0, ry: -2.6, rz: 0.4, s: 1, o: 1 }
-            : { x: 1380, y: 360, z: 240, rx: -10, ry: 28, rz: 4, s: 0.86, o: 0 }
+            ? { x: L.reports.x, y: L.reports.y, z: 76, rx: 0, ry: -2.6, rz: 0.4, s: 1, o: 1 }
+            : { x: L.reports.x + 180, y: L.reports.y - 44, z: 240, rx: -10, ry: 28, rz: 4, s: 0.86, o: 0 }
         )}
         moveMs={600}
         moveDelay={45}

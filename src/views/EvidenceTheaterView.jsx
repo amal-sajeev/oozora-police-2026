@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import {
   t,
@@ -29,7 +30,8 @@ export function EvidenceTheaterView({
   onSelectSuspect,
   onOpenReport,
 }) {
-  const { engine } = useStage();
+  const { engine, viewport } = useStage();
+  const L = computeStageLayout(viewport.w, viewport.h).evidence;
   const s = t(lang);
   const [mediaFilter, setMediaFilter] = useState("playable");
   const [search, setSearch] = useState("");
@@ -38,6 +40,13 @@ export function EvidenceTheaterView({
   const [autoplayTick, setAutoplayTick] = useState(0);
   const [showOriginal, setShowOriginal] = useState(false);
   const [visibleCount, setVisibleCount] = useState(36);
+  const [iframeReady, setIframeReady] = useState(false);
+
+  // Defer YouTube iframe instantiation until after the initial 3D entrance fly-in settles
+  useEffect(() => {
+    const id = window.setTimeout(() => setIframeReady(true), 220);
+    return () => clearTimeout(id);
+  }, []);
 
   const mediaFilters = [
     { id: "playable", label: s.filterAll },
@@ -156,9 +165,9 @@ export function EvidenceTheaterView({
     <>
       <StageCard
         id="theater-deck"
-        w={414}
-        h={746}
-        pose={makePose({ x: 476, y: 404, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
+        w={L.deck.w}
+        h={L.deck.h}
+        pose={makePose({ x: L.deck.x, y: L.deck.y, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-deck"
         label={s.clipsBand}
       >
@@ -283,9 +292,9 @@ export function EvidenceTheaterView({
 
       <StageCard
         id="theater-monitor"
-        w={712}
-        h={454}
-        pose={makePose({ x: 1058, y: 258, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
+        w={L.monitor.w}
+        h={L.monitor.h}
+        pose={makePose({ x: L.monitor.x, y: L.monitor.y, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-monitor"
         label="Video monitor"
       >
@@ -301,15 +310,27 @@ export function EvidenceTheaterView({
           {!activeItem && <div className="op-empty-state">{s.emptySelect}</div>}
 
           {isYouTube && (
-            <iframe
-              key={`${activeItem.videoId}-${activeStartSec}-${autoplayTick}`}
-              src={ytEmbedUrl}
-              title={`YouTube ${activeItem.videoId}`}
-              className="op-monitor-iframe"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            iframeReady ? (
+              <iframe
+                key={`${activeItem.videoId}-${activeStartSec}-${autoplayTick}`}
+                src={ytEmbedUrl}
+                title={`YouTube ${activeItem.videoId}`}
+                className="op-monitor-iframe"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <div className="op-monitor-photo-wrap">
+                <img
+                  src={activeItem.thumbnailUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  decoding="async"
+                  className="op-monitor-photo"
+                />
+              </div>
+            )
           )}
 
           {isXVideo && (
@@ -388,9 +409,9 @@ export function EvidenceTheaterView({
 
       <StageCard
         id="theater-context"
-        w={712}
-        h={270}
-        pose={makePose({ x: 1058, y: 642, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
+        w={L.context.w}
+        h={L.context.h}
+        pose={makePose({ x: L.context.x, y: L.context.y, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-context"
         label="Report details"
       >

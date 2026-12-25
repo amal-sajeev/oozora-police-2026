@@ -2,8 +2,7 @@ import { clamp01, ease, lerpPose, makePose } from "./easings.js";
 
 export const DESIGN_W = 1440;
 export const DESIGN_H = 860;
-export const NARROW_BREAKPOINT = 1024;
-export const MIN_3D_HEIGHT = 600;
+export const NARROW_BREAKPOINT = 780;
 
 export const ROUTES = [
   { id: "hq", key: "1", num: "01", poster: "OOZORA 2026", vertical: "大空警察 2026" },
@@ -25,12 +24,13 @@ export const ROUTE_CAMERA = {
  * Computes responsive scale mapping the 1440x860 virtual stage to fit inside the viewport.
  */
 export function computeDesignViewport(vw, vh) {
-  const narrow = vw < NARROW_BREAKPOINT || vh < MIN_3D_HEIGHT;
-  if (narrow) {
-    return { vw, vh, w: vw, h: vh, scale: 1, narrow: true };
+  if (vw < NARROW_BREAKPOINT) {
+    return { vw, vh, w: vw, h: vh, scale: 1, compact: false, narrow: true };
   }
-  const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H);
-  return { vw, vh, w: DESIGN_W, h: DESIGN_H, scale, narrow: false };
+  const w = Math.min(vw, 1760);
+  const h = Math.min(vh, 1040);
+  const compact = h < 660 || w < 1180;
+  return { vw, vh, w, h, scale: 1, compact, narrow: false };
 }
 
 /**
@@ -185,6 +185,9 @@ export class StageEngine {
     this.onFrameListeners = new Set();
     this._lastCamTransform = "";
     this._lastCamSize = "";
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.compact = this.viewport.compact ? "true" : "false";
+    }
   }
 
   setCameraRig(el) {
@@ -198,6 +201,9 @@ export class StageEngine {
 
   setViewport(vw, vh) {
     this.viewport = computeDesignViewport(vw, vh);
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.compact = this.viewport.compact ? "true" : "false";
+    }
     this.applyCameraTransform();
   }
 
@@ -216,7 +222,7 @@ export class StageEngine {
     this.camTarget.ry = rc.ry;
     this.camTarget.rz = rc.rz;
     if (opts.pulse !== false) {
-      this.spawnPulse(DESIGN_W * 0.54, DESIGN_H * 0.48, opts.accentColor || this.accentColor, 1.0);
+      this.spawnPulse(this.viewport.w * 0.54, this.viewport.h * 0.48, opts.accentColor || this.accentColor, 1.0);
     }
   }
 
@@ -260,7 +266,7 @@ export class StageEngine {
     this.pointer.y = Math.max(-0.5, Math.min(0.5, ny));
   }
 
-  spawnPulse(x = DESIGN_W * 0.5, y = DESIGN_H * 0.5, color = "#38d6ff", strength = 0.85) {
+  spawnPulse(x = this.viewport.w * 0.5, y = this.viewport.h * 0.5, color = "#38d6ff", strength = 0.85) {
     if (this.reducedMotion) return;
     this.pulses.push({
       x,
@@ -530,14 +536,14 @@ export class StageEngine {
       }
       return;
     }
-    if (this._lastCamSize !== "3d") {
-      this._lastCamSize = "3d";
-      this.cameraRigEl.style.width = `${DESIGN_W}px`;
-      this.cameraRigEl.style.height = `${DESIGN_H}px`;
+    const sizeKey = `${this.viewport.w}x${this.viewport.h}`;
+    if (this._lastCamSize !== sizeKey) {
+      this._lastCamSize = sizeKey;
+      this.cameraRigEl.style.width = `${this.viewport.w}px`;
+      this.cameraRigEl.style.height = `${this.viewport.h}px`;
     }
-    const { scale } = this.viewport;
     const nextTransform =
-      `translate(-50%, -50%) scale(${scale.toFixed(4)}) ` +
+      `translate(-50%, -50%) scale(1) ` +
       `translate3d(${this.cam.sx.toFixed(2)}px, ${this.cam.sy.toFixed(2)}px, 0px) ` +
       `rotateX(${this.cam.rx.toFixed(3)}deg) rotateY(${this.cam.ry.toFixed(3)}deg) rotateZ(${this.cam.rz.toFixed(3)}deg)`;
     if (nextTransform !== this._lastCamTransform) {

@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { StageCard } from "../stage/StageContext.jsx";
+import { StageCard, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import { t, talentName, pickReportHeadline } from "../i18n/translations.js";
 import {
@@ -23,6 +24,8 @@ export function HqOverviewView({
   onOpenReport,
   onNavigate,
 }) {
+  const { viewport } = useStage();
+  const L = computeStageLayout(viewport.w, viewport.h).hq;
   const s = t(lang);
   const k = data.kpis;
   const topSuspects = useMemo(() => data.suspects.filter((x) => x.reportCount > 0).slice(0, 8), [data]);
@@ -51,9 +54,9 @@ export function HqOverviewView({
       {/* Hero — no eyebrow/kicker above h1, no redundant paragraph */}
       <StageCard
         id="hq-hero"
-        w={696}
-        h={250}
-        pose={makePose({ x: 734, y: 156, z: 14, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
+        w={L.hero.w}
+        h={L.hero.h}
+        pose={makePose({ x: L.hero.x, y: L.hero.y, z: 14, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-hero"
         label="Oozora Police 2026"
       >
@@ -103,9 +106,9 @@ export function HqOverviewView({
       {/* Metrics */}
       <StageCard
         id="hq-kpis"
-        w={316}
-        h={168}
-        pose={makePose({ x: 1254, y: 214, z: 22, rx: 0, ry: -2, rz: 0.6, s: 1, o: 1 })}
+        w={L.kpis.w}
+        h={L.kpis.h}
+        pose={makePose({ x: L.kpis.x, y: L.kpis.y, z: 22, rx: 0, ry: -2, rz: 0.6, s: 1, o: 1 })}
         className="op-plate op-hq-kpi"
         label={s.metrics}
       >
@@ -135,9 +138,9 @@ export function HqOverviewView({
       {/* Most Wanted */}
       <StageCard
         id="hq-wanted"
-        w={696}
-        h={314}
-        pose={makePose({ x: 734, y: 452, z: 10, rx: 0.5, ry: 0, rz: 0, s: 1, o: 1 })}
+        w={L.wanted.w}
+        h={L.wanted.h}
+        pose={makePose({ x: L.wanted.x, y: L.wanted.y, z: 10, rx: 0.5, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-wanted"
         label={s.mostWanted}
       >
@@ -153,7 +156,7 @@ export function HqOverviewView({
                 onClick={() => onSelectSuspect(x.id)}
               >
                 <span className="op-wanted-rank mono">#{idx + 1}</span>
-                <VtuberAvatar suspect={x} size={40} />
+                <VtuberAvatar suspect={x} size={viewport.compact ? 32 : 40} />
                 <span className="op-wanted-info">
                   <b>{talentName(x, lang)}</b>
                   <SegGauge
@@ -191,9 +194,9 @@ export function HqOverviewView({
       {/* Top Clips */}
       <StageCard
         id="hq-featured"
-        w={316}
-        h={304}
-        pose={makePose({ x: 1254, y: 462, z: 26, rx: 0, ry: -2.4, rz: -0.5, s: 1, o: 1 })}
+        w={L.featured.w}
+        h={L.featured.h}
+        pose={makePose({ x: L.featured.x, y: L.featured.y, z: 26, rx: 0, ry: -2.4, rz: -0.5, s: 1, o: 1 })}
         className="op-plate op-hq-featured"
         label={s.topClips}
       >
@@ -232,9 +235,9 @@ export function HqOverviewView({
       {/* Daily Reports Timeline */}
       <StageCard
         id="hq-timeline"
-        w={1026}
-        h={146}
-        pose={makePose({ x: 899, y: 702, z: 16, rx: 1, ry: 0, rz: 0, s: 1, o: 1 })}
+        w={L.timeline.w}
+        h={L.timeline.h}
+        pose={makePose({ x: L.timeline.x, y: L.timeline.y, z: 16, rx: 1, ry: 0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-hq-timeline"
         label={s.dailyReports}
       >

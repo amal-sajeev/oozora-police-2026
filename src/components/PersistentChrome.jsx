@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { StageCard, ROUTES, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import { t, talentName } from "../i18n/translations.js";
 import { Barcode, Icon, TickRuler, VtuberAvatar, formatNumber } from "./TacticalPrimitives.jsx";
@@ -66,19 +67,19 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang })
     );
   }
 
-  const cardW = isHq ? 338 : 226;
-  const cardH = 746;
+  const L = computeStageLayout(viewport.w, viewport.h);
+  const slot = isHq ? L.chrome.menuHq : L.chrome.menuRail;
   const pose = makePose(
     isHq
-      ? { x: 196, y: 404, z: 42, rx: 0.6, ry: 5.5, rz: -0.6, s: 1, o: 1 }
-      : { x: 136, y: 404, z: 45, rx: 0.4, ry: 4, rz: 0, s: 1, o: 1 }
+      ? { x: slot.x, y: slot.y, z: 42, rx: 0.6, ry: 5.5, rz: -0.6, s: 1, o: 1 }
+      : { x: slot.x, y: slot.y, z: 45, rx: 0.4, ry: 4, rz: 0, s: 1, o: 1 }
   );
 
   return (
     <StageCard
       id="command-menu"
-      w={cardW}
-      h={cardH}
+      w={slot.w}
+      h={slot.h}
       pose={pose}
       moveMs={680}
       className={`op-plate op-menu-plate ${isHq ? "is-wide" : "is-rail"}`}
@@ -130,7 +131,7 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang })
           <div className="op-officer-pair">
             {officers.subaru && (
               <div className="op-officer-chip">
-                <VtuberAvatar suspect={officers.subaru} size={46} showRole />
+                <VtuberAvatar suspect={officers.subaru} size={viewport.compact ? 38 : 46} showRole />
                 <div>
                   <b>{talentName(officers.subaru, lang)}</b>
                   <small>{s.chief}</small>
@@ -139,7 +140,7 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang })
             )}
             {officers.bae && (
               <div className="op-officer-chip">
-                <VtuberAvatar suspect={officers.bae} size={46} showRole />
+                <VtuberAvatar suspect={officers.bae} size={viewport.compact ? 38 : 46} showRole />
                 <div>
                   <b>{talentName(officers.bae, lang)}</b>
                   <small>{s.officer}</small>
@@ -172,15 +173,16 @@ export function BroadcastBadgeCard({ data, route, lang }) {
   if (viewport.narrow) return null;
 
   const isHq = route === "hq";
+  const badge = computeStageLayout(viewport.w, viewport.h).hq.badge;
   return (
     <StageCard
       id="broadcast-badge"
-      w={328}
-      h={106}
+      w={badge.w}
+      h={badge.h}
       pose={makePose(
         isHq
-          ? { x: 1252, y: 66, z: 36, rx: 0, ry: -3, rz: -2.2, s: 1, o: 1 }
-          : { x: 1252, y: -90, z: -120, rx: 14, ry: -8, rz: -4, s: 0.85, o: 0 }
+          ? { x: badge.x, y: badge.y, z: 36, rx: 0, ry: -3, rz: -2.2, s: 1, o: 1 }
+          : { x: badge.x, y: -90, z: -120, rx: 14, ry: -8, rz: -4, s: 0.85, o: 0 }
       )}
       moveMs={520}
       interactive={isHq}
@@ -232,12 +234,13 @@ export function BottomGuideCard({ data, lang, onToggleLang }) {
     );
   }
 
+  const bottomBar = computeStageLayout(viewport.w, viewport.h).chrome.bottomBar;
   return (
     <StageCard
       id="bottom-guide"
-      w={1396}
-      h={38}
-      pose={makePose({ x: 720, y: 822, z: 24, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
+      w={bottomBar.w}
+      h={bottomBar.h}
+      pose={makePose({ x: bottomBar.x, y: bottomBar.y, z: 24, rx: 0, ry: 0, rz: 0, s: 1, o: 1 })}
       className="op-plate op-guide-bar"
       label="Controls and shortcuts"
     >

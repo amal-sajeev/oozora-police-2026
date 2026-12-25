@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import {
   t,
@@ -31,7 +32,8 @@ export function CaseArchiveView({
   onPlayEvidence,
   onClearExternalFilters,
 }) {
-  const { engine } = useStage();
+  const { engine, viewport } = useStage();
+  const L = computeStageLayout(viewport.w, viewport.h).archive;
   const s = t(lang);
   const [scope, setScope] = useState("substantive");
   const [search, setSearch] = useState("");
@@ -111,9 +113,9 @@ export function CaseArchiveView({
     <>
       <StageCard
         id="archive-ledger"
-        w={554}
-        h={746}
-        pose={makePose({ x: 546, y: 404, z: 10, rx: 0, ry: 2.0, rz: 0, s: 1, o: 1 })}
+        w={L.ledger.w}
+        h={L.ledger.h}
+        pose={makePose({ x: L.ledger.x, y: L.ledger.y, z: 10, rx: 0, ry: 2.0, rz: 0, s: 1, o: 1 })}
         className="op-plate op-archive-ledger"
         label={s.archiveBand}
       >
@@ -267,9 +269,9 @@ export function CaseArchiveView({
 
       <StageCard
         id="archive-folder"
-        w={572}
-        h={746}
-        pose={makePose({ x: 1126, y: 404, z: 42, rx: 0, ry: -2.2, rz: -0.3, s: 1, o: 1 })}
+        w={L.folder.w}
+        h={L.folder.h}
+        pose={makePose({ x: L.folder.x, y: L.folder.y, z: 42, rx: 0, ry: -2.2, rz: -0.3, s: 1, o: 1 })}
         className="op-plate op-archive-folder"
         label={s.caseFileBand}
       >

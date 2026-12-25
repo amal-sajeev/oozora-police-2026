@@ -187,34 +187,32 @@ export class BackgroundCanvas {
     g.fillStyle = grad;
     g.fillRect(0, 0, this.width, this.height);
 
-    const scale = viewport?.narrow ? 1 : Math.min(this.width / DESIGN_W, this.height / DESIGN_H);
-    const ox = viewport?.narrow ? 0 : (this.width - DESIGN_W * scale) * 0.5;
-    const oy = viewport?.narrow ? 0 : (this.height - DESIGN_H * scale) * 0.5;
+    const stageW = viewport?.narrow ? this.width : (viewport?.w || DESIGN_W);
+    const stageH = viewport?.narrow ? this.height : (viewport?.h || DESIGN_H);
+    const ox = viewport?.narrow ? 0 : (this.width - stageW) * 0.5;
+    const oy = viewport?.narrow ? 0 : (this.height - stageH) * 0.5;
 
     g.save();
     g.translate(ox, oy);
-    g.scale(scale, scale);
 
-    const vw = viewport?.narrow ? this.width : DESIGN_W;
-    const vh = viewport?.narrow ? this.height : DESIGN_H;
     const step = 64;
 
     g.strokeStyle = "rgba(15, 23, 30, 0.055)";
     g.lineWidth = 1;
     g.beginPath();
-    for (let x = -step * 3; x <= vw + step * 3; x += step) {
+    for (let x = -step * 3; x <= stageW + step * 3; x += step) {
       g.moveTo(x, -step * 2);
-      g.lineTo(x, vh + step * 2);
+      g.lineTo(x, stageH + step * 2);
     }
-    for (let y = -step * 2; y <= vh + step * 2; y += step) {
+    for (let y = -step * 2; y <= stageH + step * 2; y += step) {
       g.moveTo(-step * 3, y);
-      g.lineTo(vw + step * 3, y);
+      g.lineTo(stageW + step * 3, y);
     }
     g.stroke();
 
     g.strokeStyle = "rgba(15, 23, 30, 0.16)";
-    for (let x = step * 2; x < vw; x += step * 4) {
-      for (let y = step * 2; y < vh; y += step * 3) {
+    for (let x = step * 2; x < stageW; x += step * 4) {
+      for (let y = step * 2; y < stageH; y += step * 3) {
         g.beginPath();
         g.moveTo(x - 5, y);
         g.lineTo(x + 5, y);
@@ -228,7 +226,7 @@ export class BackgroundCanvas {
       g.strokeStyle = "rgba(15, 23, 30, 0.25)";
       g.lineWidth = 1;
       g.beginPath();
-      for (let x = 20; x < DESIGN_W - 20; x += 24) {
+      for (let x = 20; x < stageW - 20; x += 24) {
         const h = x % 120 === 20 ? 10 : 5;
         g.moveTo(x, 0);
         g.lineTo(x, h);
@@ -294,7 +292,7 @@ export class BackgroundCanvas {
     this.canvas.height = Math.max(1, Math.floor(vh * dpr));
     this.canvas.style.width = `${vw}px`;
     this.canvas.style.height = `${vh}px`;
-    this.rebuildBaseLayer(viewport || { narrow: vw < 1024 || vh < 600 });
+    this.rebuildBaseLayer(viewport || { narrow: vw < 780, w: Math.min(vw, 1760), h: Math.min(vh, 1040) });
   }
 
   render({ dt, route, lang, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
@@ -307,16 +305,19 @@ export class BackgroundCanvas {
     // 1. Blit pre-rendered static paper vignette + blueprint grid + drafting ticks
     ctx.drawImage(this.baseLayer, 0, 0, this.width, this.height);
 
-    // Compute mapping from virtual 1440x860 stage coords to screen pixels
-    const scale = viewport.narrow ? 1 : viewport.scale;
-    const ox = viewport.narrow ? 0 : (this.width - DESIGN_W * scale) * 0.5 + cam.sx * scale * 0.45;
-    const oy = viewport.narrow ? 0 : (this.height - DESIGN_H * scale) * 0.5 + cam.sy * scale * 0.45;
+    // Compute 1:1 native-pixel mapping for dynamic stage bounds (stageW x stageH)
+    const stageW = viewport.narrow ? this.width : (viewport.w || DESIGN_W);
+    const stageH = viewport.narrow ? this.height : (viewport.h || DESIGN_H);
+    const sx = stageW / DESIGN_W;
+    const sy = stageH / DESIGN_H;
+    const sMin = Math.min(sx, sy);
+    const ox = viewport.narrow ? 0 : (this.width - stageW) * 0.5 + cam.sx * 0.45;
+    const oy = viewport.narrow ? 0 : (this.height - stageH) * 0.5 + cam.sy * 0.45;
 
     ctx.save();
     ctx.translate(ox, oy);
-    ctx.scale(scale, scale);
 
-    // 2. Interpolate and draw 9 morphing diagonal tactical stripes
+    // 2. Interpolate and draw 9 morphing diagonal tactical stripes mapped proportionally to stage bounds
     const targetStripes = ROUTE_STRIPES[route] || ROUTE_STRIPES.hq;
     const k = reducedMotion ? 1 : Math.min(1, dt * 4.2);
     const pxShift = reducedMotion ? 0 : -pointer.smoothX * 26;
@@ -334,14 +335,14 @@ export class BackgroundCanvas {
       const col = i === 0 && accentColor ? accentColor : t.c;
 
       ctx.save();
-      ctx.translate(s.x + pxShift * (0.4 + i * 0.08), s.y + pyShift * (0.4 + i * 0.08));
+      ctx.translate(s.x * sx + pxShift * (0.4 + i * 0.08), s.y * sy + pyShift * (0.4 + i * 0.08));
       ctx.rotate((s.a * Math.PI) / 180);
       ctx.fillStyle = hexToRgba(col, s.o);
-      ctx.fillRect(-s.w * 0.5, -s.h * 0.5, s.w, s.h);
+      ctx.fillRect(-s.w * sx * 0.5, -s.h * sy * 0.5, s.w * sx, s.h * sy);
       ctx.restore();
     }
 
-    // 3. Blit cached giant kinetic outlined poster typography
+    // 3. Blit cached giant kinetic outlined poster typography scaled cleanly to stage bounds
     if (!viewport.narrow) {
       if (posterText !== this.lastPoster) {
         this.lastPoster = posterText;
@@ -354,7 +355,7 @@ export class BackgroundCanvas {
         this.posterKey = pKey;
         this.rebuildPosterLayer(posterText, posterVertical, lang);
       }
-      ctx.drawImage(this.posterLayer, this.posterOffsetX + pxShift * 0.4, pyShift * 0.3);
+      ctx.drawImage(this.posterLayer, this.posterOffsetX + pxShift * 0.4, pyShift * 0.3, stageW, stageH);
     }
 
     // 4. Rotating tactical radar / reticle ring (cached offscreen sprite)
@@ -371,16 +372,17 @@ export class BackgroundCanvas {
         this.reticleSprite = this.buildReticleSprite(acc);
       }
 
+      const ringR = this.ring.r * sMin;
       ctx.save();
-      ctx.translate(this.ring.cx + pxShift * 0.65, this.ring.cy + pyShift * 0.65);
+      ctx.translate(this.ring.cx * sx + pxShift * 0.65, this.ring.cy * sy + pyShift * 0.65);
 
       ctx.strokeStyle = "rgba(15, 23, 30, 0.16)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(0, 0, this.ring.r, 0, Math.PI * 2);
+      ctx.arc(0, 0, ringR, 0, Math.PI * 2);
       ctx.stroke();
 
-      const rScale = this.ring.r / this.reticleSprite.r;
+      const rScale = ringR / this.reticleSprite.r;
       ctx.save();
       ctx.rotate(this.spin);
       ctx.scale(rScale, rScale);
@@ -395,7 +397,7 @@ export class BackgroundCanvas {
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
-      ctx.arc(0, 0, this.ring.r * 0.72, 0, Math.PI * 2);
+      ctx.arc(0, 0, ringR * 0.72, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
 

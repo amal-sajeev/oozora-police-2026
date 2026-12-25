@@ -1289,6 +1289,7 @@ select {
   gap: 8px;
   flex: 1;
   min-height: 0;
+  overflow-y: auto;
 }
 
 .op-featured-row {
@@ -1728,7 +1729,7 @@ select {
   min-height: 0;
   overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 9px;
   padding: 8px 6px 8px 2px;
   /* Police height-chart horizontal lines */
@@ -1985,7 +1986,9 @@ select {
   flex-direction: column;
   gap: 7px;
   flex: 1;
-  justify-content: center;
+  min-height: 0;
+  overflow-y: auto;
+  justify-content: flex-start;
 }
 
 .op-stats-row {
@@ -2602,6 +2605,267 @@ select {
   background: var(--ink);
   color: var(--cyan);
   font-size: 12px;
+}
+
+.op-stats-plate {
+  overflow: hidden;
+}
+
+.op-stats-plate > .op-time-sec {
+  min-height: 0;
+}
+
+/* ==========================================================================
+   COMPACT DESKTOP (sh < 660 or sw < 1180 — e.g. Opera GX / 150%-175% DPI)
+   Keeps full 3D physical stage with crisp native pixels and tighter chrome.
+   ========================================================================== */
+
+:root[data-compact="true"] .op-plate {
+  padding: 8px 10px;
+  gap: 5px;
+}
+
+:root[data-compact="true"] .op-hero-title {
+  font-size: 36px;
+  line-height: 0.94;
+}
+
+:root[data-compact="true"] .op-hq-hero-grid {
+  gap: 10px;
+}
+
+:root[data-compact="true"] .op-hq-hero-copy {
+  gap: 6px;
+}
+
+:root[data-compact="true"] .op-hero-dates {
+  font-size: 12px;
+}
+
+:root[data-compact="true"] .op-btn-lg {
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+:root[data-compact="true"] .op-plea-strip {
+  padding: 2px 6px;
+  font-size: 11.5px;
+}
+
+:root[data-compact="true"] .op-kpi-grid {
+  gap: 2px 8px;
+}
+
+:root[data-compact="true"] .op-kpi-cell {
+  gap: 0;
+}
+
+:root[data-compact="true"] .op-num-lg strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+:root[data-compact="true"] .op-num-md strong {
+  font-size: 17px;
+  line-height: 1;
+}
+
+:root[data-compact="true"] .op-num small {
+  font-size: 10.5px;
+}
+
+:root[data-compact="true"] .op-kpi-cell small {
+  font-size: 10.5px;
+  line-height: 1.1;
+}
+
+:root[data-compact="true"] .op-role-pip {
+  font-size: 7.5px;
+  padding: 0 2px;
+  letter-spacing: 0;
+}
+
+:root[data-compact="true"] .op-wanted-grid {
+  gap: 5px;
+}
+
+:root[data-compact="true"] .op-wanted-tile {
+  padding: 3px 5px;
+  gap: 2px;
+}
+
+:root[data-compact="true"] .op-wanted-main {
+  gap: 3px;
+}
+
+:root[data-compact="true"] .op-wanted-info b {
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+:root[data-compact="true"] .op-wanted-foot {
+  font-size: 11px;
+}
+
+:root[data-compact="true"] .op-mini-play {
+  font-size: 11px;
+  padding: 1px 5px;
+}
+
+:root[data-compact="true"] .op-menu-blades {
+  gap: 4px;
+}
+
+:root[data-compact="true"] .op-blade-surface {
+  padding: 6px 8px;
+}
+
+:root[data-compact="true"] .op-blade-labels b {
+  font-size: 14px;
+}
+
+:root[data-compact="true"] .op-menu-officers {
+  gap: 4px;
+}
+
+:root[data-compact="true"] .op-officer-pair {
+  gap: 4px;
+}
+
+:root[data-compact="true"] .op-officer-chip {
+  padding: 4px 6px;
+  gap: 6px;
+}
+
+:root[data-compact="true"] .op-officer-chip b {
+  font-size: 12.5px;
+}
+
+:root[data-compact="true"] .op-stream-cta {
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+
+:root[data-compact="true"] .op-badge-card {
+  padding: 6px 10px;
+  gap: 2px;
+}
+
+:root[data-compact="true"] .op-badge-main strong {
+  font-size: 18px;
+}
+
+:root[data-compact="true"] .op-badge-foot {
+  display: none;
+}
+
+:root[data-compact="true"] .op-guide-bar {
+  padding: 0 10px;
+}
+
+:root[data-compact="true"] .op-featured-list {
+  gap: 5px;
+}
+
+:root[data-compact="true"] .op-featured-row {
+  grid-template-columns: 68px 1fr;
+  gap: 6px;
+  padding: 3px 5px;
+}
+
+:root[data-compact="true"] .op-feat-thumb {
+  width: 68px;
+  height: 44px;
+}
+
+:root[data-compact="true"] .op-feat-body b {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
+:root[data-compact="true"] .op-wave-bars {
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+:root[data-compact="true"] .op-wave-date {
+  font-size: 9.5px;
+  min-height: 11px;
+}
+
+:root[data-compact="true"] .op-stats-plate {
+  overflow-y: auto;
+}
+
+:root[data-compact="true"] .op-stats-plate > .op-time-sec {
+  flex: none;
+  gap: 3px;
+}
+
+:root[data-compact="true"] .op-time-label {
+  font-size: 10.5px;
+}
+
+:root[data-compact="true"] .op-hour-grid {
+  gap: 2px;
+}
+
+:root[data-compact="true"] .op-hour-cell {
+  padding: 2px 1px;
+}
+
+:root[data-compact="true"] .op-hr-num {
+  font-size: 9.5px;
+}
+
+:root[data-compact="true"] .op-hr-val {
+  font-size: 11px;
+}
+
+:root[data-compact="true"] .op-wave-compact {
+  height: 36px;
+  padding-top: 2px;
+  padding-bottom: 0;
+}
+
+:root[data-compact="true"] .op-mugshot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 6px;
+}
+
+:root[data-compact="true"] .op-stats-row {
+  grid-template-columns: 140px 1fr 38px;
+  gap: 6px;
+}
+
+:root[data-compact="true"] .op-stats-row-name b {
+  font-size: 12.5px;
+}
+
+:root[data-compact="true"] .op-hour-cell {
+  padding: 3px 2px;
+}
+
+:root[data-compact="true"] .op-hr-val {
+  font-size: 11.5px;
+}
+
+:root[data-compact="true"] .op-band-body {
+  font-size: 13.5px;
+  padding: 2px 10px 1px;
+}
+
+:root[data-compact="true"] .op-band-code {
+  font-size: 12px;
+}
+
+:root[data-compact="true"] .op-dossier-avatar {
+  width: 78px !important;
+  height: 78px !important;
+}
+
+:root[data-compact="true"] .op-dossier-name-ja {
+  font-size: 21px;
 }
 
 /* Reduced motion */

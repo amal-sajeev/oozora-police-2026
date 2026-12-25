@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { StageCard } from "../stage/StageContext.jsx";
+import { StageCard, useStage } from "../stage/StageContext.jsx";
+import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
 import { t, categoryName, divisionName, pickReportHeadline } from "../i18n/translations.js";
 import {
@@ -12,6 +13,8 @@ import {
 } from "../components/TacticalPrimitives.jsx";
 
 export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpenDateArchive }) {
+  const { viewport } = useStage();
+  const L = computeStageLayout(viewport.w, viewport.h).stats;
   const s = t(lang);
   const maxCrime = Math.max(1, ...data.crimeCategories.map((c) => c.count));
   const maxDiv = Math.max(1, ...data.divisions.map((d) => d.reports));
@@ -29,9 +32,9 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
     <>
       <StageCard
         id="stats-crimes"
-        w={560}
-        h={356}
-        pose={makePose({ x: 548, y: 210, z: 18, rx: 0, ry: 2.2, rz: -0.4, s: 1, o: 1 })}
+        w={L.crimes.w}
+        h={L.crimes.h}
+        pose={makePose({ x: L.crimes.x, y: L.crimes.y, z: 18, rx: 0, ry: 2.2, rz: -0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
         label={s.statsCharges}
       >
@@ -67,9 +70,9 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
 
       <StageCard
         id="stats-divisions"
-        w={566}
-        h={356}
-        pose={makePose({ x: 1129, y: 210, z: 28, rx: 0, ry: -2.2, rz: 0.4, s: 1, o: 1 })}
+        w={L.divisions.w}
+        h={L.divisions.h}
+        pose={makePose({ x: L.divisions.x, y: L.divisions.y, z: 28, rx: 0, ry: -2.2, rz: 0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
         label={s.statsDivisions}
       >
@@ -96,9 +99,9 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
 
       <StageCard
         id="stats-time"
-        w={560}
-        h={368}
-        pose={makePose({ x: 548, y: 590, z: 22, rx: 0.8, ry: 1.8, rz: 0.3, s: 1, o: 1 })}
+        w={L.time.w}
+        h={L.time.h}
+        pose={makePose({ x: L.time.x, y: L.time.y, z: 22, rx: 0.8, ry: 1.8, rz: 0.3, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
         label={s.statsActivity}
       >
@@ -154,9 +157,9 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
 
       <StageCard
         id="stats-viral"
-        w={566}
-        h={368}
-        pose={makePose({ x: 1129, y: 590, z: 34, rx: 0.6, ry: -2.0, rz: -0.4, s: 1, o: 1 })}
+        w={L.viral.w}
+        h={L.viral.h}
+        pose={makePose({ x: L.viral.x, y: L.viral.y, z: 34, rx: 0.6, ry: -2.0, rz: -0.4, s: 1, o: 1 })}
         className="op-plate op-stats-plate"
         label={s.statsTop}
       >
