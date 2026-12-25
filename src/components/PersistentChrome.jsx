@@ -298,8 +298,6 @@ export function BottomGuideCard({ data, lang, onToggleLang, theme, onToggleTheme
 
       <div className="op-guide-keys">
         <kbd>1–5</kbd><span>{s.keysView}</span>
-        <kbd>/</kbd><span>{s.keysSearch}</span>
-        <kbd>ESC</kbd><span>{s.keysBack}</span>
       </div>
     </StageCard>
   );

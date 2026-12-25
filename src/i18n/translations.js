@@ -23,8 +23,6 @@ export const STRINGS = {
     calm: "Calm",
     full: "Full",
     keysView: "View",
-    keysSearch: "Search",
-    keysBack: "Back",
 
     // HQ
     dateRange: "Nov 20 – Dec 24",
@@ -175,8 +173,6 @@ export const STRINGS = {
     calm: "控えめ",
     full: "標準",
     keysView: "画面",
-    keysSearch: "検索",
-    keysBack: "戻る",
 
     dateRange: "11/20 – 12/24",
     watchClips: "証拠映像を見る",
