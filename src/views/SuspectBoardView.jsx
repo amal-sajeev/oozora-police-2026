@@ -8,9 +8,7 @@ import {
   unitName,
   categoryName,
   pickCharges,
-  pickReportHeadline,
-  isMostlyLatin,
-  googleTranslateUrl,
+  pickReportText,
 } from "../i18n/translations.js";
 import {
   BigNum,
@@ -76,7 +74,7 @@ export function SuspectBoardView({
   const suspectReports = useMemo(() => {
     if (!activeSuspect) return [];
     return data.reports
-      .filter((r) => r.suspects.includes(activeSuspect.id) && r.recordKind !== "stream_room")
+      .filter((r) => r.suspects.includes(activeSuspect.id) && (r.recordKind === "case_report" || r.recordKind === "talent_plea"))
       .sort((a, b) => (b.hasPlayableVideo ? 1 : 0) - (a.hasPlayableVideo ? 1 : 0) || b.metrics.likes - a.metrics.likes);
   }, [activeSuspect, data.reports]);
 
@@ -343,7 +341,7 @@ export function SuspectBoardView({
               {suspectReports.map((r) => {
                 const ev = evidenceByReportId.get(r.id);
                 const rCharges = pickCharges(r, lang);
-                const isJp = !isMostlyLatin(r.fullText);
+                const rBody = pickReportText(r, lang).replace(/\s+/g, " ").trim();
                 return (
                   <div key={r.id} className="op-case-stack-card">
                     <div className="op-csc-head">
@@ -364,9 +362,7 @@ export function SuspectBoardView({
                     )}
 
                     <p className="op-csc-text">
-                      {lang === "en" && isJp && r.summaryEn
-                        ? r.summaryEn
-                        : `${r.fullText.slice(0, 220)}${r.fullText.length > 220 ? "…" : ""}`}
+                      {`${rBody.slice(0, 220)}${rBody.length > 220 ? "…" : ""}`}
                     </p>
 
                     <div className="op-csc-actions">
@@ -389,17 +385,6 @@ export function SuspectBoardView({
                       <button type="button" className="op-btn op-btn-sm" onClick={() => onOpenReport(r.id)}>
                         <span>{s.fileBtn}</span>
                       </button>
-                      {lang === "en" && isJp && (
-                        <a
-                          href={googleTranslateUrl(r.fullText)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="op-btn op-btn-sm"
-                        >
-                          <span>{s.translate}</span>
-                          <Icon name="external" size={10} />
-                        </a>
-                      )}
                       <a href={r.url} target="_blank" rel="noopener noreferrer" className="op-btn op-btn-sm">
                         <Icon name="external" size={11} />
                         <span>{s.xPost}</span>

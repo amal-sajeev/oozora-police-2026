@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const allTweetsPath = path.join(rootDir, "oozora_police_2026_all_2026_tweets.json");
 const manifestPath = path.join(rootDir, "public", "vtubers", "manifest.json");
+const transCachePath = path.join(__dirname, "translations_cache_en.json");
+const classificationsPath = path.join(__dirname, "report_classifications.json");
 const outDir = path.join(rootDir, "public", "data");
 const outPath = path.join(outDir, "oozora_police_2026_enriched.json");
 
@@ -106,12 +108,13 @@ const CHARGE_EN_EXACT = {
   "バナナをセンシティブに扱い35Pを困惑させ、逆ギレ": "Banana Bit & Rage",
 };
 
-function translateChargeEn(raw) {
+function translateChargeEn(raw, transCache = {}) {
   const clean = String(raw || "").trim();
   if (!clean) return null;
   if (CHARGE_EN_EXACT[clean]) return CHARGE_EN_EXACT[clean];
   // Already mostly English
   if (/^[A-Za-z0-9\s'".,!?()/:&\-]+$/.test(clean)) return clean;
+  if (transCache[clean]) return transCache[clean].replace(/[."]+$/, "").trim();
   if (/詐欺|ぼったくり/.test(clean)) return "Fraud";
   if (/横領/.test(clean)) return "Embezzlement";
   if (/窃盗|盗み/.test(clean)) return "Theft";
@@ -125,6 +128,17 @@ function translateChargeEn(raw) {
   if (/自演/.test(clean)) return "Self-Staging";
   if (/未遂/.test(clean)) return "Attempted Offense";
   return null;
+}
+
+function cleanExcerpt(text, maxLen = 110) {
+  const s = String(text || "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/@oozorasubaru\b/gi, "")
+    .replace(/#(?:oozorapolice2026|oozorapolice|大空警察2026|大空警察)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length <= maxLen) return s;
+  return s.slice(0, maxLen).replace(/\s+\S*$/, "") + "…";
 }
 
 const CURATED_SUMMARIES_EN = {
@@ -477,6 +491,24 @@ function main() {
     }
   }
 
+  let transCache = {};
+  if (fs.existsSync(transCachePath)) {
+    try {
+      transCache = JSON.parse(fs.readFileSync(transCachePath, "utf8"));
+    } catch {
+      transCache = {};
+    }
+  }
+  let reportClassifications = {};
+  if (fs.existsSync(classificationsPath)) {
+    try {
+      reportClassifications = JSON.parse(fs.readFileSync(classificationsPath, "utf8"));
+    } catch {
+      reportClassifications = {};
+    }
+  }
+  const pickEn = (txt) => (txt && transCache[txt] ? transCache[txt] : txt || "");
+
   const rosterById = new Map(ROSTER_CATALOG.map((r) => [r.id, r]));
   const talentHandleMap = new Map(
     ROSTER_CATALOG.filter((r) => r.twitterHandle).map((r) => [r.twitterHandle.toLowerCase(), r.id])
@@ -489,6 +521,7 @@ function main() {
       url: t.url,
       createdAtJst: t.created_at_jst,
       text: t.text,
+      textEn: pickEn(t.text),
       lang: t.lang,
       metrics: t.metrics,
       media: t.media || [],
@@ -529,6 +562,10 @@ function main() {
   let unrelatedCount = 0;
   let totalLikes = 0;
   let totalViews = 0;
+  let translatedReports = 0;
+  let translatedContinuations = 0;
+  let translatedQuotes = 0;
+  let translatedChargesTotal = 0;
 
   for (const rec of rawReports) {
     const baseText = rec.full_report_text || rec.text || "";
@@ -645,36 +682,48 @@ function main() {
     }
 
     const charges = extractCharges(normBase);
-    const chargesEn = charges.map((c) => translateChargeEn(c)).filter(Boolean);
+    const chargesEn = charges.map((c) => translateChargeEn(c, transCache)).filter(Boolean);
+    translatedChargesTotal += chargesEn.length;
     const uniqueChargesEn = [...new Set(chargesEn)];
     const crimeCategories = classifyCrimes(normCombined, charges);
 
-    // Classify recordKind
+    // Classify recordKind (prefer Gemini decision model output when present)
+    const VALID_KINDS = new Set(["case_report", "talent_plea", "stream_room", "unrelated"]);
+    const clsEntry = reportClassifications[rec.id];
     let recordKind = "case_report";
-    const isTcgRestock = /再入荷|ホロライブカードゲーム|デッキレシピ|ショップ大会/.test(normBase) && !/大空警察/.test(normBase);
-    const isPureWaitingRoom =
-      hasStreamRoomLink &&
-      substantiveYt.length === 0 &&
-      videos.length === 0 &&
-      photos.length === 0 &&
-      suspects.length === 0 &&
-      charges.length === 0;
-    const isPureHype =
-      suspects.length === 0 &&
-      charges.length === 0 &&
-      substantiveYt.length === 0 &&
-      videos.length === 0 &&
-      photos.length === 0 &&
-      baseText.length < 95 &&
-      /(?:楽しみ|リアタイ|待機|配信日|きちゃ|大空警察だ|通報しよう)/.test(normBase);
+    let classificationReason = null;
 
-    if (authorTalentId) {
-      recordKind = "talent_plea";
-    } else if (isTcgRestock) {
-      recordKind = "unrelated";
-    } else if (isPureWaitingRoom || isPureHype) {
-      recordKind = "stream_room";
+    if (clsEntry && VALID_KINDS.has(clsEntry.kind)) {
+      recordKind = clsEntry.kind;
+      classificationReason = clsEntry.reason || null;
+    } else {
+      const isTcgRestock = /再入荷|ホロライブカードゲーム|デッキレシピ|ショップ大会/.test(normBase) && !/大空警察/.test(normBase);
+      const isPureWaitingRoom =
+        hasStreamRoomLink &&
+        substantiveYt.length === 0 &&
+        videos.length === 0 &&
+        photos.length === 0 &&
+        suspects.length === 0 &&
+        charges.length === 0;
+      const isPureHype =
+        suspects.length === 0 &&
+        charges.length === 0 &&
+        substantiveYt.length === 0 &&
+        videos.length === 0 &&
+        photos.length === 0 &&
+        baseText.length < 95 &&
+        /(?:楽しみ|リアタイ|待機|配信日|きちゃ|大空警察だ|通報しよう)/.test(normBase);
+
+      if (authorTalentId) {
+        recordKind = "talent_plea";
+      } else if (isTcgRestock) {
+        recordKind = "unrelated";
+      } else if (isPureWaitingRoom || isPureHype) {
+        recordKind = "stream_room";
+      }
     }
+
+    const isActualReport = recordKind === "case_report" || recordKind === "talent_plea";
 
     if (recordKind === "case_report") caseReportCount++;
     else if (recordKind === "talent_plea") talentPleaCount++;
@@ -683,29 +732,31 @@ function main() {
 
     const likes = rec.metrics?.likes || 0;
     const views = rec.metrics?.views || 0;
-    totalLikes += likes;
-    totalViews += views;
-
     const lang = rec.lang || "unknown";
-    langCounts.set(lang, (langCounts.get(lang) || 0) + 1);
-
-    // Timeline aggregation (JST)
     const jstStr = rec.created_at_jst || "";
     const dayKey = jstStr.slice(0, 10);
-    if (dayKey) {
-      if (!dailyMap.has(dayKey)) {
-        dailyMap.set(dayKey, { date: dayKey, total: 0, cases: 0, clips: 0, likes: 0 });
+
+    if (isActualReport) {
+      totalLikes += likes;
+      totalViews += views;
+      langCounts.set(lang, (langCounts.get(lang) || 0) + 1);
+
+      // Timeline aggregation (JST) — verified reports only
+      if (dayKey) {
+        if (!dailyMap.has(dayKey)) {
+          dailyMap.set(dayKey, { date: dayKey, total: 0, cases: 0, clips: 0, likes: 0 });
+        }
+        const d = dailyMap.get(dayKey);
+        d.total++;
+        d.cases++;
+        if (substantiveYt.length > 0 || videos.length > 0) d.clips++;
+        d.likes += likes;
       }
-      const d = dailyMap.get(dayKey);
-      d.total++;
-      if (recordKind === "case_report" || recordKind === "talent_plea") d.cases++;
-      if (substantiveYt.length > 0 || videos.length > 0) d.clips++;
-      d.likes += likes;
-    }
-    const hourMatch = jstStr.match(/T(\d{2}):/);
-    if (hourMatch) {
-      const h = parseInt(hourMatch[1], 10);
-      if (h >= 0 && h < 24) hourlyJst[h]++;
+      const hourMatch = jstStr.match(/T(\d{2}):/);
+      if (hourMatch) {
+        const h = parseInt(hourMatch[1], 10);
+        if (h >= 0 && h < 24) hourlyJst[h]++;
+      }
     }
 
     const primaryYt = substantiveYt[0] || null;
@@ -717,19 +768,30 @@ function main() {
     const hasPlayableVideo = Boolean(primaryYt || videos.length > 0);
     const hasEvidence = Boolean(hasPlayableVideo || photos.length > 0);
 
-    const primarySuspectNameEn = suspects[0] ? rosterById.get(suspects[0])?.nameEn : null;
-    const isLatin = rec.lang === "en" || rec.lang === "es" || rec.lang === "sv" || rec.lang === "in";
+    const textEn = pickEn(rec.text || "");
+    if (rec.text && transCache[rec.text]) translatedReports++;
+    const continuationsEn = (rec.continuation_tweets || []).map((c) => {
+      const cText = c.text || "";
+      if (cText && transCache[cText]) translatedContinuations++;
+      return {
+        id: c.id,
+        createdAtJst: c.created_at_jst,
+        text: cText,
+        textEn: pickEn(cText),
+        media: c.media || [],
+        urls: c.urls || [],
+      };
+    });
+    const fullTextEn = [textEn, ...continuationsEn.map((c) => c.textEn).filter(Boolean)].join("\n\n---\n\n");
+    const quotedTextEn = rec.quoted_status ? pickEn(rec.quoted_status.text || "") : null;
+    if (rec.quoted_status?.text && transCache[rec.quoted_status.text]) translatedQuotes++;
+
     const summaryEn =
       CURATED_SUMMARIES_EN[rec.id] ||
-      (isLatin
-        ? baseText.replace(/\s+/g, " ").replace(/@oozorasubaru\s*/gi, "").trim().slice(0, 120)
-        : uniqueChargesEn.length && primarySuspectNameEn
-        ? `${primarySuspectNameEn} — ${uniqueChargesEn[0]}`
-        : uniqueChargesEn.length
-        ? uniqueChargesEn[0]
-        : primarySuspectNameEn
-        ? `Report on ${primarySuspectNameEn}`
-        : null);
+      cleanExcerpt(textEn, 118) ||
+      (uniqueChargesEn[0] || null);
+
+    const previewTextEn = cleanExcerpt(CURATED_SUMMARIES_EN[rec.id] || textEn, 140);
 
     const enriched = {
       id: rec.id,
@@ -747,15 +809,11 @@ function main() {
         talentId: authorTalentId,
       },
       text: rec.text || "",
+      textEn,
       fullText: baseText,
+      fullTextEn,
       summaryEn,
-      continuations: (rec.continuation_tweets || []).map((c) => ({
-        id: c.id,
-        createdAtJst: c.created_at_jst,
-        text: c.text || "",
-        media: c.media || [],
-        urls: c.urls || [],
-      })),
+      continuations: continuationsEn,
       quotedStatus: rec.quoted_status
         ? {
             id: rec.quoted_status.id,
@@ -764,6 +822,7 @@ function main() {
             authorScreenName: rec.quoted_status.author_screen_name,
             authorName: rec.quoted_status.author_name,
             text: rec.quoted_status.text || "",
+            textEn: quotedTextEn,
             media: rec.quoted_status.media || [],
           }
         : null,
@@ -771,6 +830,7 @@ function main() {
       hashtags: rec.hashtags || [],
       metrics: rec.metrics || { likes: 0, reposts: 0, replies: 0, quotes: 0, views: 0 },
       recordKind,
+      classificationReason,
       suspects,
       charges,
       chargesEn: uniqueChargesEn,
@@ -788,8 +848,8 @@ function main() {
 
     enrichedReports.push(enriched);
 
-    // Update aggregate stats for substantive reports + talent pleas
-    if (recordKind === "case_report" || recordKind === "talent_plea") {
+    // Update aggregate stats for verified reports + talent pleas only
+    if (isActualReport) {
       for (const cid of crimeCategories) {
         crimeCounts.set(cid, (crimeCounts.get(cid) || 0) + 1);
       }
@@ -818,8 +878,8 @@ function main() {
       }
     }
 
-    // Build curated evidence items
-    if (recordKind !== "unrelated") {
+    // Build curated evidence items strictly from verified actual reports
+    if (isActualReport) {
       if (primaryYt) {
         const eKey = `yt:${primaryYt.videoId}:${enriched.id}`;
         if (!seenEvidenceKey.has(eKey)) {
@@ -846,6 +906,7 @@ function main() {
             authorName: enriched.author.name,
             authorScreenName: enriched.author.screenName,
             previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+            previewTextEn,
           });
         }
       } else if (videos.length > 0) {
@@ -871,6 +932,7 @@ function main() {
           authorName: enriched.author.name,
           authorScreenName: enriched.author.screenName,
           previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+            previewTextEn,
         });
       } else if (photos.length > 0 && recordKind === "case_report") {
         const p = photos[0];
@@ -895,6 +957,7 @@ function main() {
           authorName: enriched.author.name,
           authorScreenName: enriched.author.screenName,
           previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+            previewTextEn,
         });
       }
     }
@@ -924,7 +987,7 @@ function main() {
       topCharges: [...s.charges.entries()]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 6)
-        .map(([label, count]) => ({ label, labelEn: translateChargeEn(label) || null, count })),
+        .map(([label, count]) => ({ label, labelEn: translateChargeEn(label, transCache) || label, count })),
       crimeBreakdown: [...s.crimeCounts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([id, count]) => ({ id, count })),
@@ -1000,8 +1063,10 @@ function main() {
       all2026Tweets: rawAll.metadata?.totals?.all_2026_tweets || rawAll.tweets.length,
       caseReports: caseReportCount,
       talentPleas: talentPleaCount,
+      verifiedReports: caseReportCount + talentPleaCount,
       streamRoomShares: streamRoomCount,
       unrelatedFiltered: unrelatedCount,
+      filteredOut: streamRoomCount + unrelatedCount,
       accusedSuspects: suspectsList.filter((s) => s.reportCount > 0).length,
       playableVideos: evidenceItems.filter((e) => e.mediaKind !== "photo").length,
       timestampedYt: evidenceItems.filter((e) => e.mediaKind === "yt_timestamped").length,
@@ -1010,7 +1075,7 @@ function main() {
       photoExhibits: evidenceItems.filter((e) => e.mediaKind === "photo").length,
       totalLikes,
       totalViews,
-      threadReports: enrichedReports.filter((r) => r.continuations.length > 0).length,
+      threadReports: enrichedReports.filter((r) => (r.recordKind === "case_report" || r.recordKind === "talent_plea") && r.continuations.length > 0).length,
     },
     crimeCategories: CRIME_CATEGORIES.map((c) => ({
       ...c,
@@ -1030,7 +1095,13 @@ function main() {
 
   fs.writeFileSync(outPath, JSON.stringify(output), "utf8");
   console.log("[build:data] Wrote:", outPath);
-  console.log("[build:data] KPIs:", output.kpis);
+  console.log("[build:data] Translation coverage:", {
+    cacheEntries: Object.keys(transCache).length,
+    translatedReports,
+    translatedContinuations,
+    translatedQuotes,
+    translatedChargesTotal,
+  });
   console.log(
     "[build:data] Top 15 Suspects:",
     output.suspects.slice(0, 15).map((s) => `${s.nameEn}: ${s.reportCount} cases (${s.playableCount} vid, ${s.totalLikes}♥)`)

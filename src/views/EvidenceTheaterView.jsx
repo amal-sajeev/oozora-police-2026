@@ -6,8 +6,8 @@ import {
   talentName,
   pickCharges,
   pickReportHeadline,
+  pickFullText,
   isMostlyLatin,
-  googleTranslateUrl,
 } from "../i18n/translations.js";
 import {
   CornerAccent,
@@ -396,9 +396,11 @@ export function EvidenceTheaterView({
                 </div>
               )}
 
-              {lang === "en" && reportIsJp && activeReport.summaryEn ? (
+              {lang === "en" && reportIsJp ? (
                 <>
-                  <p className="op-ctx-summary">{activeReport.summaryEn}</p>
+                  <p className="op-ctx-text">
+                    {showOriginal ? activeReport.fullText : pickFullText(activeReport, lang)}
+                  </p>
                   <div className="op-ctx-inline-actions">
                     <button
                       type="button"
@@ -407,17 +409,7 @@ export function EvidenceTheaterView({
                     >
                       {showOriginal ? s.hideOriginal : s.showOriginal}
                     </button>
-                    <a
-                      href={googleTranslateUrl(activeReport.fullText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="op-link-btn mono"
-                    >
-                      <span>{s.translate}</span>
-                      <Icon name="external" size={10} />
-                    </a>
                   </div>
-                  {showOriginal && <p className="op-ctx-text op-is-orig">{activeReport.fullText}</p>}
                 </>
               ) : (
                 <p className="op-ctx-text">{activeReport.fullText}</p>

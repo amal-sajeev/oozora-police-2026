@@ -2226,6 +2226,26 @@ select {
   padding: 0 4px;
 }
 
+.op-tag-filtered {
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 0 4px;
+  letter-spacing: 0.04em;
+}
+
+.op-filtered-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #475569;
+  background: #f1f5f9;
+  border-left: 3px solid #94a3b8;
+  padding: 5px 8px;
+}
+
 .op-lr-meta { font-size: 10px; opacity: 0.78; flex: none; }
 
 .op-lr-text {
@@ -2362,6 +2382,18 @@ select {
   font-weight: 800;
   color: var(--ink3);
   margin-bottom: 3px;
+}
+
+.op-folder-header-actions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+}
+
+.op-btn.is-toggled {
+  background: var(--ink);
+  color: var(--cyan);
 }
 
 .op-folder-photos {

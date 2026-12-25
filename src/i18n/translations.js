@@ -32,6 +32,7 @@ export const STRINGS = {
     metrics: "METRICS",
     reportsLabel: "Reports",
     substantive: "cases",
+    filteredLabel: "filtered",
     clipsLabel: "Clips",
     timed: "timed",
     suspectsLabel: "Suspects",
@@ -70,8 +71,8 @@ export const STRINGS = {
     noMatch: "No matches.",
     reset: "Reset",
     originalJp: "Original",
-    showOriginal: "Original post",
-    hideOriginal: "Hide original",
+    showOriginal: "Original",
+    hideOriginal: "English",
 
     // Suspects
     suspectsBand: "SUSPECTS",
@@ -118,6 +119,7 @@ export const STRINGS = {
     loadMore: "Load more",
     remaining: "left",
     talentTag: "TALENT",
+    filteredTag: "FILTERED",
     openTheater: "Open in Clips",
     threadHead: "Thread",
     quoted: "Quoted",
@@ -165,6 +167,7 @@ export const STRINGS = {
     metrics: "集計",
     reportsLabel: "通報",
     substantive: "件",
+    filteredLabel: "件除外",
     clipsLabel: "映像",
     timed: "時間指定",
     suspectsLabel: "容疑者",
@@ -247,6 +250,7 @@ export const STRINGS = {
     loadMore: "もっと見る",
     remaining: "件",
     talentTag: "本人",
+    filteredTag: "対象外",
     openTheater: "証拠映像で開く",
     threadHead: "連投",
     quoted: "引用",
@@ -306,12 +310,32 @@ export function pickCharges(obj, lang) {
   return [];
 }
 
+export function pickReportText(report, lang) {
+  if (!report) return "";
+  if (lang === "ja") return report.text || "";
+  return report.textEn || report.text || "";
+}
+
+export function pickFullText(report, lang) {
+  if (!report) return "";
+  if (lang === "ja") return report.fullText || report.text || "";
+  return report.fullTextEn || report.textEn || report.fullText || report.text || "";
+}
+
+export function pickQuotedText(quoted, lang) {
+  if (!quoted) return "";
+  if (lang === "ja") return quoted.text || "";
+  return quoted.textEn || quoted.text || "";
+}
+
 export function pickReportHeadline(reportOrEv, lang) {
   if (!reportOrEv) return "";
   if (lang === "ja") {
     return (reportOrEv.charges?.[0] || reportOrEv.fullText || reportOrEv.previewText || "").replace(/\s+/g, " ").trim();
   }
   if (reportOrEv.summaryEn) return reportOrEv.summaryEn;
+  if (reportOrEv.previewTextEn) return reportOrEv.previewTextEn;
+  if (reportOrEv.textEn) return reportOrEv.textEn.replace(/\s+/g, " ").trim();
   if (reportOrEv.chargesEn?.[0]) return reportOrEv.chargesEn[0];
   return (reportOrEv.fullText || reportOrEv.previewText || "").replace(/\s+/g, " ").trim();
 }

@@ -7,8 +7,9 @@ import {
   categoryName,
   pickCharges,
   pickReportHeadline,
+  pickReportText,
+  pickQuotedText,
   isMostlyLatin,
-  googleTranslateUrl,
 } from "../i18n/translations.js";
 import {
   CornerAccent,
@@ -40,6 +41,7 @@ export function CaseArchiveView({
   const [mediaOnly, setMediaOnly] = useState("");
   const [sortBy, setSortBy] = useState("likes");
   const [visibleCount, setVisibleCount] = useState(90);
+  const [showOriginal, setShowOriginal] = useState(false);
 
   const suspectMap = useMemo(() => new Map(data.suspects.map((x) => [x.id, x])), [data]);
   const crimeMap = useMemo(() => new Map(data.crimeCategories.map((c) => [c.id, c])), [data]);
@@ -62,7 +64,7 @@ export function CaseArchiveView({
       if (mediaOnly === "photo" && r.photos.length === 0) return false;
       if (mediaOnly === "thread" && r.continuations.length === 0) return false;
       if (q) {
-        const hay = `${r.fullText} ${r.summaryEn || ""} ${r.author.name} ${r.author.screenName} ${r.charges.join(" ")} ${(r.chargesEn || []).join(" ")}`.toLowerCase();
+        const hay = `${r.fullText} ${r.fullTextEn || ""} ${r.summaryEn || ""} ${r.author.name} ${r.author.screenName} ${r.charges.join(" ")} ${(r.chargesEn || []).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -97,6 +99,7 @@ export function CaseArchiveView({
 
   const handlePickReport = (r) => {
     onSelectReport(r.id);
+    setShowOriginal(false);
     for (const key of engine?.cards?.keys() || []) {
       if (key.endsWith(":archive-folder")) {
         engine.impulseCard(key, { z: -20, rx: 2.2, ry: -3.5, rz: 0.5 });
@@ -227,6 +230,9 @@ export function CaseArchiveView({
                 <div className="op-lr-head">
                   <span className="op-lr-author">
                     {r.recordKind === "talent_plea" && <span className="op-tag-talent mono">{s.talentTag}</span>}
+                    {(r.recordKind === "stream_room" || r.recordKind === "unrelated") && (
+                      <span className="op-tag-filtered mono">{s.filteredTag}</span>
+                    )}
                     <b className="mono">@{r.author.screenName}</b>
                   </span>
                   <span className="mono op-lr-meta">
@@ -291,10 +297,21 @@ export function CaseArchiveView({
                   <span className="mono">@{activeReport.author.screenName} · {formatJstShort(activeReport.createdAtJst)}</span>
                 </div>
               </div>
-              <a href={activeReport.url} target="_blank" rel="noopener noreferrer" className="op-btn op-btn-sm">
-                <Icon name="external" size={11} />
-                <span>{s.xPost}</span>
-              </a>
+              <div className="op-folder-header-actions">
+                {lang === "en" && activeIsJp && (
+                  <button
+                    type="button"
+                    className={`op-btn op-btn-sm ${showOriginal ? "is-toggled" : ""}`}
+                    onClick={() => setShowOriginal((v) => !v)}
+                  >
+                    <span>{showOriginal ? s.hideOriginal : s.showOriginal}</span>
+                  </button>
+                )}
+                <a href={activeReport.url} target="_blank" rel="noopener noreferrer" className="op-btn op-btn-sm">
+                  <Icon name="external" size={11} />
+                  <span>{s.xPost}</span>
+                </a>
+              </div>
             </div>
 
             <div className="op-folder-metrics mono">
@@ -304,6 +321,13 @@ export function CaseArchiveView({
               <span>{activeReport.lang.toUpperCase()}</span>
             </div>
 
+            {(activeReport.recordKind === "stream_room" || activeReport.recordKind === "unrelated") && (
+              <div className="op-filtered-note mono">
+                <span className="op-tag-filtered">{s.filteredTag}</span>
+                <span>{activeReport.classificationReason || activeReport.recordKind}</span>
+              </div>
+            )}
+
             {activeCharges.length > 0 && (
               <div className="op-charge-row">
                 {activeCharges.map((ch) => (
@@ -312,22 +336,9 @@ export function CaseArchiveView({
               </div>
             )}
 
-            {lang === "en" && activeIsJp && activeReport.summaryEn && (
-              <div className="op-summary-callout">
-                <p>{activeReport.summaryEn}</p>
-                <a
-                  href={googleTranslateUrl(activeReport.fullText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="op-btn op-btn-sm"
-                >
-                  <span>{s.translate}</span>
-                  <Icon name="external" size={10} />
-                </a>
-              </div>
-            )}
-
-            <div className="op-folder-text">{activeReport.text}</div>
+            <div className="op-folder-text">
+              {showOriginal || lang === "ja" ? activeReport.text : pickReportText(activeReport, lang)}
+            </div>
 
             {activeReport.continuations.length > 0 && (
               <div className="op-thread-box">
@@ -338,7 +349,7 @@ export function CaseArchiveView({
                 {activeReport.continuations.map((c, idx) => (
                   <div key={c.id} className="op-thread-item">
                     <span className="mono op-thread-idx">{idx + 2}</span>
-                    <p>{c.text}</p>
+                    <p>{showOriginal || lang === "ja" ? c.text : c.textEn || c.text}</p>
                   </div>
                 ))}
               </div>
@@ -347,7 +358,11 @@ export function CaseArchiveView({
             {activeReport.quotedStatus && (
               <div className="op-quoted-box">
                 <span className="mono op-quoted-h">{s.quoted} @{activeReport.quotedStatus.authorScreenName}</span>
-                <p>{activeReport.quotedStatus.text}</p>
+                <p>
+                  {showOriginal || lang === "ja"
+                    ? activeReport.quotedStatus.text
+                    : pickQuotedText(activeReport.quotedStatus, lang)}
+                </p>
               </div>
             )}
 

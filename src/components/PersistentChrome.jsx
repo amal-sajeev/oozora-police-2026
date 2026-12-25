@@ -20,11 +20,11 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang })
   const counts = useMemo(() => {
     const k = data?.kpis || {};
     return {
-      hq: formatNumber(k.totalReports || 812),
+      hq: formatNumber(k.verifiedReports ?? (k.caseReports || 0) + (k.talentPleas || 0)),
       evidence: formatNumber(k.playableVideos || 0),
       suspects: formatNumber(k.accusedSuspects || 0),
       stats: "8",
-      archive: formatNumber(k.caseReports || 0),
+      archive: formatNumber((k.caseReports || 0) + (k.talentPleas || 0)),
     };
   }, [data]);
 

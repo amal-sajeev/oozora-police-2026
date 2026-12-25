@@ -113,8 +113,8 @@ export function HqOverviewView({
         </SkewBand>
         <div className="op-kpi-grid">
           <div className="op-kpi-cell">
-            <BigNum label={s.reportsLabel.toUpperCase()} value={formatNumber(k.totalReports)} tone="ink" size="lg" />
-            <small>{formatNumber(k.caseReports)} {s.substantive}</small>
+            <BigNum label={s.reportsLabel.toUpperCase()} value={formatNumber((k.caseReports || 0) + (k.talentPleas || 0))} tone="ink" size="lg" />
+            <small>{formatNumber(k.filteredOut ?? ((k.streamRoomShares || 0) + (k.unrelatedFiltered || 0)))} {s.filteredLabel}</small>
           </div>
           <div className="op-kpi-cell">
             <BigNum label={s.clipsLabel.toUpperCase()} value={formatNumber(k.playableVideos)} tone="red" size="lg" />

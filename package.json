@@ -7,7 +7,8 @@
     "setup:fonts": "node scripts/setup-fonts.mjs",
     "fetch:vtubers": "node scripts/fetch-vtuber-assets.mjs",
     "build:data": "node scripts/build-dataset.mjs",
-    "prepare:all": "node scripts/setup-fonts.mjs && node scripts/fetch-vtuber-assets.mjs && node scripts/build-dataset.mjs",
+    "translate:en": "node scripts/translate-posts.mjs",
+    "prepare:all": "node scripts/setup-fonts.mjs && node scripts/fetch-vtuber-assets.mjs && node scripts/translate-posts.mjs && node scripts/build-dataset.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --outDir docs --port 4173"

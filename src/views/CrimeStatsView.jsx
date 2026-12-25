@@ -19,7 +19,7 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
   const maxLang = Math.max(1, ...data.languages.map((l) => l.count));
 
   const viralReports = useMemo(
-    () => data.reports.filter((r) => r.recordKind !== "stream_room").slice(0, 8),
+    () => data.reports.filter((r) => r.recordKind === "case_report" || r.recordKind === "talent_plea").slice(0, 8),
     [data]
   );
 
