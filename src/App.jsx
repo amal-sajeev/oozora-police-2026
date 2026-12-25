@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { StageHost, StageProvider, ROUTES, useStage } from "./stage/StageContext.jsx";
 import { BottomGuideCard, BroadcastBadgeCard, CommandMenuCard } from "./components/PersistentChrome.jsx";
 import { ThemeWelcomeModal } from "./components/ThemeWelcomeModal.jsx";
@@ -42,6 +42,53 @@ function LangBridge({ lang, theme }) {
   return null;
 }
 
+const VALID_ROUTE_IDS = new Set(["hq", "evidence", "suspects", "stats", "archive"]);
+
+const EMPTY_NAV = {
+  route: "hq",
+  selectedSuspectId: null,
+  selectedEvidenceId: null,
+  evidenceSuspectFilter: null,
+  selectedReportId: null,
+  archiveCrimeFilter: "",
+  archiveDateFilter: "",
+};
+
+function navToHash(n) {
+  const params = new URLSearchParams();
+  let path = `/${n.route}`;
+  if (n.route === "suspects" && n.selectedSuspectId) {
+    path += `/${encodeURIComponent(n.selectedSuspectId)}`;
+  } else if (n.route === "evidence") {
+    if (n.selectedEvidenceId) params.set("ev", n.selectedEvidenceId);
+    if (n.evidenceSuspectFilter) params.set("suspect", n.evidenceSuspectFilter);
+  } else if (n.route === "archive") {
+    if (n.selectedReportId) params.set("report", n.selectedReportId);
+    if (n.archiveCrimeFilter) params.set("crime", n.archiveCrimeFilter);
+    if (n.archiveDateFilter) params.set("date", n.archiveDateFilter);
+  }
+  const qs = params.toString();
+  return `#${path}${qs ? `?${qs}` : ""}`;
+}
+
+function parseHashToNav(hash) {
+  const raw = String(hash || "").replace(/^#/, "");
+  if (!raw || raw === "/") return { ...EMPTY_NAV };
+  const [pathPart, queryPart = ""] = raw.split("?");
+  const segs = pathPart.split("/").filter(Boolean);
+  const route = VALID_ROUTE_IDS.has(segs[0]) ? segs[0] : "hq";
+  const params = new URLSearchParams(queryPart);
+  return {
+    route,
+    selectedSuspectId: route === "suspects" && segs[1] ? decodeURIComponent(segs[1]) : null,
+    selectedEvidenceId: route === "evidence" ? params.get("ev") || null : null,
+    evidenceSuspectFilter: route === "evidence" ? params.get("suspect") || null : null,
+    selectedReportId: route === "archive" ? params.get("report") || null : null,
+    archiveCrimeFilter: route === "archive" ? params.get("crime") || "" : "",
+    archiveDateFilter: route === "archive" ? params.get("date") || "" : "",
+  };
+}
+
 function OozoraAppShell() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -49,13 +96,54 @@ function OozoraAppShell() {
   const [theme, setTheme] = useState(() => getInitialTheme());
   const [showThemeWelcome, setShowThemeWelcome] = useState(() => shouldShowThemeWelcome());
 
-  const [route, setRoute] = useState("hq");
-  const [selectedSuspectId, setSelectedSuspectId] = useState(null);
-  const [selectedEvidenceId, setSelectedEvidenceId] = useState(null);
-  const [evidenceSuspectFilter, setEvidenceSuspectFilter] = useState(null);
-  const [selectedReportId, setSelectedReportId] = useState(null);
-  const [archiveCrimeFilter, setArchiveCrimeFilter] = useState("");
-  const [archiveDateFilter, setArchiveDateFilter] = useState("");
+  const [nav, setNav] = useState(() =>
+    typeof window !== "undefined" ? parseHashToNav(window.location.hash) : { ...EMPTY_NAV }
+  );
+  const navRef = useRef(nav);
+  navRef.current = nav;
+
+  const {
+    route,
+    selectedSuspectId,
+    selectedEvidenceId,
+    evidenceSuspectFilter,
+    selectedReportId,
+    archiveCrimeFilter,
+    archiveDateFilter,
+  } = nav;
+
+  useEffect(() => {
+    const initial = navRef.current;
+    try {
+      window.history.replaceState(initial, "", navToHash(initial));
+    } catch {}
+    const onPopState = (e) => {
+      const restored =
+        e.state && VALID_ROUTE_IDS.has(e.state.route)
+          ? { ...EMPTY_NAV, ...e.state }
+          : parseHashToNav(window.location.hash);
+      navRef.current = restored;
+      setNav(restored);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const commitNav = useCallback((updater, { mode = "push" } = {}) => {
+    const prev = navRef.current;
+    const next = typeof updater === "function" ? updater(prev) : { ...prev, ...updater };
+    const prevHash = navToHash(prev);
+    const nextHash = navToHash(next);
+    navRef.current = next;
+    setNav(next);
+    try {
+      if (mode === "replace") {
+        window.history.replaceState(next, "", nextHash);
+      } else if (nextHash !== prevHash) {
+        window.history.pushState(next, "", nextHash);
+      }
+    } catch {}
+  }, []);
 
   const s = t(lang);
 
@@ -137,49 +225,116 @@ function OozoraAppShell() {
     };
   }, []);
 
-  const navigate = useCallback((nextRoute) => {
-    setRoute(nextRoute);
-  }, []);
+  const navigate = useCallback(
+    (nextRoute) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: nextRoute,
+        selectedSuspectId:
+          nextRoute === "suspects" && prev.route === "suspects" ? null : prev.selectedSuspectId,
+      }));
+    },
+    [commitNav]
+  );
 
-  const openSuspect = useCallback((suspectId) => {
-    setSelectedSuspectId(suspectId);
-    setRoute("suspects");
-  }, []);
+  const openSuspect = useCallback(
+    (suspectId) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: "suspects",
+        selectedSuspectId: suspectId,
+      }));
+    },
+    [commitNav]
+  );
+
+  const clearSuspect = useCallback(() => {
+    commitNav((prev) => ({ ...prev, selectedSuspectId: null }));
+  }, [commitNav]);
 
   const openSuspectClips = useCallback(
     (suspectId) => {
-      setEvidenceSuspectFilter(suspectId);
       const firstEv = data?.evidenceItems?.find(
         (e) => e.suspects.includes(suspectId) && e.mediaKind !== "photo"
       );
-      setSelectedEvidenceId(firstEv?.id || null);
-      setRoute("evidence");
+      commitNav((prev) => ({
+        ...prev,
+        route: "evidence",
+        evidenceSuspectFilter: suspectId,
+        selectedEvidenceId: firstEv?.id || null,
+      }));
     },
-    [data]
+    [data, commitNav]
   );
 
-  const openEvidence = useCallback((evidenceId) => {
-    setSelectedEvidenceId(evidenceId);
-    setEvidenceSuspectFilter(null);
-    setRoute("evidence");
-  }, []);
+  const openEvidence = useCallback(
+    (evidenceId) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: "evidence",
+        selectedEvidenceId: evidenceId,
+        evidenceSuspectFilter: null,
+      }));
+    },
+    [commitNav]
+  );
 
-  const openReport = useCallback((reportId) => {
-    setSelectedReportId(reportId);
-    setRoute("archive");
-  }, []);
+  const openReport = useCallback(
+    (reportId) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: "archive",
+        selectedReportId: reportId,
+      }));
+    },
+    [commitNav]
+  );
 
-  const openCrimeArchive = useCallback((crimeId) => {
-    setArchiveCrimeFilter(crimeId);
-    setArchiveDateFilter("");
-    setRoute("archive");
-  }, []);
+  const openCrimeArchive = useCallback(
+    (crimeId) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: "archive",
+        archiveCrimeFilter: crimeId,
+        archiveDateFilter: "",
+        selectedReportId: null,
+      }));
+    },
+    [commitNav]
+  );
 
-  const openDateArchive = useCallback((dateKey) => {
-    setArchiveDateFilter(dateKey);
-    setArchiveCrimeFilter("");
-    setRoute("archive");
-  }, []);
+  const openDateArchive = useCallback(
+    (dateKey) => {
+      commitNav((prev) => ({
+        ...prev,
+        route: "archive",
+        archiveDateFilter: dateKey,
+        archiveCrimeFilter: "",
+        selectedReportId: null,
+      }));
+    },
+    [commitNav]
+  );
+
+  const selectEvidenceInline = useCallback(
+    (evidenceId) => commitNav((prev) => ({ ...prev, selectedEvidenceId: evidenceId }), { mode: "replace" }),
+    [commitNav]
+  );
+
+  const setEvidenceSuspectFilterInline = useCallback(
+    (suspectId) => commitNav((prev) => ({ ...prev, evidenceSuspectFilter: suspectId }), { mode: "replace" }),
+    [commitNav]
+  );
+
+  const selectReportInline = useCallback(
+    (reportId) => commitNav((prev) => ({ ...prev, selectedReportId: reportId }), { mode: "replace" }),
+    [commitNav]
+  );
+
+  const clearArchiveFiltersInline = useCallback(
+    () => commitNav((prev) => ({ ...prev, archiveCrimeFilter: "", archiveDateFilter: "" }), { mode: "replace" }),
+    [commitNav]
+  );
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -188,7 +343,7 @@ function OozoraAppShell() {
         if (inInput) {
           e.target.blur();
         } else if (route === "suspects" && selectedSuspectId) {
-          setSelectedSuspectId(null);
+          clearSuspect();
         }
         return;
       }
@@ -204,12 +359,12 @@ function OozoraAppShell() {
       const match = ROUTES.find((r) => r.key === e.key);
       if (match) {
         e.preventDefault();
-        setRoute(match.id);
+        navigate(match.id);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [route, selectedSuspectId]);
+  }, [route, selectedSuspectId, clearSuspect, navigate]);
 
   if (error) {
     return (
@@ -260,8 +415,8 @@ function OozoraAppShell() {
                     lang={lang}
                     selectedEvidenceId={selectedEvidenceId}
                     suspectFilter={evidenceSuspectFilter}
-                    onSelectEvidence={setSelectedEvidenceId}
-                    onSetSuspectFilter={setEvidenceSuspectFilter}
+                    onSelectEvidence={selectEvidenceInline}
+                    onSetSuspectFilter={setEvidenceSuspectFilterInline}
                     onSelectSuspect={openSuspect}
                     onOpenReport={openReport}
                   />
@@ -272,8 +427,8 @@ function OozoraAppShell() {
                     data={data}
                     lang={lang}
                     selectedSuspectId={selectedSuspectId}
-                    onSelectSuspect={setSelectedSuspectId}
-                    onClearSuspect={() => setSelectedSuspectId(null)}
+                    onSelectSuspect={openSuspect}
+                    onClearSuspect={clearSuspect}
                     onPlayEvidence={openEvidence}
                     onOpenReport={openReport}
                   />
@@ -297,13 +452,10 @@ function OozoraAppShell() {
                     selectedReportId={selectedReportId}
                     initialCrimeFilter={archiveCrimeFilter}
                     initialDateFilter={archiveDateFilter}
-                    onSelectReport={setSelectedReportId}
+                    onSelectReport={selectReportInline}
                     onSelectSuspect={openSuspect}
                     onPlayEvidence={openEvidence}
-                    onClearExternalFilters={() => {
-                      setArchiveCrimeFilter("");
-                      setArchiveDateFilter("");
-                    }}
+                    onClearExternalFilters={clearArchiveFiltersInline}
                   />
                 );
               default:

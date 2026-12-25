@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
@@ -39,6 +39,14 @@ export function CaseArchiveView({
   const [search, setSearch] = useState("");
   const [crimeFilter, setCrimeFilter] = useState(initialCrimeFilter || "");
   const [dateFilter, setDateFilter] = useState(initialDateFilter || "");
+
+  useEffect(() => {
+    setCrimeFilter(initialCrimeFilter || "");
+  }, [initialCrimeFilter]);
+
+  useEffect(() => {
+    setDateFilter(initialDateFilter || "");
+  }, [initialDateFilter]);
   const [suspectFilter, setSuspectFilter] = useState("");
   const [mediaOnly, setMediaOnly] = useState("");
   const [sortBy, setSortBy] = useState("likes");

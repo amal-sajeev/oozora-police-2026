@@ -1951,6 +1951,19 @@ select {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.op-case-stack-card:hover {
+  background: rgba(56, 214, 255, 0.14);
+  border-color: var(--cyan-d);
+  transform: translateY(-1px);
+}
+
+.op-case-stack-card:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 .op-csc-head {
@@ -3195,6 +3208,7 @@ select {
 :root[data-theme="dark"] .op-ledger-row:hover,
 :root[data-theme="dark"] .op-viral-row:hover,
 :root[data-theme="dark"] .op-suspect-pill:hover,
+:root[data-theme="dark"] .op-case-stack-card:hover,
 :root[data-theme="dark"] .op-stats-row:hover {
   background: rgba(34, 229, 255, 0.14);
   border-color: #22e5ff;

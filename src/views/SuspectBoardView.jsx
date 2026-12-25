@@ -451,7 +451,19 @@ export function SuspectBoardView({
                 const rCharges = pickCharges(r, lang);
                 const rBody = pickReportText(r, lang).replace(/\s+/g, " ").trim();
                 return (
-                  <div key={r.id} className="op-case-stack-card">
+                  <div
+                    key={r.id}
+                    role="button"
+                    tabIndex={0}
+                    className="op-case-stack-card"
+                    onClick={() => onOpenReport(r.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onOpenReport(r.id);
+                      }
+                    }}
+                  >
                     <div className="op-csc-head">
                       <span className="op-csc-author">
                         <b>@{r.author.screenName}</b>
@@ -478,7 +490,10 @@ export function SuspectBoardView({
                         <button
                           type="button"
                           className="op-btn op-btn-primary op-btn-sm"
-                          onClick={() => onPlayEvidence(ev.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onPlayEvidence(ev.id);
+                          }}
                         >
                           <Icon name={ev.mediaKind === "photo" ? "photo" : "play"} size={11} />
                           <span>
@@ -490,10 +505,23 @@ export function SuspectBoardView({
                           </span>
                         </button>
                       )}
-                      <button type="button" className="op-btn op-btn-sm" onClick={() => onOpenReport(r.id)}>
+                      <button
+                        type="button"
+                        className="op-btn op-btn-sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenReport(r.id);
+                        }}
+                      >
                         <span>{s.fileBtn}</span>
                       </button>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="op-btn op-btn-sm">
+                      <a
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="op-btn op-btn-sm"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <Icon name="external" size={11} />
                         <span>{s.xPost}</span>
                       </a>
