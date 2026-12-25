@@ -58,7 +58,8 @@ export function SuspectBoardView({
     { id: "ALL", label: s.divAll },
     { id: "HOLOLIVE JP", label: s.divJp },
     { id: "ReGLOSS & FLOW GLOW", label: s.divDevis },
-    { id: "アソビ☆まわり隊！ & holoAN", label: s.divAsobi },
+    { id: "アソビ☆まわり隊！", label: s.divAsobi },
+    { id: "holoAN", label: s.divHoloAn },
     { id: "HOLOLIVE EN", label: s.divEn },
     { id: "HOLOLIVE ID", label: s.divId },
     { id: "SPECIAL", label: s.divStaff },
@@ -304,7 +305,9 @@ export function SuspectBoardView({
               )}
               <div className="op-dossier-meta">
                 <span className="op-div-tag" style={{ background: activeSuspect.accentColor }}>
-                  {divisionName(activeSuspect, lang)} · {unitName(activeSuspect, lang)}
+                  {divisionName(activeSuspect, lang) === unitName(activeSuspect, lang)
+                    ? divisionName(activeSuspect, lang)
+                    : `${divisionName(activeSuspect, lang)} · ${unitName(activeSuspect, lang)}`}
                 </span>
                 {ytLinkProps ? (
                   <a

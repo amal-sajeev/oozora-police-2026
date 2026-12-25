@@ -19,7 +19,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const DIVISION_EN_MAP = {
   "HOLOLIVE JP": "hololive JP",
   "ReGLOSS & FLOW GLOW": "DEV_IS",
-  "アソビ☆まわり隊！ & holoAN": "Asobi & holoAN",
+  "アソビ☆まわり隊！": "Asobi Mawaritai!",
+  holoAN: "holoAN",
   "HOLOLIVE EN": "hololive EN",
   "HOLOLIVE ID": "hololive ID",
   SPECIAL: "Special",
@@ -97,7 +98,7 @@ const CHARGE_EN_EXACT = {
   "棒読み罪": "Deadpan Script Reading",
   "ラキハラ罪": "Lucky-Phrase Harassment",
   "女児だから無罪": "\"Too Young\" Defense",
-  "ブッキー放置罪": "Abandoning Fubuki",
+  "ブッキー放置罪": "Leaving Bukky Unchecked",
   "○人教唆、○人企図": "Murder Incitement",
   "●人罪": "Murder",
   "無自覚主人公": "Oblivious Protagonist",
@@ -178,6 +179,10 @@ const CURATED_SUMMARIES_EN = {
   "2123834861152854517": "Ollie makes wild demands on No-Bra Day",
   "2123958810675122321": "Noel clones herself in Tomodachi Life",
   "2124064631459365058": "Tsuzuri & Kyoko frame Sopia over stolen Minecraft food",
+};
+
+const CURATED_CHARGES = {
+  "2123753006298775585": ["棒読み罪", "ブッキー放置罪"],
 };
 
 const CRIME_CATEGORIES = [
@@ -458,9 +463,11 @@ function extractCharges(normText) {
     addCharge(m[1]);
   }
 
-  const inlineCrimeRe = /([一-龠ぁ-んァ-ヴー]{2,14}(?:詐欺罪|窃盗罪|殺人罪|脅迫罪|横領罪|放火罪|強要罪|濡れ衣罪|身代わり罪|自演罪|棒読み罪|匂い嗅ぎ罪|ぼったくり罪|告訴等罪|暗殺未遂))/g;
+  const inlineCrimeRe = /([一-龠ぁ-んァ-ヴー]{0,14}(?:詐欺罪|窃盗罪|殺人罪|脅迫罪|横領罪|放火罪|強要罪|濡れ衣罪|身代わり罪|自演罪|棒読み罪|匂い嗅ぎ罪|ぼったくり罪|告訴等罪|暗殺未遂))/g;
   for (const m of normText.matchAll(inlineCrimeRe)) {
-    addCharge(m[1]);
+    const candidate = m[1];
+    if (charges.some((existing) => existing.includes(candidate))) continue;
+    addCharge(candidate);
   }
 
   return charges.slice(0, 4);
@@ -717,7 +724,8 @@ function main() {
       }
     }
 
-    const charges = extractCharges(normBase);
+    const extractedCharges = extractCharges(normBase);
+    const charges = extractedCharges.length > 0 ? extractedCharges : (CURATED_CHARGES[rec.id] || []);
     const chargesEn = charges.map((c) => translateChargeEn(c, transCache)).filter(Boolean);
     translatedChargesTotal += chargesEn.length;
     const uniqueChargesEn = [...new Set(chargesEn)];

@@ -1580,6 +1580,25 @@ select {
   background: #000;
 }
 
+.op-video-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.op-video-fallback .op-monitor-photo {
+  opacity: 0.48;
+  filter: blur(2px);
+}
+
+.op-video-fallback-btn {
+  position: absolute;
+  z-index: 2;
+}
+
 .op-monitor-photo-wrap {
   width: 100%;
   height: 100%;
@@ -1730,6 +1749,7 @@ select {
   overflow-y: auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  align-content: start;
   gap: 9px;
   padding: 8px 6px 8px 2px;
   /* Police height-chart horizontal lines */

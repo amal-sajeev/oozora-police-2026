@@ -41,6 +41,7 @@ export function EvidenceTheaterView({
   const [showOriginal, setShowOriginal] = useState(false);
   const [visibleCount, setVisibleCount] = useState(36);
   const [iframeReady, setIframeReady] = useState(false);
+  const [videoError, setVideoError] = useState(false);
 
   // Defer YouTube iframe instantiation until after the initial 3D entrance fly-in settles
   useEffect(() => {
@@ -102,6 +103,7 @@ export function EvidenceTheaterView({
     if (!activeItem) return;
     setActiveStartSec(activeItem.startSeconds || activeItem.timestamps?.[0]?.seconds || 0);
     setShowOriginal(false);
+    setVideoError(false);
   }, [activeItem?.id]);
 
   useEffect(() => {
@@ -334,15 +336,39 @@ export function EvidenceTheaterView({
           )}
 
           {isXVideo && (
-            <video
-              key={activeItem.videoUrl}
-              src={activeItem.videoUrl}
-              poster={activeItem.thumbnailUrl}
-              controls
-              playsInline
-              referrerPolicy="no-referrer"
-              className="op-monitor-video"
-            />
+            videoError ? (
+              <div className="op-video-fallback">
+                <img
+                  src={activeItem.thumbnailUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="op-monitor-photo"
+                />
+                {activeReport && (
+                  <a
+                    href={activeReport.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="op-btn op-btn-primary op-video-fallback-btn"
+                  >
+                    <Icon name="external" size={13} />
+                    <span>Watch on X</span>
+                  </a>
+                )}
+              </div>
+            ) : (
+              <video
+                key={activeItem.videoUrl}
+                src={activeItem.videoUrl}
+                poster={activeItem.thumbnailUrl}
+                controls
+                playsInline
+                preload="metadata"
+                onError={() => setVideoError(true)}
+                onLoadedMetadata={() => setVideoError(false)}
+                className="op-monitor-video"
+              />
+            )
           )}
 
           {isPhoto && (
