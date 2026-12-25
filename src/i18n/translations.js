@@ -121,6 +121,8 @@ export const STRINGS = {
     // Archive
     archiveBand: "ARCHIVE",
     caseFileBand: "CASE FILE",
+    showCaseList: "SHOW CASE LIST",
+    showClipList: "SHOW CLIP LIST",
     scopeCases: "Cases",
     scopeAll: "All",
     clear: "Clear",
@@ -266,6 +268,8 @@ export const STRINGS = {
 
     archiveBand: "全通報",
     caseFileBand: "調書",
+    showCaseList: "調書一覧を表示",
+    showClipList: "証拠映像一覧を表示",
     scopeCases: "本通報",
     scopeAll: "全件",
     clear: "解除",

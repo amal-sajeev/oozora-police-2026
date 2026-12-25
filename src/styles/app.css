@@ -2729,6 +2729,25 @@ select {
   visibility: visible !important;
 }
 
+#card-stage.is-narrow .op-archive-ledger.is-list-collapsed,
+#card-stage.is-narrow .op-theater-deck.is-list-collapsed {
+  display: none;
+}
+
+.op-mobile-list-toggle {
+  display: none;
+}
+
+#card-stage.is-narrow .op-mobile-list-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  margin: 0 0 8px;
+}
+
+#card-stage.is-narrow .op-mobile-content-target {
+  scroll-margin-top: 112px;
+}
+
 #card-stage.is-narrow .op-hq-hero-grid,
 #card-stage.is-narrow .op-ctx-body {
   grid-template-columns: 1fr;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
@@ -33,6 +33,9 @@ export function EvidenceTheaterView({
   const { engine, viewport } = useStage();
   const L = computeStageLayout(viewport.w, viewport.h).evidence;
   const s = t(lang);
+  const [listCollapsed, setListCollapsed] = useState(false);
+  const listStartRef = useRef(null);
+  const contentRef = useRef(null);
   const [mediaFilter, setMediaFilter] = useState("playable");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("likes");
@@ -126,6 +129,7 @@ export function EvidenceTheaterView({
 
   const handleSelectCartridge = (item) => {
     onSelectEvidence(item.id);
+    if (viewport.narrow) setListCollapsed(true);
     engine?.impulseCard(findCardKey("theater-monitor"), { z: -26, rx: 3.5, ry: -5.2, rz: 0.9 });
     engine?.spawnPulse(1025, 290, "#f03c2e", 0.55);
   };
@@ -163,6 +167,25 @@ export function EvidenceTheaterView({
   const reportIsJp = activeReport ? !isMostlyLatin(activeReport.fullText) : false;
   const activeCharges = activeReport ? pickCharges(activeReport, lang) : [];
 
+  useEffect(() => {
+    if (viewport.narrow && selectedEvidenceId) setListCollapsed(true);
+  }, [selectedEvidenceId, viewport.narrow]);
+
+  useEffect(() => {
+    if (!viewport.narrow || !listCollapsed) return;
+    const frame = window.requestAnimationFrame(() => {
+      contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [listCollapsed, activeItem?.id, viewport.narrow]);
+
+  const showClipList = () => {
+    setListCollapsed(false);
+    window.requestAnimationFrame(() => {
+      listStartRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   return (
     <>
       <StageCard
@@ -170,14 +193,14 @@ export function EvidenceTheaterView({
         w={L.deck.w}
         h={L.deck.h}
         pose={makePose({ x: L.deck.x, y: L.deck.y, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
-        className="op-plate op-theater-deck"
+        className={`op-plate op-theater-deck ${listCollapsed ? "is-list-collapsed" : ""}`}
         label={s.clipsBand}
       >
         <SkewBand tone="ink" right={`${filteredItems.length}`}>
           <span>{s.clipsBand}</span>
         </SkewBand>
 
-        <div className="op-filter-tabs">
+        <div className="op-filter-tabs" ref={listStartRef}>
           {mediaFilters.map((f) => (
             <button
               key={f.id}
@@ -308,7 +331,13 @@ export function EvidenceTheaterView({
           <span>{isXVideo ? s.monX : isPhoto ? s.monPhoto : s.monYt}</span>
         </SkewBand>
 
-        <div className="op-monitor-screen">
+        {listCollapsed && (
+          <button type="button" className="op-btn op-mobile-list-toggle" onClick={showClipList}>
+            {s.showClipList}
+          </button>
+        )}
+
+        <div className="op-monitor-screen op-mobile-content-target" ref={contentRef}>
           {!activeItem && <div className="op-empty-state">{s.emptySelect}</div>}
 
           {isYouTube && (

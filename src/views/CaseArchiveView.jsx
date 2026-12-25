@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
@@ -35,6 +35,9 @@ export function CaseArchiveView({
   const { engine, viewport } = useStage();
   const L = computeStageLayout(viewport.w, viewport.h).archive;
   const s = t(lang);
+  const [listCollapsed, setListCollapsed] = useState(false);
+  const listStartRef = useRef(null);
+  const contentRef = useRef(null);
   const [scope, setScope] = useState("substantive");
   const [search, setSearch] = useState("");
   const [crimeFilter, setCrimeFilter] = useState(initialCrimeFilter || "");
@@ -99,6 +102,25 @@ export function CaseArchiveView({
   const activeCharges = activeReport ? pickCharges(activeReport, lang) : [];
   const activeIsJp = activeReport ? !isMostlyLatin(activeReport.fullText) : false;
 
+  useEffect(() => {
+    if (viewport.narrow && selectedReportId) setListCollapsed(true);
+  }, [selectedReportId, viewport.narrow]);
+
+  useEffect(() => {
+    if (!viewport.narrow || !listCollapsed) return;
+    const frame = window.requestAnimationFrame(() => {
+      contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [listCollapsed, activeReport?.id, viewport.narrow]);
+
+  const showCaseList = () => {
+    setListCollapsed(false);
+    window.requestAnimationFrame(() => {
+      listStartRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   const impulseLedger = () => {
     for (const key of engine?.cards?.keys() || []) {
       if (key.endsWith(":archive-ledger")) {
@@ -109,6 +131,7 @@ export function CaseArchiveView({
 
   const handlePickReport = (r) => {
     onSelectReport(r.id);
+    if (viewport.narrow) setListCollapsed(true);
     setShowOriginal(false);
     for (const key of engine?.cards?.keys() || []) {
       if (key.endsWith(":archive-folder")) {
@@ -124,14 +147,14 @@ export function CaseArchiveView({
         w={L.ledger.w}
         h={L.ledger.h}
         pose={makePose({ x: L.ledger.x, y: L.ledger.y, z: 10, rx: 0, ry: 2.0, rz: 0, s: 1, o: 1 })}
-        className="op-plate op-archive-ledger"
+        className={`op-plate op-archive-ledger ${listCollapsed ? "is-list-collapsed" : ""}`}
         label={s.archiveBand}
       >
         <SkewBand tone="ink" right={`${filtered.length} / ${data.kpis.totalReports}`}>
           <span>{s.archiveBand}</span>
         </SkewBand>
 
-        <div className="op-archive-filters">
+        <div className="op-archive-filters" ref={listStartRef}>
           <div className="op-filter-row">
             <button
               type="button"
@@ -288,10 +311,16 @@ export function CaseArchiveView({
           <span>{s.caseFileBand}</span>
         </SkewBand>
 
+        {listCollapsed && (
+          <button type="button" className="op-btn op-mobile-list-toggle" onClick={showCaseList}>
+            {s.showCaseList}
+          </button>
+        )}
+
         {!activeReport ? (
           <div className="op-empty-state">{s.emptySelect}</div>
         ) : (
-          <div className="op-folder-scroll">
+          <div className="op-folder-scroll op-mobile-content-target" ref={contentRef}>
             <div className="op-folder-author">
               <div className="op-fa-left">
                 {activeReport.author.avatarUrl && (
