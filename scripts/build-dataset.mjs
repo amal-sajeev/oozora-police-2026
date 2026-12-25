@@ -471,7 +471,7 @@ function extractCharges(normText) {
     addCharge(candidate);
   }
 
-  return charges.slice(0, 4);
+  return charges;
 }
 
 function classifyCrimes(normText, charges) {
@@ -765,10 +765,31 @@ function main() {
       if (valid.length > 0) crimeCategories = valid;
       chargeAttrApplied++;
     }
+    if (chAttr) {
+      for (const extracted of extractedCharges) {
+        if (charges.some((existing) => existing === extracted)) continue;
+        charges.push(extracted);
+        chargesEn.push(translateChargeEn(extracted, transCache) || chargeJaToEn.get(extracted) || null);
+      }
+    }
     const chargePairs = charges.map((ja, i) => ({
       ja,
       en: chargesEn[i] || translateChargeEn(ja, transCache) || ja,
     }));
+    const chargesBySuspect = {};
+    const crimeCategoriesBySuspect = {};
+    for (const sid of suspects) {
+      const attributedPairs = chAttr?.chargesBySuspect?.[sid];
+      if (Array.isArray(attributedPairs)) {
+        chargesBySuspect[sid] = attributedPairs
+          .filter((pair) => pair && (pair.en || pair.ja))
+          .map((pair) => ({ ja: String(pair.ja || pair.en), en: String(pair.en || pair.ja) }));
+      }
+      const attributedCategories = chAttr?.crimeCategoriesBySuspect?.[sid];
+      if (Array.isArray(attributedCategories)) {
+        crimeCategoriesBySuspect[sid] = [...new Set(attributedCategories.filter((cid) => VALID_CRIME_CATS.has(cid)))];
+      }
+    }
 
     translatedChargesTotal += chargesEn.length;
     const uniqueChargesEn = [...new Set(chargesEn)];
@@ -920,6 +941,8 @@ function main() {
       mentioned,
       charges,
       chargesEn: uniqueChargesEn,
+      chargesBySuspect,
+      crimeCategoriesBySuspect,
       crimeCategories,
       youtubeLinks: substantiveYt,
       hasStreamRoomLink,
@@ -949,12 +972,14 @@ function main() {
         if (likes > agg.topLikes) agg.topLikes = likes;
         if (videos.length > 0) agg.clipCount++;
         if (substantiveYt.length > 0) agg.youtubeCount++;
-        for (const pair of chargePairs) {
+        const suspectChargePairs = chargesBySuspect[sid] || (suspects.length === 1 ? chargePairs : []);
+        for (const pair of suspectChargePairs) {
           const cur = agg.charges.get(pair.en) || { label: pair.ja, count: 0 };
           cur.count++;
           agg.charges.set(pair.en, cur);
         }
-        for (const cid of crimeCategories) {
+        const suspectCrimeCategories = crimeCategoriesBySuspect[sid] || (suspects.length === 1 ? crimeCategories : []);
+        for (const cid of suspectCrimeCategories) {
           agg.crimeCounts.set(cid, (agg.crimeCounts.get(cid) || 0) + 1);
         }
         for (const other of suspects) {

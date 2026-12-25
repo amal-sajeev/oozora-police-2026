@@ -146,16 +146,37 @@
   "2123769665373839523": {
     "chargesEn": [
       "Gambling Embezzlement",
+      "Unruly Call-in Conduct",
+      "Nuisance Prevention Ordinance Violation",
+      "Defamation",
       "Poopy Tweet Offense"
     ],
     "chargesJa": [
       "ギャンブル横領罪",
+      "新人限定凸待ちでの暴走",
+      "迷惑防止条例違反",
+      "名誉毀損",
       "うんち投稿罪"
     ],
     "crimeCategories": [
       "theft",
       "harassment"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        { "ja": "ギャンブル横領罪", "en": "Gambling Embezzlement" },
+        { "ja": "新人限定凸待ちでの暴走", "en": "Unruly Call-in Conduct" },
+        { "ja": "迷惑防止条例違反", "en": "Nuisance Prevention Ordinance Violation" },
+        { "ja": "名誉毀損", "en": "Defamation" }
+      ],
+      "otonose_kanade": [
+        { "ja": "うんち投稿罪", "en": "Poopy Tweet Offense" }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": ["theft", "chaos", "harassment"],
+      "otonose_kanade": ["harassment"]
+    },
     "notAReport": false
   },
   "2123751443333316941": {

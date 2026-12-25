@@ -481,6 +481,27 @@ export function CaseArchiveView({
               </div>
             )}
 
+            {Object.keys(activeReport.chargesBySuspect || {}).length > 0 && (
+              <div className="op-suspect-charge-list">
+                {Object.entries(activeReport.chargesBySuspect).map(([sid, charges]) => {
+                  const x = suspectMap.get(sid);
+                  if (!x || !charges.length) return null;
+                  return (
+                    <div className="op-suspect-charge-group" key={sid}>
+                      <strong>{talentName(x, lang)}</strong>
+                      <div className="op-charge-row">
+                        {charges.map((charge) => (
+                          <span className="op-charge-stamp" key={`${sid}-${charge.en}`}>
+                            {lang === "ja" ? charge.ja : charge.en}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="op-cat-tags">
               {activeReport.crimeCategories.map((cid) => (
                 <span key={cid} className="op-cat-tag mono">

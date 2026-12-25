@@ -1764,6 +1764,21 @@ select {
   gap: 5px;
 }
 
+.op-suspect-charge-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.op-suspect-charge-group {
+  display: grid;
+  gap: 4px;
+}
+
+.op-suspect-charge-group > strong {
+  font-size: 12px;
+}
+
 /* ==========================================================================
    03 // SUSPECT BOARD & DEPTH-RECESSED MUGSHOT WALL
    ========================================================================== */
