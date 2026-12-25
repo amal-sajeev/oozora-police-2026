@@ -21,6 +21,7 @@ import {
   formatCompact,
   formatJstShort,
   formatNumber,
+  getYouTubeChannelLinkProps,
 } from "../components/TacticalPrimitives.jsx";
 
 export function SuspectBoardView({
@@ -38,6 +39,7 @@ export function SuspectBoardView({
   const [division, setDivision] = useState("ALL");
   const [sortBy, setSortBy] = useState("reports");
   const [search, setSearch] = useState("");
+  const [selectedCharges, setSelectedCharges] = useState([]);
   const [visibleWallCount, setVisibleWallCount] = useState(20);
 
   // Progressively hydrate remaining portraits after first paint so entrance animation stays smooth
@@ -127,17 +129,50 @@ export function SuspectBoardView({
     }
   };
 
+  useEffect(() => {
+    setSelectedCharges([]);
+  }, [activeSuspect?.id, lang]);
+
   const hasSelection = Boolean(activeSuspect);
   const activeCharges = useMemo(() => {
     if (!activeSuspect) return [];
-    if (lang === "ja") return activeSuspect.topCharges.map((c) => ({ label: c.label, count: c.count }));
-    const seen = new Map();
-    for (const c of activeSuspect.topCharges) {
-      const lbl = c.labelEn || c.label;
-      seen.set(lbl, (seen.get(lbl) || 0) + c.count);
+    const map = new Map();
+    for (const r of suspectReports) {
+      const rCharges = pickCharges(r, lang);
+      for (const lbl of rCharges) {
+        if (!lbl) continue;
+        if (!map.has(lbl)) map.set(lbl, { label: lbl, reportIds: new Set() });
+        map.get(lbl).reportIds.add(r.id);
+      }
     }
-    return [...seen.entries()].map(([label, count]) => ({ label, count }));
-  }, [activeSuspect, lang]);
+    return [...map.values()]
+      .map((entry) => ({ label: entry.label, count: entry.reportIds.size, reportIds: entry.reportIds }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  }, [activeSuspect, suspectReports, lang]);
+
+  const displayedReports = useMemo(() => {
+    if (!selectedCharges.length) return suspectReports;
+    const allowed = new Set();
+    for (const ch of activeCharges) {
+      if (selectedCharges.includes(ch.label)) {
+        for (const id of ch.reportIds) allowed.add(id);
+      }
+    }
+    return suspectReports.filter((r) => allowed.has(r.id));
+  }, [suspectReports, activeCharges, selectedCharges]);
+
+  const toggleCharge = (label) => {
+    setSelectedCharges((prev) =>
+      prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]
+    );
+    for (const key of engine?.cards?.keys() || []) {
+      if (key.endsWith(":suspect-cases")) {
+        engine.impulseCard(key, { z: -12, rx: 1.5, ry: -2.2, rz: 0.3 });
+      }
+    }
+  };
+
+  const ytLinkProps = activeSuspect?.youtubeUrl ? getYouTubeChannelLinkProps(activeSuspect.youtubeUrl) : null;
 
   return (
     <>
@@ -252,12 +287,41 @@ export function SuspectBoardView({
             </div>
 
             <div className="op-dossier-head">
-              <VtuberAvatar suspect={activeSuspect} size={108} showRole className="op-dossier-avatar" />
+              {ytLinkProps ? (
+                <a
+                  {...ytLinkProps}
+                  className="op-dossier-avatar-link"
+                  title={s.openChannel}
+                  aria-label={`${talentName(activeSuspect, lang)} — ${s.openChannel}`}
+                >
+                  <VtuberAvatar suspect={activeSuspect} size={108} showRole className="op-dossier-avatar" />
+                  <span className="op-avatar-yt-pip" aria-hidden="true">
+                    <Icon name="youtube" size={12} />
+                  </span>
+                </a>
+              ) : (
+                <VtuberAvatar suspect={activeSuspect} size={108} showRole className="op-dossier-avatar" />
+              )}
               <div className="op-dossier-meta">
                 <span className="op-div-tag" style={{ background: activeSuspect.accentColor }}>
                   {divisionName(activeSuspect, lang)} · {unitName(activeSuspect, lang)}
                 </span>
-                <h2 className="op-dossier-name-ja">{talentName(activeSuspect, lang)}</h2>
+                {ytLinkProps ? (
+                  <a
+                    {...ytLinkProps}
+                    className="op-dossier-name-link"
+                    title={s.openChannel}
+                    aria-label={`${talentName(activeSuspect, lang)} — ${s.openChannel}`}
+                  >
+                    <h2 className="op-dossier-name-ja">{talentName(activeSuspect, lang)}</h2>
+                    <span className="op-yt-ext-badge mono" aria-hidden="true">
+                      <Icon name="youtube" size={13} />
+                      <Icon name="external" size={10} />
+                    </span>
+                  </a>
+                ) : (
+                  <h2 className="op-dossier-name-ja">{talentName(activeSuspect, lang)}</h2>
+                )}
                 <div className="op-dossier-kpis">
                   <BigNum label={s.reportsLabel.toUpperCase()} value={activeSuspect.reportCount} tone="red" size="md" />
                   <BigNum label={s.clipsLabel.toUpperCase()} value={activeSuspect.playableCount} tone="cyan" size="md" />
@@ -268,16 +332,38 @@ export function SuspectBoardView({
 
             <div className="op-dossier-scroll">
               <section className="op-dossier-sec">
-                <SkewBand tone="red" right={`${activeCharges.length}`}>
+                <SkewBand
+                  tone="red"
+                  right={selectedCharges.length > 0 ? `${selectedCharges.length} / ${activeCharges.length}` : `${activeCharges.length}`}
+                >
                   <span>{s.chargesBand}</span>
                 </SkewBand>
                 {activeCharges.length > 0 ? (
-                  <div className="op-charge-cloud">
-                    {activeCharges.map((c) => (
-                      <span key={c.label} className="op-charge-stamp">
-                        {c.label} {c.count > 1 && <em className="mono">×{c.count}</em>}
-                      </span>
-                    ))}
+                  <div className="op-charge-cloud" role="group" aria-label={s.filterChargesHint}>
+                    {activeCharges.map((c) => {
+                      const isSelected = selectedCharges.includes(c.label);
+                      return (
+                        <button
+                          key={c.label}
+                          type="button"
+                          className={`op-charge-stamp op-charge-filter ${isSelected ? "is-selected" : ""}`}
+                          aria-pressed={isSelected}
+                          onClick={() => toggleCharge(c.label)}
+                        >
+                          <span>{c.label}</span>
+                          {c.count > 1 && <em className="mono">×{c.count}</em>}
+                        </button>
+                      );
+                    })}
+                    {selectedCharges.length > 0 && (
+                      <button
+                        type="button"
+                        className="op-chip is-clear"
+                        onClick={() => setSelectedCharges([])}
+                      >
+                        {s.clearCharges} ({selectedCharges.length})
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <p className="op-muted">{s.noCharges}</p>
@@ -349,11 +435,18 @@ export function SuspectBoardView({
       >
         {activeSuspect && (
           <>
-            <SkewBand tone="ink" right={`${suspectReports.length}`}>
+            <SkewBand
+              tone="ink"
+              right={
+                selectedCharges.length > 0
+                  ? `${displayedReports.length} / ${suspectReports.length}`
+                  : `${suspectReports.length}`
+              }
+            >
               <span>{s.reportsBand}</span>
             </SkewBand>
             <div className="op-case-stack-list">
-              {suspectReports.map((r) => {
+              {displayedReports.map((r) => {
                 const ev = evidenceByReportId.get(r.id);
                 const rCharges = pickCharges(r, lang);
                 const rBody = pickReportText(r, lang).replace(/\s+/g, " ").trim();

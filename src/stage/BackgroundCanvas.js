@@ -1,11 +1,13 @@
 import { DESIGN_W, DESIGN_H } from "./StageEngine.js";
 
-// Color palette echoing Oozora Police patrol lights on crisp 2000s dossier paper
+// Color palettes: crisp dossier paper (light) & TRON Legacy grid (dark)
 const INK = "#0f171e";
 const PAPER = "#eef2f5";
 const CYAN = "#38d6ff";
+const TRON_CYAN = "#22e5ff";
 const AMBER = "#ffd026";
 const RED = "#f03c2e";
+const TRON_RED = "#ff3b47";
 
 // 9 morphing diagonal tactical stripes per route (modeled on the demo's 9 morphing bands)
 const ROUTE_STRIPES = {
@@ -91,21 +93,23 @@ export class BackgroundCanvas {
     this.width = 0;
     this.height = 0;
     this.dpr = 1;
+    this.theme =
+      typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark";
     this.stripes = ROUTE_STRIPES.hq.map((s) => ({ ...s }));
     this.ring = { ...ROUTE_RINGS.hq };
     this.spin = 0;
     this.posterOffsetX = 0;
     this.lastPoster = "OOZORA HQ";
 
-    // Offscreen caches eliminate per-frame shadowBlur, gradients, text strokes & reticle ticks
     this.baseLayer = document.createElement("canvas");
     this.posterLayer = document.createElement("canvas");
     this.posterKey = "";
-    this.shadowSprite = this.buildShadowSprite();
-    this.reticleAccent = CYAN;
-    this.reticleSprite = this.buildReticleSprite(CYAN);
+    this.shadowSprite = this.buildShadowSprite(false);
+    this.shadowSpriteDark = this.buildShadowSprite(true);
+    this.reticleAccent = "";
+    this.reticleTheme = "";
+    this.reticleSprite = this.buildReticleSprite(this.theme === "dark" ? TRON_CYAN : CYAN, this.theme);
 
-    // Re-rasterize cached poster typography once self-hosted Anton finishes loading
     if (typeof document !== "undefined" && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         this.posterKey = "";
@@ -113,23 +117,30 @@ export class BackgroundCanvas {
     }
   }
 
-  buildShadowSprite() {
+  buildShadowSprite(isDark) {
     const size = 128;
     const pad = 28;
     const c = document.createElement("canvas");
     c.width = size;
     c.height = size;
     const g = c.getContext("2d");
-    g.shadowColor = "rgba(15, 23, 30, 1)";
-    g.shadowBlur = 16;
+    g.shadowColor = isDark ? "rgba(0, 0, 0, 1)" : "rgba(15, 23, 30, 1)";
+    g.shadowBlur = isDark ? 20 : 16;
     g.shadowOffsetX = 0;
     g.shadowOffsetY = 0;
-    g.fillStyle = "rgba(15, 23, 30, 0.28)";
+    g.fillStyle = isDark ? "rgba(0, 0, 0, 0.55)" : "rgba(15, 23, 30, 0.28)";
     g.fillRect(pad, pad, size - pad * 2, size - pad * 2);
+    if (isDark) {
+      g.shadowBlur = 0;
+      g.strokeStyle = "rgba(34, 229, 255, 0.14)";
+      g.lineWidth = 2;
+      g.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+    }
     return { canvas: c, size, pad };
   }
 
-  buildReticleSprite(accent = CYAN) {
+  buildReticleSprite(accent = CYAN, theme = "light") {
+    const isDark = theme === "dark";
     const r = 340;
     const size = 760;
     const cx = size * 0.5;
@@ -139,13 +150,13 @@ export class BackgroundCanvas {
     const g = c.getContext("2d");
     g.translate(cx, cx);
 
-    g.strokeStyle = hexToRgba(accent || CYAN, 0.68);
-    g.lineWidth = 3;
+    g.strokeStyle = hexToRgba(accent || (isDark ? TRON_CYAN : CYAN), isDark ? 0.85 : 0.68);
+    g.lineWidth = isDark ? 3.5 : 3;
     g.beginPath();
     g.arc(0, 0, r + 8, -0.5, 0.65);
     g.stroke();
 
-    g.strokeStyle = "rgba(240, 60, 46, 0.55)";
+    g.strokeStyle = isDark ? "rgba(255, 59, 71, 0.72)" : "rgba(240, 60, 46, 0.55)";
     g.lineWidth = 2.5;
     g.beginPath();
     g.arc(0, 0, r + 8, Math.PI - 0.35, Math.PI + 0.3);
@@ -154,7 +165,13 @@ export class BackgroundCanvas {
     for (let i = 0; i < 60; i++) {
       const ang = (i / 60) * Math.PI * 2;
       const len = i % 5 === 0 ? 11 : 5;
-      g.strokeStyle = i % 5 === 0 ? "rgba(15, 23, 30, 0.3)" : "rgba(15, 23, 30, 0.14)";
+      g.strokeStyle = isDark
+        ? i % 5 === 0
+          ? "rgba(34, 229, 255, 0.36)"
+          : "rgba(34, 229, 255, 0.14)"
+        : i % 5 === 0
+        ? "rgba(15, 23, 30, 0.3)"
+        : "rgba(15, 23, 30, 0.14)";
       g.lineWidth = i % 5 === 0 ? 1.5 : 1;
       g.beginPath();
       g.moveTo(Math.cos(ang) * (r - len), Math.sin(ang) * (r - len));
@@ -164,7 +181,8 @@ export class BackgroundCanvas {
     return { canvas: c, size, r };
   }
 
-  rebuildBaseLayer(viewport) {
+  rebuildBaseLayer(viewport, theme = this.theme) {
+    const isDark = theme === "dark";
     const c = this.baseLayer;
     const dpr = this.dpr;
     c.width = Math.max(1, Math.floor(this.width * dpr));
@@ -172,7 +190,6 @@ export class BackgroundCanvas {
     const g = c.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Crisp dossier paper base with subtle directional studio vignette
     const grad = g.createRadialGradient(
       this.width * 0.62,
       this.height * 0.36,
@@ -181,9 +198,15 @@ export class BackgroundCanvas {
       this.height * 0.5,
       Math.max(this.width, this.height) * 0.85
     );
-    grad.addColorStop(0, "#f9fbfc");
-    grad.addColorStop(0.55, PAPER);
-    grad.addColorStop(1, "#dce3e9");
+    if (isDark) {
+      grad.addColorStop(0, "#0b1628");
+      grad.addColorStop(0.55, "#050c17");
+      grad.addColorStop(1, "#02050a");
+    } else {
+      grad.addColorStop(0, "#f9fbfc");
+      grad.addColorStop(0.55, PAPER);
+      grad.addColorStop(1, "#dce3e9");
+    }
     g.fillStyle = grad;
     g.fillRect(0, 0, this.width, this.height);
 
@@ -197,7 +220,7 @@ export class BackgroundCanvas {
 
     const step = 64;
 
-    g.strokeStyle = "rgba(15, 23, 30, 0.055)";
+    g.strokeStyle = isDark ? "rgba(34, 229, 255, 0.085)" : "rgba(15, 23, 30, 0.055)";
     g.lineWidth = 1;
     g.beginPath();
     for (let x = -step * 3; x <= stageW + step * 3; x += step) {
@@ -210,7 +233,7 @@ export class BackgroundCanvas {
     }
     g.stroke();
 
-    g.strokeStyle = "rgba(15, 23, 30, 0.16)";
+    g.strokeStyle = isDark ? "rgba(34, 229, 255, 0.28)" : "rgba(15, 23, 30, 0.16)";
     for (let x = step * 2; x < stageW; x += step * 4) {
       for (let y = step * 2; y < stageH; y += step * 3) {
         g.beginPath();
@@ -223,7 +246,7 @@ export class BackgroundCanvas {
     }
 
     if (!viewport?.narrow) {
-      g.strokeStyle = "rgba(15, 23, 30, 0.25)";
+      g.strokeStyle = isDark ? "rgba(34, 229, 255, 0.36)" : "rgba(15, 23, 30, 0.25)";
       g.lineWidth = 1;
       g.beginPath();
       for (let x = 20; x < stageW - 20; x += 24) {
@@ -236,41 +259,39 @@ export class BackgroundCanvas {
     g.restore();
   }
 
-  rebuildPosterLayer(posterText, posterVertical, lang) {
+  rebuildPosterLayer(posterText, posterVertical, lang, theme = this.theme) {
+    const isDark = theme === "dark";
     const c = this.posterLayer;
     c.width = DESIGN_W;
     c.height = DESIGN_H;
     const g = c.getContext("2d");
     g.clearRect(0, 0, DESIGN_W, DESIGN_H);
 
-    // Giant kinetic outlined poster typography behind cards
     g.save();
     const bigText = (posterText || "OOZORA HQ").toUpperCase();
     g.font = `400 ${bigText.length > 12 ? 158 : 210}px "Anton", "Saira Condensed", sans-serif`;
     g.textAlign = "right";
     g.textBaseline = "middle";
     g.lineWidth = 2.2;
-    g.strokeStyle = "rgba(15, 23, 30, 0.11)";
+    g.strokeStyle = isDark ? "rgba(34, 229, 255, 0.16)" : "rgba(15, 23, 30, 0.11)";
     g.translate(DESIGN_W - 22, DESIGN_H * 0.25);
     g.transform(1, 0, -0.18, 1, 0, 0);
     g.strokeText(bigText, 0, 0);
     g.restore();
 
-    // Secondary ghost echo at bottom
     g.save();
     g.font = '400 116px "Anton", sans-serif';
-    g.fillStyle = "rgba(15, 23, 30, 0.035)";
+    g.fillStyle = isDark ? "rgba(34, 229, 255, 0.045)" : "rgba(15, 23, 30, 0.035)";
     g.textAlign = "left";
     g.translate(250, DESIGN_H - 96);
     g.transform(1, 0, -0.18, 1, 0, 0);
     g.fillText(lang === "ja" ? "大空警察 2026" : "2026 ARCHIVE", 0, 0);
     g.restore();
 
-    // Vertical Dela Gothic watermark on far right margin (Japanese mode only)
     if (lang === "ja" && posterVertical) {
       g.save();
       g.font = '400 18px "Dela Gothic One", "Noto Sans JP Variable", sans-serif';
-      g.fillStyle = "rgba(15, 23, 30, 0.18)";
+      g.fillStyle = isDark ? "rgba(34, 229, 255, 0.26)" : "rgba(15, 23, 30, 0.18)";
       g.textAlign = "center";
       const chars = [...posterVertical];
       const vx = DESIGN_W - 18;
@@ -292,20 +313,27 @@ export class BackgroundCanvas {
     this.canvas.height = Math.max(1, Math.floor(vh * dpr));
     this.canvas.style.width = `${vw}px`;
     this.canvas.style.height = `${vh}px`;
-    this.rebuildBaseLayer(viewport || { narrow: vw < 780, w: Math.min(vw, 1760), h: Math.min(vh, 1040) });
+    this.rebuildBaseLayer(viewport || { narrow: vw < 780, w: Math.min(vw, 1760), h: Math.min(vh, 1040) }, this.theme);
   }
 
-  render({ dt, route, lang, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
+  render({ dt, route, lang, theme, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
     const ctx = this.ctx;
     if (!ctx || this.width === 0 || this.height === 0) return;
+
+    const nextTheme = theme === "light" ? "light" : "dark";
+    const isDark = nextTheme === "dark";
+    if (nextTheme !== this.theme) {
+      this.theme = nextTheme;
+      this.rebuildBaseLayer(viewport, nextTheme);
+      this.posterKey = "";
+      this.reticleAccent = "";
+    }
 
     const dpr = this.dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // 1. Blit pre-rendered static paper vignette + blueprint grid + drafting ticks
     ctx.drawImage(this.baseLayer, 0, 0, this.width, this.height);
 
-    // Compute 1:1 native-pixel mapping for dynamic stage bounds (stageW x stageH)
     const stageW = viewport.narrow ? this.width : (viewport.w || DESIGN_W);
     const stageH = viewport.narrow ? this.height : (viewport.h || DESIGN_H);
     const sx = stageW / DESIGN_W;
@@ -317,7 +345,7 @@ export class BackgroundCanvas {
     ctx.save();
     ctx.translate(ox, oy);
 
-    // 2. Interpolate and draw 9 morphing diagonal tactical stripes mapped proportionally to stage bounds
+    // Morphing diagonal tactical stripes / TRON light ribbons
     const targetStripes = ROUTE_STRIPES[route] || ROUTE_STRIPES.hq;
     const k = reducedMotion ? 1 : Math.min(1, dt * 4.2);
     const pxShift = reducedMotion ? 0 : -pointer.smoothX * 26;
@@ -332,17 +360,37 @@ export class BackgroundCanvas {
       s.h += (t.h - s.h) * k;
       s.a += (t.a - s.a) * k;
       s.o += (t.o - s.o) * k;
-      const col = i === 0 && accentColor ? accentColor : t.c;
+
+      let col = i === 0 && accentColor ? accentColor : t.c;
+      let alpha = s.o;
+      if (isDark) {
+        if (t.c === "#ffffff") {
+          col = "#0f2744";
+          alpha = Math.min(0.42, s.o);
+        } else if (t.c === INK) {
+          col = "#153358";
+          alpha = Math.min(0.38, s.o);
+        } else if (t.c === CYAN) {
+          col = TRON_CYAN;
+          alpha = s.o * 0.72;
+        } else if (t.c === RED) {
+          col = TRON_RED;
+          alpha = s.o * 0.65;
+        } else if (t.c === AMBER) {
+          col = AMBER;
+          alpha = s.o * 0.58;
+        }
+      }
 
       ctx.save();
       ctx.translate(s.x * sx + pxShift * (0.4 + i * 0.08), s.y * sy + pyShift * (0.4 + i * 0.08));
       ctx.rotate((s.a * Math.PI) / 180);
-      ctx.fillStyle = hexToRgba(col, s.o);
+      ctx.fillStyle = hexToRgba(col, alpha);
       ctx.fillRect(-s.w * sx * 0.5, -s.h * sy * 0.5, s.w * sx, s.h * sy);
       ctx.restore();
     }
 
-    // 3. Blit cached giant kinetic outlined poster typography scaled cleanly to stage bounds
+    // Giant kinetic outlined poster typography
     if (!viewport.narrow) {
       if (posterText !== this.lastPoster) {
         this.lastPoster = posterText;
@@ -350,15 +398,15 @@ export class BackgroundCanvas {
       }
       this.posterOffsetX *= Math.exp(-dt * 5.2);
 
-      const pKey = `${posterText}|${posterVertical}|${lang}`;
+      const pKey = `${posterText}|${posterVertical}|${lang}|${nextTheme}`;
       if (pKey !== this.posterKey) {
         this.posterKey = pKey;
-        this.rebuildPosterLayer(posterText, posterVertical, lang);
+        this.rebuildPosterLayer(posterText, posterVertical, lang, nextTheme);
       }
       ctx.drawImage(this.posterLayer, this.posterOffsetX + pxShift * 0.4, pyShift * 0.3, stageW, stageH);
     }
 
-    // 4. Rotating tactical radar / reticle ring (cached offscreen sprite)
+    // Rotating tactical radar / reticle ring
     if (!viewport.narrow) {
       const tr = ROUTE_RINGS[route] || ROUTE_RINGS.hq;
       this.ring.cx += (tr.cx - this.ring.cx) * Math.min(1, dt * 3.8);
@@ -366,17 +414,18 @@ export class BackgroundCanvas {
       this.ring.r += (tr.r - this.ring.r) * Math.min(1, dt * 3.8);
       if (!reducedMotion) this.spin += dt * 0.09;
 
-      const acc = accentColor || CYAN;
-      if (acc !== this.reticleAccent) {
+      const acc = accentColor || (isDark ? TRON_CYAN : CYAN);
+      if (acc !== this.reticleAccent || nextTheme !== this.reticleTheme) {
         this.reticleAccent = acc;
-        this.reticleSprite = this.buildReticleSprite(acc);
+        this.reticleTheme = nextTheme;
+        this.reticleSprite = this.buildReticleSprite(acc, nextTheme);
       }
 
       const ringR = this.ring.r * sMin;
       ctx.save();
       ctx.translate(this.ring.cx * sx + pxShift * 0.65, this.ring.cy * sy + pyShift * 0.65);
 
-      ctx.strokeStyle = "rgba(15, 23, 30, 0.16)";
+      ctx.strokeStyle = isDark ? "rgba(34, 229, 255, 0.2)" : "rgba(15, 23, 30, 0.16)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(0, 0, ringR, 0, Math.PI * 2);
@@ -393,7 +442,7 @@ export class BackgroundCanvas {
       );
       ctx.restore();
 
-      ctx.strokeStyle = "rgba(15, 23, 30, 0.08)";
+      ctx.strokeStyle = isDark ? "rgba(34, 229, 255, 0.14)" : "rgba(15, 23, 30, 0.08)";
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
@@ -404,17 +453,17 @@ export class BackgroundCanvas {
       ctx.restore();
     }
 
-    // 5. Fast sprite-blitted projected 3D floor shadows (zero per-frame shadowBlur!)
+    // Fast sprite-blitted projected 3D floor shadows
     if (!viewport.narrow && shadowCards.length) {
       const lx = 0.18;
       const ly = 0.24;
-      const sp = this.shadowSprite;
+      const sp = isDark ? this.shadowSpriteDark : this.shadowSprite;
       for (const c of shadowCards) {
         const heightAboveFloor = Math.max(0, c.z + 160);
         const offsetX = heightAboveFloor * lx * 0.42;
         const offsetY = heightAboveFloor * ly * 0.42 + 6;
         const spread = 1 + Math.max(0, c.z) * 0.0008;
-        const alpha = Math.min(0.62, Math.max(0.08, (0.45 - c.z * 0.0005) * c.o));
+        const alpha = Math.min(isDark ? 0.72 : 0.62, Math.max(0.08, (isDark ? 0.58 : 0.45) - c.z * 0.0005) * c.o);
         const pad = Math.min(34, Math.max(12, 12 + heightAboveFloor * 0.06));
         const drawW = c.w + pad * 2;
         const drawH = c.h + pad * 2;
@@ -430,19 +479,19 @@ export class BackgroundCanvas {
       ctx.globalAlpha = 1;
     }
 
-    // 6. Interactive shockwave scan pulses
+    // Interactive shockwave scan pulses
     for (const p of pulses) {
       const t = p.age / p.maxAge;
       const radius = 28 + Math.pow(t, 0.65) * 680;
-      const alpha = (1 - t) * 0.55 * p.strength;
+      const alpha = (1 - t) * (isDark ? 0.72 : 0.55) * p.strength;
       ctx.save();
-      ctx.strokeStyle = hexToRgba(p.color || CYAN, alpha);
+      ctx.strokeStyle = hexToRgba(p.color || (isDark ? TRON_CYAN : CYAN), alpha);
       ctx.lineWidth = Math.max(1, (1 - t) * 7);
       ctx.beginPath();
       ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = hexToRgba(INK, alpha * 0.35);
+      ctx.strokeStyle = isDark ? `rgba(232, 245, 255, ${(alpha * 0.45).toFixed(3)})` : hexToRgba(INK, alpha * 0.35);
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(p.x, p.y, radius + 14, 0, Math.PI * 2);

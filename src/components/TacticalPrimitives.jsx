@@ -143,9 +143,57 @@ export function Icon({ name, size = 14, className = "" }) {
           <path d="M4 12h4l3-6 3 12 3-6h3" />
         </svg>
       );
+    case "youtube":
+      return (
+        <svg {...props} fill="currentColor" stroke="none">
+          <path d="M22.5 7.2a2.9 2.9 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 1 12a30 30 0 0 0 .5 4.8 2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 23 12a30 30 0 0 0-.5-4.8zM9.8 15.1V8.9l5.5 3.1-5.5 3.1z" />
+        </svg>
+      );
+    case "sun":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="4.2" />
+          <line x1="12" y1="2.5" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="21.5" />
+          <line x1="2.5" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="21.5" y2="12" />
+          <line x1="5.3" y1="5.3" x2="7.1" y2="7.1" />
+          <line x1="16.9" y1="16.9" x2="18.7" y2="18.7" />
+          <line x1="18.7" y1="5.3" x2="16.9" y2="7.1" />
+          <line x1="7.1" y1="16.9" x2="5.3" y2="18.7" />
+        </svg>
+      );
+    case "moon":
+      return (
+        <svg {...props}>
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+        </svg>
+      );
     default:
       return null;
   }
+}
+
+/**
+ * Returns anchor props that open a talent's official YouTube channel in a new tab on desktop,
+ * trigger Universal Links on iOS, and open the native YouTube app via intent:// on Android.
+ */
+export function getYouTubeChannelLinkProps(url, userAgent) {
+  if (!url) return null;
+  const ua = userAgent ?? (typeof navigator !== "undefined" ? navigator.userAgent : "");
+  const isAndroid = /Android/i.test(ua);
+  if (isAndroid) {
+    const stripped = String(url).replace(/^https?:\/\//i, "");
+    const fallback = encodeURIComponent(url);
+    return {
+      href: `intent://${stripped}#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=${fallback};end`,
+    };
+  }
+  return {
+    href: url,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  };
 }
 
 /* Single clean skewed header band — no decorative code stubs */

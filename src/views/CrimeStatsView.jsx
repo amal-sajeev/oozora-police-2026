@@ -12,7 +12,7 @@ import {
   formatNumber,
 } from "../components/TacticalPrimitives.jsx";
 
-export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpenDateArchive }) {
+export function CrimeStatsView({ data, lang, theme, onFilterCrime, onOpenReport, onOpenDateArchive }) {
   const { viewport } = useStage();
   const L = computeStageLayout(viewport.w, viewport.h).stats;
   const s = t(lang);
@@ -118,10 +118,17 @@ export function CrimeStatsView({ data, lang, onFilterCrime, onOpenReport, onOpen
                 <div
                   key={hr}
                   className="op-hour-cell"
-                  style={{
-                    background: `rgba(15, 23, 30, ${(0.06 + intensity * 0.88).toFixed(2)})`,
-                    color: intensity > 0.48 ? "#f8fafc" : "#0f171e",
-                  }}
+                  style={
+                    theme === "dark"
+                      ? {
+                          background: `rgba(34, 229, 255, ${(0.08 + intensity * 0.78).toFixed(2)})`,
+                          color: intensity > 0.5 ? "#040a12" : "#e8f5ff",
+                        }
+                      : {
+                          background: `rgba(15, 23, 30, ${(0.06 + intensity * 0.88).toFixed(2)})`,
+                          color: intensity > 0.48 ? "#f8fafc" : "#0f171e",
+                        }
+                  }
                   title={`${String(hr).padStart(2, "0")}:00 JST — ${cnt}`}
                 >
                   <span className="mono op-hr-num">{String(hr).padStart(2, "0")}</span>

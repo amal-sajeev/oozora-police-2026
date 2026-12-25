@@ -5,7 +5,7 @@ import { makePose } from "../stage/easings.js";
 import { t, talentName } from "../i18n/translations.js";
 import { Barcode, Icon, TickRuler, VtuberAvatar, formatNumber } from "./TacticalPrimitives.jsx";
 
-export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang }) {
+export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, theme, onToggleTheme }) {
   const { viewport } = useStage();
   const s = t(lang);
   const isHq = route === "hq";
@@ -40,15 +40,26 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang })
               <small className="mono">{s.brandYear}</small>
             </div>
           </div>
-          <button
-            type="button"
-            className="op-lang-switch"
-            onClick={onToggleLang}
-            aria-label="Switch language"
-          >
-            <span className={lang === "en" ? "is-on" : ""}>EN</span>
-            <span className={lang === "ja" ? "is-on" : ""}>日本語</span>
-          </button>
+          <div className="narrow-top-actions">
+            <button
+              type="button"
+              className="op-theme-pill"
+              onClick={onToggleTheme}
+              aria-label="Toggle color theme"
+            >
+              <Icon name={theme === "dark" ? "sun" : "moon"} size={12} />
+              <span>{theme === "dark" ? s.themeLight : s.themeDark}</span>
+            </button>
+            <button
+              type="button"
+              className="op-lang-switch"
+              onClick={onToggleLang}
+              aria-label="Switch language"
+            >
+              <span className={lang === "en" ? "is-on" : ""}>EN</span>
+              <span className={lang === "ja" ? "is-on" : ""}>日本語</span>
+            </button>
+          </div>
         </div>
         <nav className="narrow-nav" aria-label="Primary">
           {ROUTES.map((r) => (
@@ -215,7 +226,7 @@ export function BroadcastBadgeCard({ data, route, lang }) {
   );
 }
 
-export function BottomGuideCard({ data, lang, onToggleLang }) {
+export function BottomGuideCard({ data, lang, onToggleLang, theme, onToggleTheme }) {
   const { viewport, reducedMotion, setReducedMotion, tiltEnabled, setTiltEnabled } = useStage();
   const s = t(lang);
 
@@ -253,6 +264,16 @@ export function BottomGuideCard({ data, lang, onToggleLang }) {
       >
         <span className={lang === "en" ? "is-on" : ""}>EN</span>
         <span className={lang === "ja" ? "is-on" : ""}>日本語</span>
+      </button>
+
+      <button
+        type="button"
+        className="op-strip-btn op-theme-toggle-btn"
+        onClick={onToggleTheme}
+        aria-label="Toggle color theme"
+      >
+        <Icon name={theme === "dark" ? "sun" : "moon"} size={11} />
+        <span>{theme === "dark" ? s.themeDark : s.themeLight}</span>
       </button>
 
       <div className="op-guide-toggles">

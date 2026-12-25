@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { StageHost, StageProvider, ROUTES, useStage } from "./stage/StageContext.jsx";
 import { BottomGuideCard, BroadcastBadgeCard, CommandMenuCard } from "./components/PersistentChrome.jsx";
+import { ThemeWelcomeModal } from "./components/ThemeWelcomeModal.jsx";
 import { HqOverviewView } from "./views/HqOverviewView.jsx";
 import { EvidenceTheaterView } from "./views/EvidenceTheaterView.jsx";
 import { SuspectBoardView } from "./views/SuspectBoardView.jsx";
@@ -8,11 +9,36 @@ import { CrimeStatsView } from "./views/CrimeStatsView.jsx";
 import { CaseArchiveView } from "./views/CaseArchiveView.jsx";
 import { getInitialLang, t } from "./i18n/translations.js";
 
-function LangBridge({ lang }) {
+function getInitialTheme() {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const q = new URLSearchParams(window.location.search).get("theme");
+    if (q === "light" || q === "dark") return q;
+    const saved = window.localStorage?.getItem("op2026_theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {}
+  return "dark";
+}
+
+function shouldShowThemeWelcome() {
+  if (typeof window === "undefined") return false;
+  try {
+    const q = new URLSearchParams(window.location.search).get("theme");
+    if (q === "light" || q === "dark") return false;
+    return window.localStorage?.getItem("op2026_theme_confirmed") !== "1";
+  } catch {
+    return false;
+  }
+}
+
+function LangBridge({ lang, theme }) {
   const { engine } = useStage();
   useEffect(() => {
     engine?.setLang(lang);
   }, [lang, engine]);
+  useEffect(() => {
+    engine?.setTheme(theme);
+  }, [theme, engine]);
   return null;
 }
 
@@ -20,6 +46,8 @@ function OozoraAppShell() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [lang, setLang] = useState(() => getInitialLang());
+  const [theme, setTheme] = useState(() => getInitialTheme());
+  const [showThemeWelcome, setShowThemeWelcome] = useState(() => shouldShowThemeWelcome());
 
   const [route, setRoute] = useState("hq");
   const [selectedSuspectId, setSelectedSuspectId] = useState(null);
@@ -39,9 +67,29 @@ function OozoraAppShell() {
     } catch {}
   }, [lang, s.docTitle]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage?.setItem("op2026_theme", theme);
+    } catch {}
+  }, [theme]);
+
   const toggleLang = useCallback(() => {
     setLang((prev) => (prev === "en" ? "ja" : "en"));
   }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }, []);
+
+  const confirmTheme = useCallback(() => {
+    try {
+      window.localStorage?.setItem("op2026_theme", theme);
+      window.localStorage?.setItem("op2026_theme_confirmed", "1");
+    } catch {}
+    setShowThemeWelcome(false);
+  }, [theme]);
 
   useEffect(() => {
     let alive = true;
@@ -188,84 +236,109 @@ function OozoraAppShell() {
   }
 
   return (
-    <StageProvider>
-      <LangBridge lang={lang} />
-      <CommandMenuCard route={route} onNavigate={navigate} data={data} lang={lang} onToggleLang={toggleLang} />
-      <BroadcastBadgeCard data={data} route={route} lang={lang} />
-      <StageHost
-        route={route}
-        renderRoute={(routeId) => {
-          switch (routeId) {
-            case "evidence":
-              return (
-                <EvidenceTheaterView
-                  data={data}
-                  lang={lang}
-                  selectedEvidenceId={selectedEvidenceId}
-                  suspectFilter={evidenceSuspectFilter}
-                  onSelectEvidence={setSelectedEvidenceId}
-                  onSetSuspectFilter={setEvidenceSuspectFilter}
-                  onSelectSuspect={openSuspect}
-                  onOpenReport={openReport}
-                />
-              );
-            case "suspects":
-              return (
-                <SuspectBoardView
-                  data={data}
-                  lang={lang}
-                  selectedSuspectId={selectedSuspectId}
-                  onSelectSuspect={setSelectedSuspectId}
-                  onClearSuspect={() => setSelectedSuspectId(null)}
-                  onPlayEvidence={openEvidence}
-                  onOpenReport={openReport}
-                />
-              );
-            case "stats":
-              return (
-                <CrimeStatsView
-                  data={data}
-                  lang={lang}
-                  onFilterCrime={openCrimeArchive}
-                  onOpenReport={openReport}
-                  onOpenDateArchive={openDateArchive}
-                />
-              );
-            case "archive":
-              return (
-                <CaseArchiveView
-                  data={data}
-                  lang={lang}
-                  selectedReportId={selectedReportId}
-                  initialCrimeFilter={archiveCrimeFilter}
-                  initialDateFilter={archiveDateFilter}
-                  onSelectReport={setSelectedReportId}
-                  onSelectSuspect={openSuspect}
-                  onPlayEvidence={openEvidence}
-                  onClearExternalFilters={() => {
-                    setArchiveCrimeFilter("");
-                    setArchiveDateFilter("");
-                  }}
-                />
-              );
-            default:
-              return (
-                <HqOverviewView
-                  data={data}
-                  lang={lang}
-                  onSelectSuspect={openSuspect}
-                  onPlaySuspectClips={openSuspectClips}
-                  onOpenEvidence={openEvidence}
-                  onOpenDateArchive={openDateArchive}
-                  onOpenReport={openReport}
-                  onNavigate={navigate}
-                />
-              );
-          }
-        }}
-      />
-      <BottomGuideCard data={data} lang={lang} onToggleLang={toggleLang} />
-    </StageProvider>
+    <>
+      <StageProvider>
+        <LangBridge lang={lang} theme={theme} />
+        <CommandMenuCard
+          route={route}
+          onNavigate={navigate}
+          data={data}
+          lang={lang}
+          onToggleLang={toggleLang}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+        <BroadcastBadgeCard data={data} route={route} lang={lang} />
+        <StageHost
+          route={route}
+          renderRoute={(routeId) => {
+            switch (routeId) {
+              case "evidence":
+                return (
+                  <EvidenceTheaterView
+                    data={data}
+                    lang={lang}
+                    selectedEvidenceId={selectedEvidenceId}
+                    suspectFilter={evidenceSuspectFilter}
+                    onSelectEvidence={setSelectedEvidenceId}
+                    onSetSuspectFilter={setEvidenceSuspectFilter}
+                    onSelectSuspect={openSuspect}
+                    onOpenReport={openReport}
+                  />
+                );
+              case "suspects":
+                return (
+                  <SuspectBoardView
+                    data={data}
+                    lang={lang}
+                    selectedSuspectId={selectedSuspectId}
+                    onSelectSuspect={setSelectedSuspectId}
+                    onClearSuspect={() => setSelectedSuspectId(null)}
+                    onPlayEvidence={openEvidence}
+                    onOpenReport={openReport}
+                  />
+                );
+              case "stats":
+                return (
+                  <CrimeStatsView
+                    data={data}
+                    lang={lang}
+                    theme={theme}
+                    onFilterCrime={openCrimeArchive}
+                    onOpenReport={openReport}
+                    onOpenDateArchive={openDateArchive}
+                  />
+                );
+              case "archive":
+                return (
+                  <CaseArchiveView
+                    data={data}
+                    lang={lang}
+                    selectedReportId={selectedReportId}
+                    initialCrimeFilter={archiveCrimeFilter}
+                    initialDateFilter={archiveDateFilter}
+                    onSelectReport={setSelectedReportId}
+                    onSelectSuspect={openSuspect}
+                    onPlayEvidence={openEvidence}
+                    onClearExternalFilters={() => {
+                      setArchiveCrimeFilter("");
+                      setArchiveDateFilter("");
+                    }}
+                  />
+                );
+              default:
+                return (
+                  <HqOverviewView
+                    data={data}
+                    lang={lang}
+                    onSelectSuspect={openSuspect}
+                    onPlaySuspectClips={openSuspectClips}
+                    onOpenEvidence={openEvidence}
+                    onOpenDateArchive={openDateArchive}
+                    onOpenReport={openReport}
+                    onNavigate={navigate}
+                  />
+                );
+            }
+          }}
+        />
+        <BottomGuideCard
+          data={data}
+          lang={lang}
+          onToggleLang={toggleLang}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+      </StageProvider>
+      {showThemeWelcome && (
+        <ThemeWelcomeModal
+          theme={theme}
+          lang={lang}
+          onPreviewTheme={setTheme}
+          onConfirm={confirmTheme}
+        />
+      )}
+    </>
   );
 }
 

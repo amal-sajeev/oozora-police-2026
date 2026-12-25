@@ -9,6 +9,7 @@ const allTweetsPath = path.join(rootDir, "oozora_police_2026_all_2026_tweets.jso
 const manifestPath = path.join(rootDir, "public", "vtubers", "manifest.json");
 const transCachePath = path.join(__dirname, "translations_cache_en.json");
 const classificationsPath = path.join(__dirname, "report_classifications.json");
+const youtubeChannelsPath = path.join(__dirname, "youtube_channels.json");
 const outDir = path.join(rootDir, "public", "data");
 const outPath = path.join(outDir, "oozora_police_2026_enriched.json");
 
@@ -507,6 +508,14 @@ function main() {
       reportClassifications = {};
     }
   }
+  let youtubeChannels = {};
+  if (fs.existsSync(youtubeChannelsPath)) {
+    try {
+      youtubeChannels = JSON.parse(fs.readFileSync(youtubeChannelsPath, "utf8"));
+    } catch {
+      youtubeChannels = {};
+    }
+  }
   const pickEn = (txt) => (txt && transCache[txt] ? transCache[txt] : txt || "");
 
   const rosterById = new Map(ROSTER_CATALOG.map((r) => [r.id, r]));
@@ -975,6 +984,7 @@ function main() {
       officerRole: s.officerRole || null,
       accentColor: s.accentColor,
       twitterHandle: s.twitterHandle,
+      youtubeUrl: youtubeChannels[s.id] || null,
       avatar: s.avatar,
       reportCount: s.reportCount,
       clipCount: s.clipCount,
@@ -985,7 +995,7 @@ function main() {
       topLikes: s.topLikes,
       topCharges: [...s.charges.entries()]
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 6)
+        .slice(0, 16)
         .map(([label, count]) => ({ label, labelEn: translateChargeEn(label, transCache) || label, count })),
       crimeBreakdown: [...s.crimeCounts.entries()]
         .sort((a, b) => b[1] - a[1])

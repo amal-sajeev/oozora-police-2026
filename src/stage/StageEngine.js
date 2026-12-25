@@ -170,6 +170,8 @@ export class StageEngine {
     this.lastTime = 0;
     this.route = "hq";
     this.lang = "en";
+    this.theme =
+      typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark";
     this.posterText = "OOZORA 2026";
     this.posterVertical = "";
     this.accentColor = "#38d6ff";
@@ -210,6 +212,10 @@ export class StageEngine {
   setLang(lang) {
     this.lang = lang === "ja" ? "ja" : "en";
     this.setPosterOverride(null, null);
+  }
+
+  setTheme(theme) {
+    this.theme = theme === "light" ? "light" : "dark";
   }
 
   setRoute(routeId, opts = {}) {
@@ -509,6 +515,7 @@ export class StageEngine {
         now,
         route: this.route,
         lang: this.lang,
+        theme: this.theme,
         posterText: this.posterText,
         posterVertical: this.posterVertical,
         accentColor: this.accentColor,
