@@ -377,18 +377,55 @@ export function CaseArchiveView({
               </div>
             )}
 
-            {activeEvidence && (
+            {activeEvidence && activeEvidence.mediaKind !== "photo" ? (
+              <button
+                type="button"
+                className="op-folder-preview"
+                onClick={() => onPlayEvidence(activeEvidence.id)}
+              >
+                <img
+                  src={activeEvidence.thumbnailUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="op-fp-meta mono">
+                  <span>
+                    {activeEvidence.mediaKind === "x_video"
+                      ? "X MP4"
+                      : activeEvidence.mediaKind === "yt_shorts"
+                      ? "SHORTS"
+                      : activeEvidence.mediaKind === "yt_timestamped"
+                      ? "TIMED YT"
+                      : "YOUTUBE"}
+                  </span>
+                  {activeEvidence.timestamps?.[0] ? (
+                    <span>{activeEvidence.timestamps[0].label}</span>
+                  ) : activeEvidence.duration ? (
+                    <span>{activeEvidence.duration.toFixed(1)}s</span>
+                  ) : null}
+                </span>
+                <span className="op-fp-play" aria-hidden="true">
+                  <Icon name="play" size={24} />
+                </span>
+                <span className="op-fp-cta">
+                  <Icon name="play" size={12} />
+                  <span>{s.openTheater}</span>
+                </span>
+              </button>
+            ) : activeEvidence ? (
               <div className="op-folder-ev">
                 <button
                   type="button"
                   className="op-btn op-btn-primary"
                   onClick={() => onPlayEvidence(activeEvidence.id)}
                 >
-                  <Icon name={activeEvidence.mediaKind === "photo" ? "photo" : "play"} size={13} />
+                  <Icon name="photo" size={13} />
                   <span>{s.openTheater}</span>
                 </button>
               </div>
-            )}
+            ) : null}
 
             {activeReport.photos.length > 0 && (
               <div className="op-folder-photos">

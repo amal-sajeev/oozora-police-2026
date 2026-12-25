@@ -10,6 +10,7 @@ const manifestPath = path.join(rootDir, "public", "vtubers", "manifest.json");
 const transCachePath = path.join(__dirname, "translations_cache_en.json");
 const classificationsPath = path.join(__dirname, "report_classifications.json");
 const suspectAttributionsPath = path.join(__dirname, "suspect_attributions.json");
+const chargeAttributionsPath = path.join(__dirname, "charge_attributions.json");
 const youtubeChannelsPath = path.join(__dirname, "youtube_channels.json");
 const outDir = path.join(rootDir, "public", "data");
 const outPath = path.join(outDir, "oozora_police_2026_enriched.json");
@@ -524,6 +525,25 @@ function main() {
       suspectAttributions = {};
     }
   }
+  let chargeAttributions = {};
+  if (fs.existsSync(chargeAttributionsPath)) {
+    try {
+      chargeAttributions = JSON.parse(fs.readFileSync(chargeAttributionsPath, "utf8"));
+    } catch {
+      chargeAttributions = {};
+    }
+  }
+  const chargeJaToEn = new Map();
+  for (const entry of Object.values(chargeAttributions)) {
+    if (Array.isArray(entry?.chargesJa) && Array.isArray(entry?.chargesEn)) {
+      for (let i = 0; i < Math.min(entry.chargesJa.length, entry.chargesEn.length); i++) {
+        if (entry.chargesJa[i] && entry.chargesEn[i] && !chargeJaToEn.has(entry.chargesJa[i])) {
+          chargeJaToEn.set(entry.chargesJa[i], entry.chargesEn[i]);
+        }
+      }
+    }
+  }
+  const VALID_CRIME_CATS = new Set(CRIME_CATEGORIES.map((c) => c.id));
   let youtubeChannels = {};
   if (fs.existsSync(youtubeChannelsPath)) {
     try {
@@ -594,6 +614,7 @@ function main() {
   let attrMatched = 0;
   let attrSuspectTotal = 0;
   let attrMentionedTotal = 0;
+  let chargeAttrApplied = 0;
 
   for (const rec of rawReports) {
     const baseText = rec.full_report_text || rec.text || "";
@@ -725,11 +746,37 @@ function main() {
     }
 
     const extractedCharges = extractCharges(normBase);
-    const charges = extractedCharges.length > 0 ? extractedCharges : (CURATED_CHARGES[rec.id] || []);
-    const chargesEn = charges.map((c) => translateChargeEn(c, transCache)).filter(Boolean);
+    let charges = extractedCharges.length > 0 ? extractedCharges : (CURATED_CHARGES[rec.id] || []);
+    let chargesEn = charges.map((c) => translateChargeEn(c, transCache) || chargeJaToEn.get(c) || null).filter(Boolean);
+    let crimeCategories = classifyCrimes(normCombined, charges);
+
+    const chAttr = chargeAttributions[rec.id];
+    if (chAttr) {
+      let applied = false;
+      if (chargesEn.length === 0 && Array.isArray(chAttr.chargesEn) && chAttr.chargesEn.length > 0) {
+        chargesEn = chAttr.chargesEn.filter((c) => typeof c === "string" && c.trim());
+        applied = true;
+      }
+      if (charges.length === 0 && Array.isArray(chAttr.chargesJa) && chAttr.chargesJa.length > 0) {
+        charges = chAttr.chargesJa.filter((c) => typeof c === "string" && c.trim());
+        applied = true;
+      }
+      if (
+        crimeCategories.length === 1 &&
+        crimeCategories[0] === "other" &&
+        Array.isArray(chAttr.crimeCategories)
+      ) {
+        const valid = [...new Set(chAttr.crimeCategories.filter((c) => VALID_CRIME_CATS.has(c)))];
+        if (valid.length > 0) {
+          crimeCategories = valid;
+          applied = true;
+        }
+      }
+      if (applied) chargeAttrApplied++;
+    }
+
     translatedChargesTotal += chargesEn.length;
     const uniqueChargesEn = [...new Set(chargesEn)];
-    const crimeCategories = classifyCrimes(normCombined, charges);
 
     // Classify recordKind (prefer Gemini decision model output when present)
     const VALID_KINDS = new Set(["case_report", "talent_plea", "stream_room", "unrelated"]);
@@ -1032,7 +1079,11 @@ function main() {
       topCharges: [...s.charges.entries()]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 16)
-        .map(([label, count]) => ({ label, labelEn: translateChargeEn(label, transCache) || label, count })),
+        .map(([label, count]) => ({
+          label,
+          labelEn: translateChargeEn(label, transCache) || chargeJaToEn.get(label) || label,
+          count,
+        })),
       crimeBreakdown: [...s.crimeCounts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([id, count]) => ({ id, count })),
@@ -1153,6 +1204,10 @@ function main() {
     totalSuspectAssignments: attrSuspectTotal,
     totalMentionedExcluded: attrMentionedTotal,
     accusedSuspects: output.kpis.accusedSuspects,
+  });
+  console.log("[build:data] Charge attribution coverage:", {
+    cacheEntries: Object.keys(chargeAttributions).length,
+    applied: chargeAttrApplied,
   });
   console.log(
     "[build:data] Top 15 Suspects:",

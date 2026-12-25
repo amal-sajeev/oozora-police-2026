@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { StageCard, useStage } from "../stage/StageContext.jsx";
 import { computeStageLayout } from "../stage/stageLayout.js";
 import { makePose } from "../stage/easings.js";
-import { t, talentName, pickReportHeadline } from "../i18n/translations.js";
+import { t, talentName, unitName, pickReportHeadline } from "../i18n/translations.js";
 import {
   BigNum,
   CornerAccent,
@@ -148,46 +148,56 @@ export function HqOverviewView({
           <span>{s.mostWanted}</span>
         </SkewBand>
         <div className="op-wanted-grid">
-          {topSuspects.map((x, idx) => (
-            <div key={x.id} className="op-wanted-tile">
-              <button
-                type="button"
-                className="op-wanted-main"
-                onClick={() => onSelectSuspect(x.id)}
-              >
-                <span className="op-wanted-rank mono">#{idx + 1}</span>
-                <VtuberAvatar suspect={x} size={viewport.compact ? 32 : 40} />
-                <span className="op-wanted-info">
-                  <b>{talentName(x, lang)}</b>
-                  <SegGauge
-                    value={x.reportCount}
-                    max={maxReportCount}
-                    tone={idx < 3 ? "red" : "cyan"}
-                    height={6}
-                    label={`${talentName(x, lang)} reports`}
-                  />
-                </span>
-              </button>
-              <div className="op-wanted-foot">
-                <span className="mono op-wanted-cnt">
-                  <b>{x.reportCount}</b>
-                </span>
-                {x.playableCount > 0 ? (
-                  <button
-                    type="button"
-                    className="op-mini-play"
-                    onClick={() => onPlaySuspectClips(x.id)}
-                    aria-label={`${s.playClip} ${talentName(x, lang)}`}
-                  >
-                    <Icon name="play" size={10} />
-                    <span className="mono">{x.playableCount}</span>
-                  </button>
-                ) : (
-                  <span className="mono op-wanted-likes">{formatCompact(x.totalLikes)}♥</span>
-                )}
+          {topSuspects.map((x, idx) => {
+            const topCharge =
+              lang === "ja"
+                ? x.topCharges?.[0]?.label
+                : x.topCharges?.[0]?.labelEn || x.topCharges?.[0]?.label;
+            const subLine = topCharge || unitName(x, lang);
+            return (
+              <div key={x.id} className="op-wanted-tile">
+                <button
+                  type="button"
+                  className="op-wanted-main"
+                  onClick={() => onSelectSuspect(x.id)}
+                >
+                  <span className="op-wanted-av">
+                    <VtuberAvatar suspect={x} size={viewport.compact ? 42 : 52} />
+                    <span className="op-wanted-rank mono">#{idx + 1}</span>
+                  </span>
+                  <span className="op-wanted-info">
+                    <b>{talentName(x, lang)}</b>
+                    <small>{subLine}</small>
+                    <SegGauge
+                      value={x.reportCount}
+                      max={maxReportCount}
+                      tone={idx < 3 ? "red" : "cyan"}
+                      height={7}
+                      label={`${talentName(x, lang)} reports`}
+                    />
+                  </span>
+                </button>
+                <div className="op-wanted-foot">
+                  <span className="mono op-wanted-cnt">
+                    <b>{x.reportCount}</b> {s.casesUnit}
+                  </span>
+                  {x.playableCount > 0 ? (
+                    <button
+                      type="button"
+                      className="op-mini-play"
+                      onClick={() => onPlaySuspectClips(x.id)}
+                      aria-label={`${s.playClip} ${talentName(x, lang)}`}
+                    >
+                      <Icon name="play" size={10} />
+                      <span className="mono">{x.playableCount}</span>
+                    </button>
+                  ) : (
+                    <span className="mono op-wanted-likes">{formatCompact(x.totalLikes)}♥</span>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </StageCard>
 
