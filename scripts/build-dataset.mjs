@@ -9,6 +9,7 @@ const allTweetsPath = path.join(rootDir, "oozora_police_2026_all_2026_tweets.jso
 const manifestPath = path.join(rootDir, "public", "vtubers", "manifest.json");
 const transCachePath = path.join(__dirname, "translations_cache_en.json");
 const classificationsPath = path.join(__dirname, "report_classifications.json");
+const suspectAttributionsPath = path.join(__dirname, "suspect_attributions.json");
 const youtubeChannelsPath = path.join(__dirname, "youtube_channels.json");
 const outDir = path.join(rootDir, "public", "data");
 const outPath = path.join(outDir, "oozora_police_2026_enriched.json");
@@ -508,6 +509,14 @@ function main() {
       reportClassifications = {};
     }
   }
+  let suspectAttributions = {};
+  if (fs.existsSync(suspectAttributionsPath)) {
+    try {
+      suspectAttributions = JSON.parse(fs.readFileSync(suspectAttributionsPath, "utf8"));
+    } catch {
+      suspectAttributions = {};
+    }
+  }
   let youtubeChannels = {};
   if (fs.existsSync(youtubeChannelsPath)) {
     try {
@@ -575,6 +584,9 @@ function main() {
   let translatedContinuations = 0;
   let translatedQuotes = 0;
   let translatedChargesTotal = 0;
+  let attrMatched = 0;
+  let attrSuspectTotal = 0;
+  let attrMentionedTotal = 0;
 
   for (const rec of rawReports) {
     const baseText = rec.full_report_text || rec.text || "";
@@ -661,32 +673,47 @@ function main() {
     }
     timestamps.sort((a, b) => a.seconds - b.seconds);
 
-    // Disambiguate suspects
-    const nonOfficerSuspects = [];
-    const officerMentions = { oozora_subaru: false, hakos_baelz: false };
+    // Disambiguate suspects (prefer LLM attribution output when present)
+    const attrEntry = suspectAttributions[rec.id];
+    let suspects;
+    let mentioned = [];
 
-    for (const entry of ROSTER_CATALOG) {
-      const matchedText = entry.aliases.some((a) => hasAlias(cleanText, a));
-      const matchedAuthor = authorTalentId === entry.id;
-      if (!matchedText && !matchedAuthor) continue;
+    if (attrEntry && Array.isArray(attrEntry.suspects)) {
+      suspects = [...new Set(attrEntry.suspects.filter((id) => rosterById.has(id)))];
+      const suspectSet = new Set(suspects);
+      mentioned = Array.isArray(attrEntry.mentioned)
+        ? [...new Set(attrEntry.mentioned.filter((id) => rosterById.has(id) && !suspectSet.has(id)))]
+        : [];
+      attrMatched++;
+      attrSuspectTotal += suspects.length;
+      attrMentionedTotal += mentioned.length;
+    } else {
+      const nonOfficerSuspects = [];
+      const officerMentions = { oozora_subaru: false, hakos_baelz: false };
 
-      if (entry.id === "oozora_subaru" || entry.id === "hakos_baelz") {
-        officerMentions[entry.id] = true;
-      } else {
-        nonOfficerSuspects.push(entry.id);
+      for (const entry of ROSTER_CATALOG) {
+        const matchedText = entry.aliases.some((a) => hasAlias(cleanText, a));
+        const matchedAuthor = authorTalentId === entry.id;
+        if (!matchedText && !matchedAuthor) continue;
+
+        if (entry.id === "oozora_subaru" || entry.id === "hakos_baelz") {
+          officerMentions[entry.id] = true;
+        } else {
+          nonOfficerSuspects.push(entry.id);
+        }
       }
-    }
 
-    const suspects = [...nonOfficerSuspects];
-    for (const officerId of ["oozora_subaru", "hakos_baelz"]) {
-      if (!officerMentions[officerId]) continue;
-      const entry = rosterById.get(officerId);
-      const inSuspectField = entry.aliases.some((a) => hasAlias(suspectFieldText, a));
-      const hasAccusationCue = OFFICER_ACCUSATION_CUES[officerId].some((re) => re.test(normBase));
-      if (inSuspectField || (hasAccusationCue && !/お疲れ様|ありがとうございます/.test(suspectFieldText))) {
-        suspects.push(officerId);
-      } else if (suspects.length === 0 && hasAccusationCue) {
-        suspects.push(officerId);
+      suspects = [...nonOfficerSuspects];
+      for (const officerId of ["oozora_subaru", "hakos_baelz"]) {
+        if (!officerMentions[officerId]) continue;
+        const entry = rosterById.get(officerId);
+        const inSuspectField = entry.aliases.some((a) => hasAlias(suspectFieldText, a));
+        const hasAccusationCue = OFFICER_ACCUSATION_CUES[officerId].some((re) => re.test(normBase));
+        if (inSuspectField || (hasAccusationCue && !/お疲れ様|ありがとうございます/.test(suspectFieldText))) {
+          suspects.push(officerId);
+        } else if (suspects.length === 0 && hasAccusationCue) {
+          suspects.push(officerId);
+        }
       }
     }
 
@@ -840,6 +867,7 @@ function main() {
       recordKind,
       classificationReason,
       suspects,
+      mentioned,
       charges,
       chargesEn: uniqueChargesEn,
       crimeCategories,
@@ -1110,6 +1138,13 @@ function main() {
     translatedContinuations,
     translatedQuotes,
     translatedChargesTotal,
+  });
+  console.log("[build:data] Suspect attribution coverage:", {
+    cacheEntries: Object.keys(suspectAttributions).length,
+    matched: attrMatched,
+    totalSuspectAssignments: attrSuspectTotal,
+    totalMentionedExcluded: attrMentionedTotal,
+    accusedSuspects: output.kpis.accusedSuspects,
   });
   console.log(
     "[build:data] Top 15 Suspects:",
