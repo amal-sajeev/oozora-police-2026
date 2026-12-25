@@ -2739,7 +2739,7 @@ select {
 }
 
 #card-stage.is-narrow .op-mugshot-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   max-height: 460px;
 }
 
@@ -3295,6 +3295,24 @@ select {
   background: #07111f;
   color: var(--ink);
   border-color: rgba(34, 229, 255, 0.55);
+}
+
+:root[data-theme="dark"] .narrow-tab {
+  background: #0d1d33;
+  color: #d6ecff;
+  border-color: rgba(34, 229, 255, 0.36);
+}
+
+:root[data-theme="dark"] .narrow-tab.is-active {
+  background: #22e5ff;
+  color: #040a12;
+  border-color: #22e5ff;
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] .op-avatar-fallback,
+:root[data-theme="dark"] .op-toggle-btn {
+  color: #e8f5ff;
 }
 
 :root[data-theme="dark"] .op-boot-card {
