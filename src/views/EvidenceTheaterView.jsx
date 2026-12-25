@@ -296,7 +296,7 @@ export function EvidenceTheaterView({
         id="theater-monitor"
         w={L.monitor.w}
         h={L.monitor.h}
-        pose={makePose({ x: L.monitor.x, y: L.monitor.y, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
+        pose={makePose({ x: L.monitor.x, y: L.monitor.y, z: 16, rx: 0, ry: -1.4, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-monitor"
         label="Video monitor"
       >
@@ -437,7 +437,7 @@ export function EvidenceTheaterView({
         id="theater-context"
         w={L.context.w}
         h={L.context.h}
-        pose={makePose({ x: L.context.x, y: L.context.y, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
+        pose={makePose({ x: L.context.x, y: L.context.y, z: 14, rx: 0.8, ry: -1.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-context"
         label="Report details"
       >
