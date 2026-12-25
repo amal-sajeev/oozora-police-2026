@@ -15,7 +15,7 @@ const EXPLICIT_CHANNELS = {
   shigure_ui: "https://www.youtube.com/@ui_shig",
   hanazono_sayaka: "https://www.youtube.com/@holoANroom",
   kazeshiro_yuki: "https://www.youtube.com/@holoANroom",
-  iduki_michiru: "https://www.youtube.com/@holoANroom",
+  izuki_michiru: "https://www.youtube.com/@holoANroom",
 };
 
 const HEADERS = {
