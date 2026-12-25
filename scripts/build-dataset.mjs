@@ -750,30 +750,25 @@ function main() {
     let chargesEn = charges.map((c) => translateChargeEn(c, transCache) || chargeJaToEn.get(c) || null).filter(Boolean);
     let crimeCategories = classifyCrimes(normCombined, charges);
 
+    // Authoritative audited charges (full 458-report sweep) override regex extraction
     const chAttr = chargeAttributions[rec.id];
-    if (chAttr) {
-      let applied = false;
-      if (chargesEn.length === 0 && Array.isArray(chAttr.chargesEn) && chAttr.chargesEn.length > 0) {
-        chargesEn = chAttr.chargesEn.filter((c) => typeof c === "string" && c.trim());
-        applied = true;
-      }
-      if (charges.length === 0 && Array.isArray(chAttr.chargesJa) && chAttr.chargesJa.length > 0) {
-        charges = chAttr.chargesJa.filter((c) => typeof c === "string" && c.trim());
-        applied = true;
-      }
-      if (
-        crimeCategories.length === 1 &&
-        crimeCategories[0] === "other" &&
-        Array.isArray(chAttr.crimeCategories)
-      ) {
-        const valid = [...new Set(chAttr.crimeCategories.filter((c) => VALID_CRIME_CATS.has(c)))];
-        if (valid.length > 0) {
-          crimeCategories = valid;
-          applied = true;
-        }
-      }
-      if (applied) chargeAttrApplied++;
+    if (
+      chAttr &&
+      Array.isArray(chAttr.chargesEn) &&
+      Array.isArray(chAttr.chargesJa) &&
+      chAttr.chargesEn.length > 0 &&
+      chAttr.chargesEn.length === chAttr.chargesJa.length
+    ) {
+      chargesEn = chAttr.chargesEn.map((c) => String(c).trim());
+      charges = chAttr.chargesJa.map((c) => String(c).trim());
+      const valid = [...new Set((chAttr.crimeCategories || []).filter((c) => VALID_CRIME_CATS.has(c)))];
+      if (valid.length > 0) crimeCategories = valid;
+      chargeAttrApplied++;
     }
+    const chargePairs = charges.map((ja, i) => ({
+      ja,
+      en: chargesEn[i] || translateChargeEn(ja, transCache) || ja,
+    }));
 
     translatedChargesTotal += chargesEn.length;
     const uniqueChargesEn = [...new Set(chargesEn)];
@@ -954,8 +949,10 @@ function main() {
         if (likes > agg.topLikes) agg.topLikes = likes;
         if (videos.length > 0) agg.clipCount++;
         if (substantiveYt.length > 0) agg.youtubeCount++;
-        for (const ch of charges) {
-          agg.charges.set(ch, (agg.charges.get(ch) || 0) + 1);
+        for (const pair of chargePairs) {
+          const cur = agg.charges.get(pair.en) || { label: pair.ja, count: 0 };
+          cur.count++;
+          agg.charges.set(pair.en, cur);
         }
         for (const cid of crimeCategories) {
           agg.crimeCounts.set(cid, (agg.crimeCounts.get(cid) || 0) + 1);
@@ -1077,13 +1074,9 @@ function main() {
       totalViews: s.totalViews,
       topLikes: s.topLikes,
       topCharges: [...s.charges.entries()]
-        .sort((a, b) => b[1] - a[1])
+        .sort((a, b) => b[1].count - a[1].count)
         .slice(0, 16)
-        .map(([label, count]) => ({
-          label,
-          labelEn: translateChargeEn(label, transCache) || chargeJaToEn.get(label) || label,
-          count,
-        })),
+        .map(([en, v]) => ({ label: v.label, labelEn: en, count: v.count })),
       crimeBreakdown: [...s.crimeCounts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([id, count]) => ({ id, count })),
