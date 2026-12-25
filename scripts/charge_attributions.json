@@ -164,18 +164,39 @@
     ],
     "chargesBySuspect": {
       "shirakami_fubuki": [
-        { "ja": "ギャンブル横領罪", "en": "Gambling Embezzlement" },
-        { "ja": "新人限定凸待ちでの暴走", "en": "Unruly Call-in Conduct" },
-        { "ja": "迷惑防止条例違反", "en": "Nuisance Prevention Ordinance Violation" },
-        { "ja": "名誉毀損", "en": "Defamation" }
+        {
+          "ja": "ギャンブル横領罪",
+          "en": "Gambling Embezzlement"
+        },
+        {
+          "ja": "新人限定凸待ちでの暴走",
+          "en": "Unruly Call-in Conduct"
+        },
+        {
+          "ja": "迷惑防止条例違反",
+          "en": "Nuisance Prevention Ordinance Violation"
+        },
+        {
+          "ja": "名誉毀損",
+          "en": "Defamation"
+        }
       ],
       "otonose_kanade": [
-        { "ja": "うんち投稿罪", "en": "Poopy Tweet Offense" }
+        {
+          "ja": "うんち投稿罪",
+          "en": "Poopy Tweet Offense"
+        }
       ]
     },
     "crimeCategoriesBySuspect": {
-      "shirakami_fubuki": ["theft", "chaos", "harassment"],
-      "otonose_kanade": ["harassment"]
+      "shirakami_fubuki": [
+        "theft",
+        "chaos",
+        "harassment"
+      ],
+      "otonose_kanade": [
+        "harassment"
+      ]
     },
     "notAReport": false
   },
@@ -5901,5 +5922,1686 @@
       "other"
     ],
     "notAReport": false
+  },
+  "2134811377789473148": {
+    "chargesEn": [
+      "Self-Care Neglect"
+    ],
+    "chargesJa": [
+      "体調管理怠慢"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2130140294696108225": {
+    "chargesEn": [
+      "Public Indecency",
+      "Attempted NTR"
+    ],
+    "chargesJa": [
+      "公然わいせつ",
+      "NTR未遂"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124795963264925707": {
+    "chargesEn": [
+      "Bathroom Bullying"
+    ],
+    "chargesJa": [
+      "トイレでのいじめ"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2125413203265912978": {
+    "chargesEn": [
+      "Delivery Food Theft"
+    ],
+    "chargesJa": [
+      "宅配フード窃盗"
+    ],
+    "crimeCategories": [
+      "theft"
+    ]
+  },
+  "2131454256150725101": {
+    "chargesEn": [
+      "Basement Confinement"
+    ],
+    "chargesJa": [
+      "地下室監禁"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2124293853499052465": {
+    "chargesEn": [
+      "Chronic Lewdness"
+    ],
+    "chargesJa": [
+      "常習やーらし罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "charm"
+    ]
+  },
+  "2129943639245950980": {
+    "chargesEn": [
+      "City Destruction",
+      "Civilian Endangerment"
+    ],
+    "chargesJa": [
+      "都市破壊",
+      "市民への危険行為"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "assault"
+    ]
+  },
+  "2124521913150296206": {
+    "chargesEn": [
+      "Attempted Kidnapping"
+    ],
+    "chargesJa": [
+      "地下室誘拐未遂"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2124486359389966483": {
+    "chargesEn": [
+      "67 Brainrot Spreading"
+    ],
+    "chargesJa": [
+      "67ミーム脳腐れ拡散"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2124291881781928345": {
+    "chargesEn": [
+      "Pebble Bullying"
+    ],
+    "chargesJa": [
+      "ファンいじめ"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2124225292957049322": {
+    "chargesEn": [
+      "Basement Confinement"
+    ],
+    "chargesJa": [
+      "地下室監禁"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2124139637837074922": {
+    "chargesEn": [
+      "Emotional Damage"
+    ],
+    "chargesJa": [
+      "精神的ダメージ加害"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124124722808119516": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124137224832970955": {
+    "chargesEn": [
+      "Public Indecency"
+    ],
+    "chargesJa": [
+      "公然わいせつ"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124104395952681457": {
+    "chargesEn": [
+      "Assault",
+      "Basement Kidnapping"
+    ],
+    "chargesJa": [
+      "暴行",
+      "地下室誘拐"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124027758263341081": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124019732450042111": {
+    "chargesEn": [
+      "Racecourse Rampage"
+    ],
+    "chargesJa": [
+      "舞倉競馬場での大暴れ"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2124043756638732473": {
+    "chargesEn": [
+      "Basement Confinement"
+    ],
+    "chargesJa": [
+      "地下室監禁"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2124002111860170760": {
+    "chargesEn": [
+      "Official Police Call"
+    ],
+    "chargesJa": [
+      "警察出動宣言"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123977415542088151": {
+    "chargesEn": [
+      "Defamation & Slander"
+    ],
+    "chargesJa": [
+      "名誉毀損・デマ流布"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "harassment"
+    ]
+  },
+  "2124008120842371331": {
+    "chargesEn": [
+      "Kidnapping",
+      "Basement Abuse"
+    ],
+    "chargesJa": [
+      "誘拐",
+      "地下室での虐待"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123936627575959671": {
+    "chargesEn": [
+      "Perverted Conduct"
+    ],
+    "chargesJa": [
+      "変態行為"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2124019653207064903": {
+    "chargesEn": [
+      "Groping Conspiracy"
+    ],
+    "chargesJa": [
+      "セクハラ計画"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123952800711540810": {
+    "chargesEn": [
+      "Fan Kidnapping",
+      "Stalking"
+    ],
+    "chargesJa": [
+      "ファン誘拐",
+      "ストーカー行為"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123951225204879745": {
+    "chargesEn": [
+      "Scooter Robbery",
+      "Money Theft"
+    ],
+    "chargesJa": [
+      "電動カート強盗",
+      "金銭窃盗"
+    ],
+    "crimeCategories": [
+      "theft",
+      "assault"
+    ]
+  },
+  "2123876214775652527": {
+    "chargesEn": [
+      "Illegal Ikemen Charm"
+    ],
+    "chargesJa": [
+      "イケメンすぎ罪"
+    ],
+    "crimeCategories": [
+      "charm"
+    ]
+  },
+  "2123859755563102503": {
+    "chargesEn": [
+      "Mass Basement Confinement"
+    ],
+    "chargesJa": [
+      "地下室大量監禁"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123815763324830141": {
+    "chargesEn": [
+      "Immature Toilet Humor"
+    ],
+    "chargesJa": [
+      "下ネタ・トイレジョーク"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2123779187660165459": {
+    "chargesEn": [
+      "Cursed Meme Spreading"
+    ],
+    "chargesJa": [
+      "67ミーム汚染"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2123775188634669310": {
+    "chargesEn": [
+      "Pebble Mistreatment"
+    ],
+    "chargesJa": [
+      "ファン虐待"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "assault"
+    ]
+  },
+  "2123775588959924729": {
+    "chargesEn": [
+      "Physical Punishment",
+      "Gaslighting"
+    ],
+    "chargesJa": [
+      "体罰",
+      "ガスライティング"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123935825133994172": {
+    "chargesEn": [
+      "Kidnapping",
+      "Basement Confinement"
+    ],
+    "chargesJa": [
+      "誘拐",
+      "地下室監禁"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123770739442712953": {
+    "chargesEn": [
+      "67 Brainrot Spreading"
+    ],
+    "chargesJa": [
+      "67拡散罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123768004332630044": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123769099008483388": {
+    "chargesEn": [
+      "Animal Cruelty",
+      "Violence Addiction"
+    ],
+    "chargesJa": [
+      "犬への暴行",
+      "暴力中毒"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123766186332811499": {
+    "chargesEn": [
+      "Indecent Creature Creation"
+    ],
+    "chargesJa": [
+      "わいせつ生物制作"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2123757008931389595": {
+    "chargesEn": [
+      "Lewd Ramen Conduct"
+    ],
+    "chargesJa": [
+      "猥褻ラーメン罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2123764180214001980": {
+    "chargesEn": [
+      "Kidnapping Collusion",
+      "Witness Intimidation"
+    ],
+    "chargesJa": [
+      "誘拐の共謀・隠蔽",
+      "通報者への脅迫"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123759424967934358": {
+    "chargesEn": [
+      "False Squad Name Fraud"
+    ],
+    "chargesJa": [
+      "名称詐称容疑"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "pon"
+    ]
+  },
+  "2123759362699305045": {
+    "chargesEn": [
+      "Monitor Destruction"
+    ],
+    "chargesJa": [
+      "モニター破壊"
+    ],
+    "crimeCategories": [
+      "assault",
+      "chaos"
+    ]
+  },
+  "2124086302736076988": {
+    "chargesEn": [
+      "Assault",
+      "Coercion"
+    ],
+    "chargesJa": [
+      "暴行",
+      "お姉ちゃん呼び強要"
+    ],
+    "crimeCategories": [
+      "assault",
+      "harassment"
+    ]
+  },
+  "2123849015662133575": {
+    "chargesEn": [
+      "Ring Murder"
+    ],
+    "chargesJa": [
+      "指輪殺人"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123766314913440091": {
+    "chargesEn": [
+      "Racetrack & Call-In Chaos",
+      "HoloDreams Voice Incident"
+    ],
+    "chargesJa": [
+      "自認凸待ち・競馬場の件",
+      "ホロドリボイス関連の件"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "other"
+    ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "自認凸待ち・競馬場の件",
+          "en": "Racetrack & Call-In Chaos"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "ホロドリボイス関連の件",
+          "en": "HoloDreams Voice Incident"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "chaos"
+      ],
+      "otonose_kanade": [
+        "other"
+      ]
+    }
+  },
+  "2124504098229870727": {
+    "chargesEn": [
+      "Basement Imprisonment"
+    ],
+    "chargesJa": [
+      "地下室監禁罪"
+    ],
+    "crimeCategories": [
+      "assault",
+      "chaos"
+    ]
+  },
+  "2124171892265463932": {
+    "chargesEn": [
+      "Unlawful Imprisonment"
+    ],
+    "chargesJa": [
+      "不法監禁罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124144082754863581": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124109377384874142": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124104478156623941": {
+    "chargesEn": [
+      "Kidnapping Accomplice"
+    ],
+    "chargesJa": [
+      "誘拐幇助罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124101122046455979": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124095434046218387": {
+    "chargesEn": [
+      "Basement Imprisonment"
+    ],
+    "chargesJa": [
+      "地下室監禁罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123955738712420636": {
+    "chargesEn": [
+      "Fan Stalking & Kidnapping",
+      "Calling Junior Food"
+    ],
+    "chargesJa": [
+      "ファンストーカー・誘拐罪",
+      "後輩を食材扱いした罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "assault"
+    ]
+  },
+  "2123955371471757326": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123921025285116134": {
+    "chargesEn": [
+      "Fan Kidnapping"
+    ],
+    "chargesJa": [
+      "ファン誘拐罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123900406921384433": {
+    "chargesEn": [
+      "Eating Junior Members"
+    ],
+    "chargesJa": [
+      "後輩捕食罪"
+    ],
+    "crimeCategories": [
+      "assault",
+      "chaos"
+    ]
+  },
+  "2123947438780322124": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124512160235835756": {
+    "chargesEn": [
+      "Indecent Posing on Stream"
+    ],
+    "chargesJa": [
+      "配信中の過激ポーズ罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124437535095140512": {
+    "chargesEn": [
+      "Suspicious Off-Collab Act"
+    ],
+    "chargesJa": [
+      "オフコラボ挙動不審罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124434713515630751": {
+    "chargesEn": [
+      "Sexual Harassment"
+    ],
+    "chargesJa": [
+      "セクハラ行為罪"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2124396320190509329": {
+    "chargesEn": [
+      "Death Game Sadism"
+    ],
+    "chargesJa": [
+      "デスゲーム愉悦罪"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "assault"
+    ]
+  },
+  "2124422342747238712": {
+    "chargesEn": [
+      "Obscene Material Display"
+    ],
+    "chargesJa": [
+      "猥褻物陳列罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124434797556871273": {
+    "chargesEn": [
+      "Suspicious Touching"
+    ],
+    "chargesJa": [
+      "挙動不審・接触行為"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2124342381659271169": {
+    "chargesEn": [
+      "Un-Idol-Like Conduct"
+    ],
+    "chargesJa": [
+      "アイドルとは思えない発言"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2124340845013086433": {
+    "chargesEn": [
+      "Scandalous iBra Teasing"
+    ],
+    "chargesJa": [
+      "けしからんiBra考案罪"
+    ],
+    "crimeCategories": [
+      "charm",
+      "chaos"
+    ]
+  },
+  "2124064797465694422": {
+    "chargesEn": [
+      "Fortune-Telling Fraud"
+    ],
+    "chargesJa": [
+      "占い競馬爆死誘導罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2124270476046504174": {
+    "chargesEn": [
+      "Foul Penalty Drink"
+    ],
+    "chargesJa": [
+      "罰ゲームドリンク罪"
+    ],
+    "crimeCategories": [
+      "assault",
+      "fraud"
+    ]
+  },
+  "2124053731495014497": {
+    "chargesEn": [
+      "Food Sneaking",
+      "Witness Silencing"
+    ],
+    "chargesJa": [
+      "つまみ食い罪",
+      "証人キル罪"
+    ],
+    "crimeCategories": [
+      "theft",
+      "assault"
+    ]
+  },
+  "2123975012273242424": {
+    "chargesEn": [
+      "Idol Line Violation"
+    ],
+    "chargesJa": [
+      "アイドルライン破壊の下ネタ罪"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2123944998077153598": {
+    "chargesEn": [
+      "Low-Angle Figure Photo"
+    ],
+    "chargesJa": [
+      "等身大フィギュア盗撮容疑"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123933887558750293": {
+    "chargesEn": [
+      "Abduction & Confinement"
+    ],
+    "chargesJa": [
+      "拉致監禁"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123911961712976239": {
+    "chargesEn": [
+      "Disrespecting a Senior"
+    ],
+    "chargesJa": [
+      "大先輩呼び捨て・迷誉毀損"
+    ],
+    "crimeCategories": [
+      "pon",
+      "harassment"
+    ]
+  },
+  "2123920890140496380": {
+    "chargesEn": [
+      "False Big-Sister Claim",
+      "Serial PON Blunders"
+    ],
+    "chargesJa": [
+      "おねえさん虚偽罪",
+      "連続PON罪"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "pon"
+    ]
+  },
+  "2123932126190207210": {
+    "chargesEn": [
+      "Sexual Harassment"
+    ],
+    "chargesJa": [
+      "セクハラ罪"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123798179477078180": {
+    "chargesEn": [
+      "Sexual Harassment"
+    ],
+    "chargesJa": [
+      "セクハラ発言容疑"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123792240397148170": {
+    "chargesEn": [
+      "Kusogaki Behavior"
+    ],
+    "chargesJa": [
+      "クソガキ罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123775534362759500": {
+    "chargesEn": [
+      "Public Indecency"
+    ],
+    "chargesJa": [
+      "尻晒し公然わいせつ罪"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123771720779927868": {
+    "chargesEn": [
+      "Obscene Display"
+    ],
+    "chargesJa": [
+      "わいせつ物陳列罪"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123758454343078381": {
+    "chargesEn": [
+      "Pasta Breaking"
+    ],
+    "chargesJa": [
+      "パスタ折り罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123758096195694685": {
+    "chargesEn": [
+      "Monday Taunting"
+    ],
+    "chargesJa": [
+      "月曜煽り罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2123757269255135475": {
+    "chargesEn": [
+      "Mascot Impersonation",
+      "Voyeurism & Trespassing"
+    ],
+    "chargesJa": [
+      "公式マスコット詐称",
+      "盗撮・不法侵入未遂"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "harassment"
+    ]
+  },
+  "2123757800216252611": {
+    "chargesEn": [
+      "Bust Size Fraud"
+    ],
+    "chargesJa": [
+      "おっぱい詐欺罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2123756448119193888": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123754636712825163": {
+    "chargesEn": [
+      "Traffic Law Violations"
+    ],
+    "chargesJa": [
+      "道路交通法違反"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123754627548258732": {
+    "chargesEn": [
+      "Fake Persona Fraud",
+      "Voyeurism & Harassment"
+    ],
+    "chargesJa": [
+      "虚偽キャラクター罪",
+      "盗撮・痴漢・暴言罪"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "harassment"
+    ]
+  },
+  "2123753210490011827": {
+    "chargesEn": [
+      "False Identity"
+    ],
+    "chargesJa": [
+      "偽名使用罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2125987958356340858": {
+    "chargesEn": [
+      "Fan Stalking"
+    ],
+    "chargesJa": [
+      "ファンへのストーカー行為"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2125201721706291433": {
+    "chargesEn": [
+      "Mass Gold Bikini"
+    ],
+    "chargesJa": [
+      "集団金ビキニ罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2125084710414229828": {
+    "chargesEn": [
+      "Suspicious Behavior"
+    ],
+    "chargesJa": [
+      "不審な言動"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2124874991552565502": {
+    "chargesEn": [
+      "Lewd Game Rampage"
+    ],
+    "chargesJa": [
+      "ハレンチゲーム大暴れ罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2124689181318480379": {
+    "chargesEn": [
+      "Eccentric Off-Collab Acts"
+    ],
+    "chargesJa": [
+      "オフコラボでの奇行"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "pon"
+    ]
+  },
+  "2124798656482250919": {
+    "chargesEn": [
+      "Slacking & Comedy Bits"
+    ],
+    "chargesJa": [
+      "大喜利・漫才サボり罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2124278716423721370": {
+    "chargesEn": [
+      "Herbal Drink Bioterror"
+    ],
+    "chargesJa": [
+      "テロ等準備罪（劇薬飲用）"
+    ],
+    "crimeCategories": [
+      "assault",
+      "chaos"
+    ]
+  },
+  "2124668232351273017": {
+    "chargesEn": [
+      "Public Sensitiveness"
+    ],
+    "chargesJa": [
+      "公然センシティブ罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2128990921111056722": {
+    "chargesEn": [
+      "Public Obscenity"
+    ],
+    "chargesJa": [
+      "公然わいせつ発言"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2124169172108337308": {
+    "chargesEn": [
+      "Reckless Driving",
+      "Fleeing Police"
+    ],
+    "chargesJa": [
+      "危険運転・当て逃げ",
+      "警察からの逃走"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123951767448887341": {
+    "chargesEn": [
+      "Attempted Murder"
+    ],
+    "chargesJa": [
+      "殺人未遂"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124131844207903135": {
+    "chargesEn": [
+      "Food Theft",
+      "False Accusation"
+    ],
+    "chargesJa": [
+      "食料窃盗",
+      "虚偽告発"
+    ],
+    "crimeCategories": [
+      "theft",
+      "fraud"
+    ]
+  },
+  "2123954572821487951": {
+    "chargesEn": [
+      "Assault on Paparazzi"
+    ],
+    "chargesJa": [
+      "パパラッチへの暴行"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123905151421526322": {
+    "chargesEn": [
+      "Old-Man Behavior"
+    ],
+    "chargesJa": [
+      "おじたん化容疑"
+    ],
+    "crimeCategories": [
+      "pon",
+      "chaos"
+    ]
+  },
+  "2123939662515392721": {
+    "chargesEn": [
+      "Toilet Design Inquiry"
+    ],
+    "chargesJa": [
+      "ドイツ製トイレ疑惑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2126815148837102058": {
+    "chargesEn": [
+      "Fan Theft & Seduction",
+      "Emotional Damage"
+    ],
+    "chargesJa": [
+      "ファン強奪・誘惑",
+      "精神的損害"
+    ],
+    "crimeCategories": [
+      "theft",
+      "charm"
+    ]
+  },
+  "2123984135148720208": {
+    "chargesEn": [
+      "Axe Assault"
+    ],
+    "chargesJa": [
+      "斧による暴行"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123788469466022020": {
+    "chargesEn": [
+      "Heart Theft",
+      "Excessive Cuteness"
+    ],
+    "chargesJa": [
+      "ハート窃盗",
+      "可愛すぎ罪"
+    ],
+    "crimeCategories": [
+      "charm",
+      "theft"
+    ]
+  },
+  "2124233666607865884": {
+    "chargesEn": [
+      "Attempted Live Burial",
+      "Feeding Colleague to Kaela"
+    ],
+    "chargesJa": [
+      "生き埋め未遂",
+      "仲間をカエラに献上未遂"
+    ],
+    "crimeCategories": [
+      "assault"
+    ],
+    "chargesBySuspect": {
+      "fuwamoco": [
+        {
+          "ja": "生き埋め未遂",
+          "en": "Attempted Live Burial"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "生き埋め未遂",
+          "en": "Attempted Live Burial"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "仲間をカエラに献上未遂",
+          "en": "Feeding Colleague to Kaela"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "fuwamoco": [
+        "assault"
+      ],
+      "cecilia_immergreen": [
+        "assault"
+      ],
+      "hyakuto_kyoko": [
+        "assault"
+      ]
+    }
+  },
+  "2123880434023199100": {
+    "chargesEn": [
+      "4545 Incident"
+    ],
+    "chargesJa": [
+      "4545事件"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "pon"
+    ]
+  },
+  "2124126666070888704": {
+    "chargesEn": [
+      "Kidnapping & Confinement",
+      "Wooden Spoon Assault"
+    ],
+    "chargesJa": [
+      "拉致監禁",
+      "木製スプーン暴行"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123884785039036481": {
+    "chargesEn": [
+      "Causing Public Anxiety"
+    ],
+    "chargesJa": [
+      "不安にさせた罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123759786110198022": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2124008821710631356": {
+    "chargesEn": [
+      "Unairable Incident"
+    ],
+    "chargesJa": [
+      "放送不可レベルのやらかし"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2125034154568143244": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123760112842219851": {
+    "chargesEn": [
+      "Unspecified Offense"
+    ],
+    "chargesJa": [
+      "詳細不明の容疑"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123978893522833520": {
+    "chargesEn": [
+      "Kidnapping & Confinement",
+      "Failure to Supervise"
+    ],
+    "chargesJa": [
+      "拉致監禁・生き埋め未遂",
+      "監督不行き届き"
+    ],
+    "crimeCategories": [
+      "assault",
+      "other"
+    ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "クローン拉致（常習）",
+          "en": "Clone Kidnapping"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "生き埋め未遂",
+          "en": "Attempted Live Burial"
+        }
+      ],
+      "raora_panthera": [
+        {
+          "ja": "暴行・不法監禁",
+          "en": "Assault & Confinement"
+        }
+      ],
+      "elizabeth_rose_bloodflame": [
+        {
+          "ja": "監督不行き届き",
+          "en": "Failure to Supervise"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "assault",
+        "chaos"
+      ],
+      "cecilia_immergreen": [
+        "assault"
+      ],
+      "raora_panthera": [
+        "assault"
+      ],
+      "elizabeth_rose_bloodflame": [
+        "other"
+      ]
+    }
+  },
+  "2123859672922984552": {
+    "chargesEn": [
+      "Harming Charmander"
+    ],
+    "chargesJa": [
+      "ヒトカゲへの危害"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124179690563027454": {
+    "chargesEn": [
+      "Unlawful Imprisonment",
+      "Assaulting an Officer"
+    ],
+    "chargesJa": [
+      "不法監禁",
+      "公務執行妨害・暴行"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124324660984868877": {
+    "chargesEn": [
+      "Assault & Mistreatment",
+      "Kidnapping"
+    ],
+    "chargesJa": [
+      "暴行・虐待",
+      "拉致監禁"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2123973982378692732": {
+    "chargesEn": [
+      "Destruction of Evidence"
+    ],
+    "chargesJa": [
+      "証拠隠滅罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2123815528129233396": {
+    "chargesEn": [
+      "Needless Worry & Delusion"
+    ],
+    "chargesJa": [
+      "杞憂・妄想罪"
+    ],
+    "crimeCategories": [
+      "pon",
+      "chaos"
+    ]
+  },
+  "2124034908163375118": {
+    "chargesEn": [
+      "Record Oversleeping"
+    ],
+    "chargesJa": [
+      "寝坊罪"
+    ],
+    "crimeCategories": [
+      "pon"
+    ]
+  },
+  "2124067180459467075": {
+    "chargesEn": [
+      "Kusogaki Behavior",
+      "Harassment & Fraud"
+    ],
+    "chargesJa": [
+      "クソガキ罪",
+      "セクハラ・虚乳詐欺"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "harassment"
+    ]
+  },
+  "2124138236054589666": {
+    "chargesEn": [
+      "Suspicious Stream Conduct"
+    ],
+    "chargesJa": [
+      "配信中の不審行動"
+    ],
+    "crimeCategories": [
+      "other"
+    ]
+  },
+  "2123778640370712802": {
+    "chargesEn": [
+      "HoloDreams Gacha Fraud"
+    ],
+    "chargesJa": [
+      "ホロドリガチャ詐欺罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2123926243813060923": {
+    "chargesEn": [
+      "Suspicious On-Stream Acts"
+    ],
+    "chargesJa": [
+      "配信で何してる？罪"
+    ],
+    "crimeCategories": [
+      "harassment",
+      "chaos"
+    ]
+  },
+  "2123784587574976800": {
+    "chargesEn": [
+      "GTA6 Rampage"
+    ],
+    "chargesJa": [
+      "GTA6暴走行為"
+    ],
+    "crimeCategories": [
+      "chaos",
+      "assault"
+    ]
+  },
+  "2124025202719776882": {
+    "chargesEn": [
+      "Pasta Breaking"
+    ],
+    "chargesJa": [
+      "パスタ折り罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123767010744295795": {
+    "chargesEn": [
+      "Unlawful Confinement"
+    ],
+    "chargesJa": [
+      "監禁罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
+  },
+  "2124085246245437699": {
+    "chargesEn": [
+      "Public Indecency"
+    ],
+    "chargesJa": [
+      "公然わいせつ罪"
+    ],
+    "crimeCategories": [
+      "harassment"
+    ]
+  },
+  "2123816835602841855": {
+    "chargesEn": [
+      "Gacha Odds Rigging"
+    ],
+    "chargesJa": [
+      "確率不正罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2123771251164602841": {
+    "chargesEn": [
+      "Pasta Manslaughter"
+    ],
+    "chargesJa": [
+      "パスタ致死罪"
+    ],
+    "crimeCategories": [
+      "chaos"
+    ]
+  },
+  "2123791559737135192": {
+    "chargesEn": [
+      "Gacha Voice Fraud",
+      "Kidnapping & Assault"
+    ],
+    "chargesJa": [
+      "ガチャボイス詐欺罪",
+      "拉致監禁・殺害容疑"
+    ],
+    "crimeCategories": [
+      "fraud",
+      "assault"
+    ],
+    "chargesBySuspect": {
+      "otonose_kanade": [
+        {
+          "ja": "ガチャボイス詐欺罪",
+          "en": "Gacha Voice Fraud"
+        }
+      ],
+      "raora_panthera": [
+        {
+          "ja": "拉致監禁容疑",
+          "en": "Unlawful Confinement"
+        }
+      ],
+      "mizumiya_su": [
+        {
+          "ja": "脅迫・殺害容疑",
+          "en": "Intimidation & Murder"
+        }
+      ],
+      "shirakami_fubuki": [
+        {
+          "ja": "多数の犯罪行為",
+          "en": "Multiple Offenses"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "otonose_kanade": [
+        "fraud"
+      ],
+      "raora_panthera": [
+        "assault"
+      ],
+      "mizumiya_su": [
+        "assault",
+        "harassment"
+      ],
+      "shirakami_fubuki": [
+        "chaos"
+      ]
+    }
+  },
+  "2123954401127920066": {
+    "chargesEn": [
+      "Fortune-Telling Fraud"
+    ],
+    "chargesJa": [
+      "占い詐欺罪"
+    ],
+    "crimeCategories": [
+      "fraud"
+    ]
+  },
+  "2124154602409034046": {
+    "chargesEn": [
+      "Minecraft Murder Spree"
+    ],
+    "chargesJa": [
+      "殺人罪"
+    ],
+    "crimeCategories": [
+      "assault"
+    ]
   }
 }
