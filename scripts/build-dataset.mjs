@@ -810,8 +810,7 @@ function main() {
       },
       text: rec.text || "",
       textEn,
-      fullText: baseText,
-      fullTextEn,
+      ...(continuationsEn.length > 0 ? { fullText: baseText, fullTextEn } : {}),
       summaryEn,
       continuations: continuationsEn,
       quotedStatus: rec.quoted_status
@@ -905,7 +904,7 @@ function main() {
             createdAtJst: enriched.createdAtJst,
             authorName: enriched.author.name,
             authorScreenName: enriched.author.screenName,
-            previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+            previewText: baseText.replace(/\s+/g, " ").slice(0, 140),
             previewTextEn,
           });
         }
@@ -931,7 +930,7 @@ function main() {
           createdAtJst: enriched.createdAtJst,
           authorName: enriched.author.name,
           authorScreenName: enriched.author.screenName,
-          previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+          previewText: baseText.replace(/\s+/g, " ").slice(0, 140),
             previewTextEn,
         });
       } else if (photos.length > 0 && recordKind === "case_report") {
@@ -956,7 +955,7 @@ function main() {
           createdAtJst: enriched.createdAtJst,
           authorName: enriched.author.name,
           authorScreenName: enriched.author.screenName,
-          previewText: enriched.fullText.replace(/\s+/g, " ").slice(0, 140),
+          previewText: baseText.replace(/\s+/g, " ").slice(0, 140),
             previewTextEn,
         });
       }

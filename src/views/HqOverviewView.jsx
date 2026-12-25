@@ -77,6 +77,7 @@ export function HqOverviewView({
               <img
                 src={data.meta.officialBanner}
                 alt="Oozora Police 2026 banner"
+                decoding="async"
                 className="op-hq-banner-img"
               />
             )}
@@ -88,7 +89,7 @@ export function HqOverviewView({
               >
                 <span className="op-plea-badge mono">{s.pleaBadge}</span>
                 <span className="op-plea-txt">
-                  @{kaelaPlea.author.screenName}: &ldquo;hello please help&rdquo;
+                  Kaela: &ldquo;hello please help&rdquo;
                 </span>
                 <span className="mono op-plea-likes">
                   <Icon name="heart" size={10} /> {formatNumber(kaelaPlea.metrics.likes)}
@@ -152,7 +153,7 @@ export function HqOverviewView({
                 onClick={() => onSelectSuspect(x.id)}
               >
                 <span className="op-wanted-rank mono">#{idx + 1}</span>
-                <VtuberAvatar suspect={x} size={48} />
+                <VtuberAvatar suspect={x} size={40} />
                 <span className="op-wanted-info">
                   <b>{talentName(x, lang)}</b>
                   <SegGauge
@@ -208,7 +209,7 @@ export function HqOverviewView({
               onClick={() => onOpenEvidence(ev.id)}
             >
               <span className="op-feat-thumb">
-                <img src={ev.thumbnailUrl} alt="" referrerPolicy="no-referrer" loading="lazy" />
+                <img src={ev.thumbnailUrl} alt="" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                 <span className="op-feat-play">
                   <Icon name="play" size={12} />
                 </span>
@@ -241,9 +242,10 @@ export function HqOverviewView({
           <span>{s.dailyReports}</span>
         </SkewBand>
         <div className="op-wave-bars">
-          {data.dailyTimeline.map((day) => {
+          {data.dailyTimeline.map((day, idx) => {
             const hPct = Math.max(4, Math.round((day.total / maxDaily) * 100));
             const isPeak = Boolean(day.annotation);
+            const showDate = idx % 3 === 0 || isPeak || idx === data.dailyTimeline.length - 1;
             return (
               <button
                 key={day.date}
@@ -256,7 +258,7 @@ export function HqOverviewView({
                 <span className="op-wave-bar-track">
                   <span className="op-wave-bar-fill" style={{ height: `${hPct}%` }} />
                 </span>
-                <span className="op-wave-date mono">{day.date.slice(5)}</span>
+                <span className="op-wave-date mono">{showDate ? day.date.slice(5) : ""}</span>
               </button>
             );
           })}

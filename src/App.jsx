@@ -45,12 +45,40 @@ function OozoraAppShell() {
 
   useEffect(() => {
     let alive = true;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const preloadImg = (src) =>
+      new Promise((resolve) => {
+        if (!src) return resolve();
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+        if (img.decode) img.decode().then(resolve, resolve);
+        else {
+          img.onload = resolve;
+          img.onerror = resolve;
+        }
+      });
+
     fetch("./data/oozora_police_2026_enriched.json")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((json) => {
+      .then(async (json) => {
+        // Re-hydrate omitted fullText / fullTextEn for single-tweet reports
+        for (const r of json.reports || []) {
+          if (!r.fullText) r.fullText = r.text || "";
+          if (!r.fullTextEn) r.fullTextEn = r.textEn || r.fullText || "";
+        }
+        // Pre-warm fonts + above-the-fold HQ images so entrance frames don't stall on decode
+        const heroUrls = [
+          json.meta?.officialBanner,
+          ...(json.suspects || []).filter((x) => x.reportCount > 0).slice(0, 8).map((x) => x.avatar),
+        ].filter(Boolean);
+        await Promise.all([
+          Promise.race([document.fonts?.ready || Promise.resolve(), sleep(180)]),
+          Promise.race([Promise.all(heroUrls.map(preloadImg)), sleep(160)]),
+        ]);
         if (alive) setData(json);
       })
       .catch((err) => {

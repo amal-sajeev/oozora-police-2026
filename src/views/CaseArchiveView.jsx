@@ -40,7 +40,7 @@ export function CaseArchiveView({
   const [suspectFilter, setSuspectFilter] = useState("");
   const [mediaOnly, setMediaOnly] = useState("");
   const [sortBy, setSortBy] = useState("likes");
-  const [visibleCount, setVisibleCount] = useState(90);
+  const [visibleCount, setVisibleCount] = useState(40);
   const [showOriginal, setShowOriginal] = useState(false);
 
   const suspectMap = useMemo(() => new Map(data.suspects.map((x) => [x.id, x])), [data]);
@@ -289,6 +289,7 @@ export function CaseArchiveView({
                     src={activeReport.author.avatarUrl}
                     alt=""
                     className="op-fa-avatar"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                   />
                 )}
@@ -383,7 +384,7 @@ export function CaseArchiveView({
               <div className="op-folder-photos">
                 {activeReport.photos.map((p, i) => (
                   <a key={i} href={p.url} target="_blank" rel="noopener noreferrer">
-                    <img src={p.thumbnailUrl || p.url} alt="" referrerPolicy="no-referrer" loading="lazy" />
+                    <img src={p.thumbnailUrl || p.url} alt="" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </a>
                 ))}
               </div>

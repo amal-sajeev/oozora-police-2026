@@ -37,6 +37,7 @@ export function EvidenceTheaterView({
   const [activeStartSec, setActiveStartSec] = useState(0);
   const [autoplayTick, setAutoplayTick] = useState(0);
   const [showOriginal, setShowOriginal] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(36);
 
   const mediaFilters = [
     { id: "playable", label: s.filterAll },
@@ -101,6 +102,10 @@ export function EvidenceTheaterView({
     }
   }, [activeItem?.id]);
 
+  useEffect(() => {
+    setVisibleCount(36);
+  }, [mediaFilter, suspectFilter, search, sortBy]);
+
   const findCardKey = (suffix) => {
     for (const id of engine?.cards?.keys() || []) {
       if (id.endsWith(`:${suffix}`)) return id;
@@ -151,9 +156,9 @@ export function EvidenceTheaterView({
     <>
       <StageCard
         id="theater-deck"
-        w={386}
+        w={414}
         h={746}
-        pose={makePose({ x: 462, y: 404, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
+        pose={makePose({ x: 476, y: 404, z: 12, rx: 0, ry: 2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-deck"
         label={s.clipsBand}
       >
@@ -223,7 +228,7 @@ export function EvidenceTheaterView({
               </button>
             </div>
           )}
-          {filteredItems.slice(0, 120).map((item) => {
+          {filteredItems.slice(0, visibleCount).map((item) => {
             const active = activeItem?.id === item.id;
             const primarySuspect = suspectMap.get(item.suspects[0]);
             const headline = pickReportHeadline(item, lang);
@@ -235,7 +240,7 @@ export function EvidenceTheaterView({
                 onClick={() => handleSelectCartridge(item)}
               >
                 <span className="op-cart-thumb">
-                  <img src={item.thumbnailUrl} alt="" referrerPolicy="no-referrer" loading="lazy" />
+                  <img src={item.thumbnailUrl} alt="" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   <span className={`op-cart-badge mono is-${item.mediaKind}`}>
                     {item.mediaKind === "x_video"
                       ? "MP4"
@@ -253,10 +258,10 @@ export function EvidenceTheaterView({
                     <span className="op-cart-suspect">{primarySuspect ? talentName(primarySuspect, lang) : item.authorName}</span>
                     <span className="mono op-cart-likes">{formatNumber(item.likes)}♥</span>
                   </span>
-                  <span className="op-cart-text">{headline.slice(0, 62)}</span>
+                  <span className="op-cart-text">{headline.slice(0, 72)}</span>
                   {item.timestamps?.length > 0 && (
                     <span className="op-cart-ts mono">
-                      <Icon name="clock" size={10} />
+                      <Icon name="clock" size={11} />
                       {item.timestamps.slice(0, 3).map((ts) => ts.label).join(" / ")}
                     </span>
                   )}
@@ -264,14 +269,23 @@ export function EvidenceTheaterView({
               </button>
             );
           })}
+          {filteredItems.length > visibleCount && (
+            <button
+              type="button"
+              className="op-btn op-load-more"
+              onClick={() => setVisibleCount((c) => c + 40)}
+            >
+              {s.loadMore} ({filteredItems.length - visibleCount} {s.remaining})
+            </button>
+          )}
         </div>
       </StageCard>
 
       <StageCard
         id="theater-monitor"
-        w={740}
-        h={478}
-        pose={makePose({ x: 1044, y: 270, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
+        w={712}
+        h={454}
+        pose={makePose({ x: 1058, y: 258, z: 48, rx: 0, ry: -2.2, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-monitor"
         label="Video monitor"
       >
@@ -316,6 +330,7 @@ export function EvidenceTheaterView({
                 src={activeItem.photoUrl}
                 alt=""
                 referrerPolicy="no-referrer"
+                decoding="async"
                 className="op-monitor-photo"
               />
             </div>
@@ -373,9 +388,9 @@ export function EvidenceTheaterView({
 
       <StageCard
         id="theater-context"
-        w={740}
-        h={244}
-        pose={makePose({ x: 1044, y: 655, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
+        w={712}
+        h={270}
+        pose={makePose({ x: 1058, y: 642, z: 24, rx: 1, ry: -1.6, rz: 0, s: 1, o: 1 })}
         className="op-plate op-theater-context"
         label="Report details"
       >

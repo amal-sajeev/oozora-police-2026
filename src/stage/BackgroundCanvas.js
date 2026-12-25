@@ -87,7 +87,7 @@ function hexToRgba(hex, a) {
 export class BackgroundCanvas {
   constructor(canvas) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext("2d");
+    this.ctx = canvas.getContext("2d", { alpha: false });
     this.width = 0;
     this.height = 0;
     this.dpr = 1;
@@ -96,28 +96,84 @@ export class BackgroundCanvas {
     this.spin = 0;
     this.posterOffsetX = 0;
     this.lastPoster = "OOZORA HQ";
+
+    // Offscreen caches eliminate per-frame shadowBlur, gradients, text strokes & reticle ticks
+    this.baseLayer = document.createElement("canvas");
+    this.posterLayer = document.createElement("canvas");
+    this.posterKey = "";
+    this.shadowSprite = this.buildShadowSprite();
+    this.reticleAccent = CYAN;
+    this.reticleSprite = this.buildReticleSprite(CYAN);
+
+    // Re-rasterize cached poster typography once self-hosted Anton finishes loading
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        this.posterKey = "";
+      });
+    }
   }
 
-  resize(vw, vh) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.width = vw;
-    this.height = vh;
-    this.dpr = dpr;
-    this.canvas.width = Math.max(1, Math.floor(vw * dpr));
-    this.canvas.height = Math.max(1, Math.floor(vh * dpr));
-    this.canvas.style.width = `${vw}px`;
-    this.canvas.style.height = `${vh}px`;
+  buildShadowSprite() {
+    const size = 128;
+    const pad = 28;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    g.shadowColor = "rgba(15, 23, 30, 1)";
+    g.shadowBlur = 16;
+    g.shadowOffsetX = 0;
+    g.shadowOffsetY = 0;
+    g.fillStyle = "rgba(15, 23, 30, 0.28)";
+    g.fillRect(pad, pad, size - pad * 2, size - pad * 2);
+    return { canvas: c, size, pad };
   }
 
-  render({ dt, route, lang, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
-    const ctx = this.ctx;
-    if (!ctx || this.width === 0 || this.height === 0) return;
+  buildReticleSprite(accent = CYAN) {
+    const r = 340;
+    const size = 760;
+    const cx = size * 0.5;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    g.translate(cx, cx);
 
+    g.strokeStyle = hexToRgba(accent || CYAN, 0.68);
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(0, 0, r + 8, -0.5, 0.65);
+    g.stroke();
+
+    g.strokeStyle = "rgba(240, 60, 46, 0.55)";
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.arc(0, 0, r + 8, Math.PI - 0.35, Math.PI + 0.3);
+    g.stroke();
+
+    for (let i = 0; i < 60; i++) {
+      const ang = (i / 60) * Math.PI * 2;
+      const len = i % 5 === 0 ? 11 : 5;
+      g.strokeStyle = i % 5 === 0 ? "rgba(15, 23, 30, 0.3)" : "rgba(15, 23, 30, 0.14)";
+      g.lineWidth = i % 5 === 0 ? 1.5 : 1;
+      g.beginPath();
+      g.moveTo(Math.cos(ang) * (r - len), Math.sin(ang) * (r - len));
+      g.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      g.stroke();
+    }
+    return { canvas: c, size, r };
+  }
+
+  rebuildBaseLayer(viewport) {
+    const c = this.baseLayer;
     const dpr = this.dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.width = Math.max(1, Math.floor(this.width * dpr));
+    c.height = Math.max(1, Math.floor(this.height * dpr));
+    const g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // 1. Crisp dossier paper base with subtle directional studio vignette
-    const grad = ctx.createRadialGradient(
+    // Crisp dossier paper base with subtle directional studio vignette
+    const grad = g.createRadialGradient(
       this.width * 0.62,
       this.height * 0.36,
       40,
@@ -128,8 +184,128 @@ export class BackgroundCanvas {
     grad.addColorStop(0, "#f9fbfc");
     grad.addColorStop(0.55, PAPER);
     grad.addColorStop(1, "#dce3e9");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, this.width, this.height);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, this.width, this.height);
+
+    const scale = viewport?.narrow ? 1 : Math.min(this.width / DESIGN_W, this.height / DESIGN_H);
+    const ox = viewport?.narrow ? 0 : (this.width - DESIGN_W * scale) * 0.5;
+    const oy = viewport?.narrow ? 0 : (this.height - DESIGN_H * scale) * 0.5;
+
+    g.save();
+    g.translate(ox, oy);
+    g.scale(scale, scale);
+
+    const vw = viewport?.narrow ? this.width : DESIGN_W;
+    const vh = viewport?.narrow ? this.height : DESIGN_H;
+    const step = 64;
+
+    g.strokeStyle = "rgba(15, 23, 30, 0.055)";
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let x = -step * 3; x <= vw + step * 3; x += step) {
+      g.moveTo(x, -step * 2);
+      g.lineTo(x, vh + step * 2);
+    }
+    for (let y = -step * 2; y <= vh + step * 2; y += step) {
+      g.moveTo(-step * 3, y);
+      g.lineTo(vw + step * 3, y);
+    }
+    g.stroke();
+
+    g.strokeStyle = "rgba(15, 23, 30, 0.16)";
+    for (let x = step * 2; x < vw; x += step * 4) {
+      for (let y = step * 2; y < vh; y += step * 3) {
+        g.beginPath();
+        g.moveTo(x - 5, y);
+        g.lineTo(x + 5, y);
+        g.moveTo(x, y - 5);
+        g.lineTo(x, y + 5);
+        g.stroke();
+      }
+    }
+
+    if (!viewport?.narrow) {
+      g.strokeStyle = "rgba(15, 23, 30, 0.25)";
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let x = 20; x < DESIGN_W - 20; x += 24) {
+        const h = x % 120 === 20 ? 10 : 5;
+        g.moveTo(x, 0);
+        g.lineTo(x, h);
+      }
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  rebuildPosterLayer(posterText, posterVertical, lang) {
+    const c = this.posterLayer;
+    c.width = DESIGN_W;
+    c.height = DESIGN_H;
+    const g = c.getContext("2d");
+    g.clearRect(0, 0, DESIGN_W, DESIGN_H);
+
+    // Giant kinetic outlined poster typography behind cards
+    g.save();
+    const bigText = (posterText || "OOZORA HQ").toUpperCase();
+    g.font = `400 ${bigText.length > 12 ? 158 : 210}px "Anton", "Saira Condensed", sans-serif`;
+    g.textAlign = "right";
+    g.textBaseline = "middle";
+    g.lineWidth = 2.2;
+    g.strokeStyle = "rgba(15, 23, 30, 0.11)";
+    g.translate(DESIGN_W - 22, DESIGN_H * 0.25);
+    g.transform(1, 0, -0.18, 1, 0, 0);
+    g.strokeText(bigText, 0, 0);
+    g.restore();
+
+    // Secondary ghost echo at bottom
+    g.save();
+    g.font = '400 116px "Anton", sans-serif';
+    g.fillStyle = "rgba(15, 23, 30, 0.035)";
+    g.textAlign = "left";
+    g.translate(250, DESIGN_H - 96);
+    g.transform(1, 0, -0.18, 1, 0, 0);
+    g.fillText(lang === "ja" ? "大空警察 2026" : "2026 ARCHIVE", 0, 0);
+    g.restore();
+
+    // Vertical Dela Gothic watermark on far right margin (Japanese mode only)
+    if (lang === "ja" && posterVertical) {
+      g.save();
+      g.font = '400 18px "Dela Gothic One", "Noto Sans JP Variable", sans-serif';
+      g.fillStyle = "rgba(15, 23, 30, 0.18)";
+      g.textAlign = "center";
+      const chars = [...posterVertical];
+      const vx = DESIGN_W - 18;
+      let vy = 166;
+      for (const ch of chars) {
+        g.fillText(ch, vx, vy);
+        vy += 22;
+      }
+      g.restore();
+    }
+  }
+
+  resize(vw, vh, viewport) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.width = vw;
+    this.height = vh;
+    this.dpr = dpr;
+    this.canvas.width = Math.max(1, Math.floor(vw * dpr));
+    this.canvas.height = Math.max(1, Math.floor(vh * dpr));
+    this.canvas.style.width = `${vw}px`;
+    this.canvas.style.height = `${vh}px`;
+    this.rebuildBaseLayer(viewport || { narrow: vw < 1024 || vh < 600 });
+  }
+
+  render({ dt, route, lang, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
+    const ctx = this.ctx;
+    if (!ctx || this.width === 0 || this.height === 0) return;
+
+    const dpr = this.dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // 1. Blit pre-rendered static paper vignette + blueprint grid + drafting ticks
+    ctx.drawImage(this.baseLayer, 0, 0, this.width, this.height);
 
     // Compute mapping from virtual 1440x860 stage coords to screen pixels
     const scale = viewport.narrow ? 1 : viewport.scale;
@@ -140,38 +316,7 @@ export class BackgroundCanvas {
     ctx.translate(ox, oy);
     ctx.scale(scale, scale);
 
-    const vw = viewport.narrow ? this.width : DESIGN_W;
-    const vh = viewport.narrow ? this.height : DESIGN_H;
-
-    // 2. Blueprint gridlines + subtle registration crosses
-    ctx.strokeStyle = "rgba(15, 23, 30, 0.055)";
-    ctx.lineWidth = 1;
-    const step = 64;
-    ctx.beginPath();
-    for (let x = -step; x <= vw + step * 2; x += step) {
-      ctx.moveTo(x, -step);
-      ctx.lineTo(x, vh + step * 2);
-    }
-    for (let y = -step; y <= vh + step * 2; y += step) {
-      ctx.moveTo(-step, y);
-      ctx.lineTo(vw + step * 2, y);
-    }
-    ctx.stroke();
-
-    // Subtle registration marks (+)
-    ctx.strokeStyle = "rgba(15, 23, 30, 0.16)";
-    for (let x = step * 2; x < vw; x += step * 4) {
-      for (let y = step * 2; y < vh; y += step * 3) {
-        ctx.beginPath();
-        ctx.moveTo(x - 5, y);
-        ctx.lineTo(x + 5, y);
-        ctx.moveTo(x, y - 5);
-        ctx.lineTo(x, y + 5);
-        ctx.stroke();
-      }
-    }
-
-    // 3. Interpolate and draw 9 morphing diagonal tactical stripes
+    // 2. Interpolate and draw 9 morphing diagonal tactical stripes
     const targetStripes = ROUTE_STRIPES[route] || ROUTE_STRIPES.hq;
     const k = reducedMotion ? 1 : Math.min(1, dt * 4.2);
     const pxShift = reducedMotion ? 0 : -pointer.smoothX * 26;
@@ -196,7 +341,7 @@ export class BackgroundCanvas {
       ctx.restore();
     }
 
-    // 4. Giant kinetic outlined poster typography behind cards
+    // 3. Blit cached giant kinetic outlined poster typography
     if (!viewport.narrow) {
       if (posterText !== this.lastPoster) {
         this.lastPoster = posterText;
@@ -204,46 +349,15 @@ export class BackgroundCanvas {
       }
       this.posterOffsetX *= Math.exp(-dt * 5.2);
 
-      ctx.save();
-      const bigText = (posterText || "OOZORA HQ").toUpperCase();
-      ctx.font = `400 ${bigText.length > 12 ? 158 : 210}px "Anton", "Saira Condensed", sans-serif`;
-      ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = "rgba(15, 23, 30, 0.11)";
-      ctx.translate(DESIGN_W - 22 + this.posterOffsetX + pxShift * 0.5, DESIGN_H * 0.25 + pyShift * 0.35);
-      ctx.transform(1, 0, -0.18, 1, 0, 0);
-      ctx.strokeText(bigText, 0, 0);
-      ctx.restore();
-
-      // Secondary ghost echo at bottom
-      ctx.save();
-      ctx.font = '400 116px "Anton", sans-serif';
-      ctx.fillStyle = "rgba(15, 23, 30, 0.035)";
-      ctx.textAlign = "left";
-      ctx.translate(250 - pxShift * 0.3, DESIGN_H - 96);
-      ctx.transform(1, 0, -0.18, 1, 0, 0);
-      ctx.fillText(lang === "ja" ? "大空警察 2026" : "2026 ARCHIVE", 0, 0);
-      ctx.restore();
-
-      // Vertical Dela Gothic watermark on far right margin (Japanese mode only)
-      if (lang === "ja" && posterVertical) {
-        ctx.save();
-        ctx.font = '400 18px "Dela Gothic One", "Noto Sans JP Variable", sans-serif';
-        ctx.fillStyle = "rgba(15, 23, 30, 0.18)";
-        ctx.textAlign = "center";
-        const chars = [...posterVertical];
-        const vx = DESIGN_W - 18;
-        let vy = 166;
-        for (const ch of chars) {
-          ctx.fillText(ch, vx, vy);
-          vy += 22;
-        }
-        ctx.restore();
+      const pKey = `${posterText}|${posterVertical}|${lang}`;
+      if (pKey !== this.posterKey) {
+        this.posterKey = pKey;
+        this.rebuildPosterLayer(posterText, posterVertical, lang);
       }
+      ctx.drawImage(this.posterLayer, this.posterOffsetX + pxShift * 0.4, pyShift * 0.3);
     }
 
-    // 5. Rotating tactical radar / reticle ring
+    // 4. Rotating tactical radar / reticle ring (cached offscreen sprite)
     if (!viewport.narrow) {
       const tr = ROUTE_RINGS[route] || ROUTE_RINGS.hq;
       this.ring.cx += (tr.cx - this.ring.cx) * Math.min(1, dt * 3.8);
@@ -251,44 +365,32 @@ export class BackgroundCanvas {
       this.ring.r += (tr.r - this.ring.r) * Math.min(1, dt * 3.8);
       if (!reducedMotion) this.spin += dt * 0.09;
 
+      const acc = accentColor || CYAN;
+      if (acc !== this.reticleAccent) {
+        this.reticleAccent = acc;
+        this.reticleSprite = this.buildReticleSprite(acc);
+      }
+
       ctx.save();
       ctx.translate(this.ring.cx + pxShift * 0.65, this.ring.cy + pyShift * 0.65);
 
-      // Outer dashed guide circle
       ctx.strokeStyle = "rgba(15, 23, 30, 0.16)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(0, 0, this.ring.r, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Highlighted patrol cyan arc
+      const rScale = this.ring.r / this.reticleSprite.r;
       ctx.save();
       ctx.rotate(this.spin);
-      ctx.strokeStyle = hexToRgba(accentColor || CYAN, 0.68);
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, this.ring.r + 8, -0.5, 0.65);
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(240, 60, 46, 0.55)";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(0, 0, this.ring.r + 8, Math.PI - 0.35, Math.PI + 0.3);
-      ctx.stroke();
-
-      // 60 compass graduation ticks
-      for (let i = 0; i < 60; i++) {
-        const ang = (i / 60) * Math.PI * 2;
-        const len = i % 5 === 0 ? 11 : 5;
-        ctx.strokeStyle = i % 5 === 0 ? "rgba(15, 23, 30, 0.3)" : "rgba(15, 23, 30, 0.14)";
-        ctx.lineWidth = i % 5 === 0 ? 1.5 : 1;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(ang) * (this.ring.r - len), Math.sin(ang) * (this.ring.r - len));
-        ctx.lineTo(Math.cos(ang) * this.ring.r, Math.sin(ang) * this.ring.r);
-        ctx.stroke();
-      }
+      ctx.scale(rScale, rScale);
+      ctx.drawImage(
+        this.reticleSprite.canvas,
+        -this.reticleSprite.size * 0.5,
+        -this.reticleSprite.size * 0.5
+      );
       ctx.restore();
 
-      // Inner hairline ring
       ctx.strokeStyle = "rgba(15, 23, 30, 0.08)";
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
@@ -300,33 +402,33 @@ export class BackgroundCanvas {
       ctx.restore();
     }
 
-    // 6. Real-time projected 3D floor shadows beneath every physical StageCard
+    // 5. Fast sprite-blitted projected 3D floor shadows (zero per-frame shadowBlur!)
     if (!viewport.narrow && shadowCards.length) {
       const lx = 0.18;
       const ly = 0.24;
+      const sp = this.shadowSprite;
       for (const c of shadowCards) {
         const heightAboveFloor = Math.max(0, c.z + 160);
         const offsetX = heightAboveFloor * lx * 0.42;
         const offsetY = heightAboveFloor * ly * 0.42 + 6;
         const spread = 1 + Math.max(0, c.z) * 0.0008;
-        const alpha = Math.min(0.24, Math.max(0.03, (0.14 - c.z * 0.0002) * c.o));
-        const blur = Math.min(44, Math.max(10, 10 + heightAboveFloor * 0.09));
+        const alpha = Math.min(0.62, Math.max(0.08, (0.45 - c.z * 0.0005) * c.o));
+        const pad = Math.min(34, Math.max(12, 12 + heightAboveFloor * 0.06));
+        const drawW = c.w + pad * 2;
+        const drawH = c.h + pad * 2;
 
         ctx.save();
         ctx.translate(c.x + offsetX, c.y + offsetY);
         ctx.rotate((c.rz * Math.PI) / 180);
         ctx.scale(c.s * spread, c.s * spread);
-        ctx.shadowColor = `rgba(15, 23, 30, ${alpha.toFixed(3)})`;
-        ctx.shadowBlur = blur;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-        ctx.fillStyle = "rgba(15, 23, 30, 0.04)";
-        ctx.fillRect(-c.w * 0.5 + 8, -c.h * 0.5 + 8, c.w - 16, c.h - 16);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sp.canvas, 0, 0, sp.size, sp.size, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
         ctx.restore();
       }
+      ctx.globalAlpha = 1;
     }
 
-    // 7. Interactive shockwave scan pulses
+    // 6. Interactive shockwave scan pulses
     for (const p of pulses) {
       const t = p.age / p.maxAge;
       const radius = 28 + Math.pow(t, 0.65) * 680;
@@ -344,19 +446,6 @@ export class BackgroundCanvas {
       ctx.arc(p.x, p.y, radius + 14, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
-    }
-
-    // 8. Top & left technical drafting edge ticks
-    if (!viewport.narrow) {
-      ctx.strokeStyle = "rgba(15, 23, 30, 0.25)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let x = 20; x < DESIGN_W - 20; x += 24) {
-        const h = x % 120 === 20 ? 10 : 5;
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-      }
-      ctx.stroke();
     }
 
     ctx.restore();

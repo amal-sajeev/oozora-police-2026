@@ -30,7 +30,7 @@ export function StageProvider({ children }) {
     const eng = engineRef.current;
     if (bgCanvasRef.current && !bgCtrlRef.current) {
       bgCtrlRef.current = new BackgroundCanvas(bgCanvasRef.current);
-      bgCtrlRef.current.resize(window.innerWidth, window.innerHeight);
+      bgCtrlRef.current.resize(window.innerWidth, window.innerHeight, eng.viewport);
       eng.setBgCanvas(bgCtrlRef.current);
     }
     if (cameraRigRef.current) {
@@ -41,7 +41,7 @@ export function StageProvider({ children }) {
 
     const onResize = () => {
       eng.setViewport(window.innerWidth, window.innerHeight);
-      bgCtrlRef.current?.resize(window.innerWidth, window.innerHeight);
+      bgCtrlRef.current?.resize(window.innerWidth, window.innerHeight, eng.viewport);
       setViewport({ ...eng.viewport });
     };
     const onPointerMove = (e) => {

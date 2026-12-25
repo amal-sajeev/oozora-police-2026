@@ -2,7 +2,8 @@ import { clamp01, ease, lerpPose, makePose } from "./easings.js";
 
 export const DESIGN_W = 1440;
 export const DESIGN_H = 860;
-export const NARROW_BREAKPOINT = 960;
+export const NARROW_BREAKPOINT = 1024;
+export const MIN_3D_HEIGHT = 600;
 
 export const ROUTES = [
   { id: "hq", key: "1", num: "01", poster: "OOZORA 2026", vertical: "大空警察 2026" },
@@ -24,7 +25,7 @@ export const ROUTE_CAMERA = {
  * Computes responsive scale mapping the 1440x860 virtual stage to fit inside the viewport.
  */
 export function computeDesignViewport(vw, vh) {
-  const narrow = vw < NARROW_BREAKPOINT;
+  const narrow = vw < NARROW_BREAKPOINT || vh < MIN_3D_HEIGHT;
   if (narrow) {
     return { vw, vh, w: vw, h: vh, scale: 1, narrow: true };
   }
@@ -182,6 +183,8 @@ export class StageEngine {
 
     this.pulses = [];
     this.onFrameListeners = new Set();
+    this._lastCamTransform = "";
+    this._lastCamSize = "";
   }
 
   setCameraRig(el) {
@@ -241,6 +244,7 @@ export class StageEngine {
           card.pose = { ...card.tween.to };
           card.tween = null;
           card.pathFn = null;
+          card.dirty = true;
           this.applyCardDom(card);
         }
       }
@@ -280,7 +284,11 @@ export class StageEngine {
       pathFn: null,
       impulse: { z: 0, rx: 0, ry: 0, rz: 0, vz: 0, vrx: 0, vry: 0, vrz: 0 },
       castShadow: true,
+      dirty: true,
+      _domCache: { transform: "", opacity: "", zIndex: "", visibility: "" },
     };
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
     this.cards.set(id, card);
     this.applyCardDom(card);
     return card;
@@ -289,10 +297,16 @@ export class StageEngine {
   updateCardSize(id, w, h, castShadow = true) {
     const card = this.cards.get(id);
     if (!card) return;
+    const sizeChanged = card.w !== w || card.h !== h;
     card.w = w;
     card.h = h;
     card.castShadow = castShadow;
-    this.applyCardDom(card);
+    if (sizeChanged && card.el) {
+      card.el.style.width = `${w}px`;
+      card.el.style.height = `${h}px`;
+      card.dirty = true;
+      this.applyCardDom(card);
+    }
   }
 
   removeCard(id) {
@@ -311,6 +325,7 @@ export class StageEngine {
       card.pose = target;
       card.tween = null;
       card.pathFn = null;
+      card.dirty = true;
       this.applyCardDom(card);
       return;
     }
@@ -318,10 +333,13 @@ export class StageEngine {
     card.tween = {
       from: { ...card.pose },
       to: target,
-      start: performance.now() + delay,
+      start: null,
+      delay,
+      warmup: 1,
       dur,
       easing,
     };
+    card.dirty = true;
   }
 
   animatePath(id, pathFn, toPose, dur = 640, delay = 0, easing = ease.inOut3) {
@@ -332,6 +350,7 @@ export class StageEngine {
       card.pose = target;
       card.tween = null;
       card.pathFn = null;
+      card.dirty = true;
       this.applyCardDom(card);
       return;
     }
@@ -339,10 +358,13 @@ export class StageEngine {
     card.tween = {
       from: { ...card.pose },
       to: target,
-      start: performance.now() + delay,
+      start: null,
+      delay,
+      warmup: 1,
       dur,
       easing,
     };
+    card.dirty = true;
   }
 
   /**
@@ -356,13 +378,14 @@ export class StageEngine {
     card.impulse.rx = rx;
     card.impulse.ry = ry;
     card.impulse.rz = rz;
+    card.dirty = true;
   }
 
   start() {
     if (this.rafId !== null) return;
     this.lastTime = performance.now();
     const tick = (now) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
+      const dt = Math.min(0.033, Math.max(0.001, (now - this.lastTime) / 1000));
       this.lastTime = now;
       this.step(now, dt);
       this.rafId = requestAnimationFrame(tick);
@@ -400,18 +423,32 @@ export class StageEngine {
     // 2. Step all physical card tweens and impulses
     const shadowCards = [];
     for (const card of this.cards.values()) {
+      let animating = false;
       if (card.tween) {
-        const raw = (now - card.tween.start) / card.tween.dur;
-        if (raw >= 1) {
-          card.pose = { ...card.tween.to };
-          card.tween = null;
-          card.pathFn = null;
-        } else if (raw >= 0) {
-          const e = card.tween.easing(clamp01(raw));
-          if (card.pathFn) {
-            card.pose = card.pathFn(e);
+        animating = true;
+        if (card.tween.start === null) {
+          // Wait one clean paint frame so GPU layer promotion settles before latching clock
+          if (card.tween.warmup > 0) {
+            card.tween.warmup--;
           } else {
-            card.pose = lerpPose(card.tween.from, card.tween.to, e);
+            card.tween.start = now + card.tween.delay;
+          }
+        }
+        if (card.tween.start !== null) {
+          const raw = (now - card.tween.start) / card.tween.dur;
+          if (raw >= 1) {
+            card.pose = { ...card.tween.to };
+            card.tween = null;
+            card.pathFn = null;
+            card.dirty = true;
+          } else if (raw >= 0) {
+            const e = card.tween.easing(clamp01(raw));
+            if (card.pathFn) {
+              card.pose = card.pathFn(e);
+            } else {
+              card.pose = lerpPose(card.tween.from, card.tween.to, e);
+            }
+            card.dirty = true;
           }
         }
       }
@@ -419,6 +456,7 @@ export class StageEngine {
       // Exponentially damp impulses back to zero
       const imp = card.impulse;
       if (Math.abs(imp.z) > 0.05 || Math.abs(imp.rx) > 0.02 || Math.abs(imp.ry) > 0.02 || Math.abs(imp.rz) > 0.02) {
+        animating = true;
         const damp = Math.exp(-dt * 11);
         imp.z *= damp;
         imp.rx *= damp;
@@ -428,9 +466,13 @@ export class StageEngine {
         if (Math.abs(imp.rx) <= 0.02) imp.rx = 0;
         if (Math.abs(imp.ry) <= 0.02) imp.ry = 0;
         if (Math.abs(imp.rz) <= 0.02) imp.rz = 0;
+        card.dirty = true;
       }
 
-      this.applyCardDom(card);
+      if (card.dirty) {
+        this.applyCardDom(card);
+        if (!animating) card.dirty = false;
+      }
 
       if (card.castShadow && card.pose.o > 0.04) {
         shadowCards.push({
@@ -477,18 +519,31 @@ export class StageEngine {
   applyCameraTransform() {
     if (!this.cameraRigEl) return;
     if (this.viewport.narrow) {
-      this.cameraRigEl.style.transform = "none";
-      this.cameraRigEl.style.width = "100%";
-      this.cameraRigEl.style.height = "auto";
+      if (this._lastCamSize !== "narrow") {
+        this._lastCamSize = "narrow";
+        this.cameraRigEl.style.width = "100%";
+        this.cameraRigEl.style.height = "auto";
+      }
+      if (this._lastCamTransform !== "none") {
+        this._lastCamTransform = "none";
+        this.cameraRigEl.style.transform = "none";
+      }
       return;
     }
+    if (this._lastCamSize !== "3d") {
+      this._lastCamSize = "3d";
+      this.cameraRigEl.style.width = `${DESIGN_W}px`;
+      this.cameraRigEl.style.height = `${DESIGN_H}px`;
+    }
     const { scale } = this.viewport;
-    this.cameraRigEl.style.width = `${DESIGN_W}px`;
-    this.cameraRigEl.style.height = `${DESIGN_H}px`;
-    this.cameraRigEl.style.transform =
+    const nextTransform =
       `translate(-50%, -50%) scale(${scale.toFixed(4)}) ` +
       `translate3d(${this.cam.sx.toFixed(2)}px, ${this.cam.sy.toFixed(2)}px, 0px) ` +
       `rotateX(${this.cam.rx.toFixed(3)}deg) rotateY(${this.cam.ry.toFixed(3)}deg) rotateZ(${this.cam.rz.toFixed(3)}deg)`;
+    if (nextTransform !== this._lastCamTransform) {
+      this._lastCamTransform = nextTransform;
+      this.cameraRigEl.style.transform = nextTransform;
+    }
   }
 
   applyCardDom(card) {
@@ -496,6 +551,7 @@ export class StageEngine {
     if (!el || this.viewport.narrow) return;
     const p = card.pose;
     const imp = card.impulse;
+    const cache = card._domCache || (card._domCache = { transform: "", opacity: "", zIndex: "", visibility: "" });
     const x = p.x - card.w * 0.5;
     const y = p.y - card.h * 0.5;
     const z = p.z + imp.z;
@@ -504,14 +560,29 @@ export class StageEngine {
     const rz = p.rz + imp.rz;
     const o = clamp01(p.o);
 
-    el.style.width = `${card.w}px`;
-    el.style.height = `${card.h}px`;
-    el.style.opacity = o.toFixed(3);
-    el.style.zIndex = String(Math.max(1, Math.round(500 + z * 2)));
-    el.style.visibility = o <= 0.008 ? "hidden" : "visible";
-    el.style.transform =
+    const nextOpacity = o.toFixed(3);
+    const nextZ = String(Math.max(1, Math.round(500 + z * 2)));
+    const nextVis = o <= 0.008 ? "hidden" : "visible";
+    const nextTransform =
       `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) ` +
       `rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg) ` +
       `scale(${p.s.toFixed(4)})`;
+
+    if (cache.opacity !== nextOpacity) {
+      cache.opacity = nextOpacity;
+      el.style.opacity = nextOpacity;
+    }
+    if (cache.zIndex !== nextZ) {
+      cache.zIndex = nextZ;
+      el.style.zIndex = nextZ;
+    }
+    if (cache.visibility !== nextVis) {
+      cache.visibility = nextVis;
+      el.style.visibility = nextVis;
+    }
+    if (cache.transform !== nextTransform) {
+      cache.transform = nextTransform;
+      el.style.transform = nextTransform;
+    }
   }
 }
