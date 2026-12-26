@@ -88,12 +88,24 @@ export function HqOverviewView({
 
           <div className="op-hq-banner-box">
             {meta.officialBanner && (
-              <img
-                src={meta.officialBanner}
-                alt={`${heroTitle} banner`}
-                decoding="async"
-                className="op-hq-banner-img"
-              />
+              <a
+                href={meta.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="op-hq-banner-link"
+                title={lang === "ja" ? meta.liveFullJa || heroTitle : meta.liveFullEn || heroTitle}
+              >
+                <img
+                  src={meta.officialBanner}
+                  alt={`${heroTitle} banner`}
+                  decoding="async"
+                  className="op-hq-banner-img"
+                />
+                <span className="op-hq-banner-pip mono">
+                  <Icon name="external" size={11} />
+                  <span>{lang === "ja" ? meta.liveShortJa || s.liveShort : meta.liveShortEn || s.liveShort}</span>
+                </span>
+              </a>
             )}
             {featuredPlea && (
               <button

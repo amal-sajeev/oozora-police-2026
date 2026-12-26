@@ -247,14 +247,16 @@ export function BroadcastBadgeCard({ data, route, lang }) {
         <span className="op-badge-date mono">{badgeYear}</span>
       </div>
       <div className="op-badge-main">
-        <strong className="mono">{meta.editionId === "all" ? "2021–2026" : "21:00 JST"}</strong>
+        <strong className="mono">
+          {meta.badgeTime || (meta.editionId === "all" ? "2021–2026" : "21:00 JST")}
+        </strong>
         <a
           href={meta.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
           target="_blank"
           rel="noopener noreferrer"
           className="op-badge-link"
         >
-          <span>Subaru Ch.</span>
+          <span>{meta.badgeLinkLabel || "Subaru Ch."}</span>
           <Icon name="external" size={11} />
         </a>
       </div>
