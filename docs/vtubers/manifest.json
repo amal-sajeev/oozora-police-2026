@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:02:36.533Z",
+  "generatedAt": "2026-12-26T10:30:45.802Z",
   "banner": "./vtubers/official_banner_2026.jpg",
   "avatars": {
     "tokino_sora": "./vtubers/tokino_sora.png",
@@ -49,6 +49,7 @@
     "sorashina_sopia": "./vtubers/sorashina_sopia.png",
     "hanazono_sayaka": "./vtubers/hanazono_sayaka.png",
     "kazeshiro_yuki": "./vtubers/kazeshiro_yuki.png",
+    "izuki_michiru": "./vtubers/izuki_michiru.png",
     "mori_calliope": "./vtubers/mori_calliope.png",
     "takanashi_kiara": "./vtubers/takanashi_kiara.png",
     "ninomae_inanis": "./vtubers/ninomae_inanis.png",
@@ -74,12 +75,25 @@
     "kobo_kanaeru": "./vtubers/kobo_kanaeru.png",
     "yagoo": "./vtubers/yagoo.jpg",
     "shigure_ui": "./vtubers/shigure_ui.jpg",
-    "izuki_michiru": "./vtubers/izuki_michiru.png"
+    "sakamata_chloe": "./vtubers/sakamata_chloe.png",
+    "kiryu_coco": "./vtubers/kiryu_coco.png",
+    "gawr_gura": "./vtubers/gawr_gura.png",
+    "minato_aqua": "./vtubers/minato_aqua.png",
+    "hiodoshi_ao": "./vtubers/hiodoshi_ao.png",
+    "yozora_mel": "./vtubers/yozora_mel.jpg",
+    "mano_aloe": "./vtubers/mano_aloe.jpg",
+    "watson_amelia": "./vtubers/watson_amelia.png",
+    "tsukumo_sana": "./vtubers/tsukumo_sana.png",
+    "ceres_fauna": "./vtubers/ceres_fauna.png",
+    "uruha_rushia": "./vtubers/uruha_rushia.jpg",
+    "nanashi_mumei": "./vtubers/nanashi_mumei.png",
+    "harusaki_nodoka": "./vtubers/harusaki_nodoka.jpg",
+    "a_chan": "./vtubers/a_chan.jpg"
   },
   "stats": {
-    "hololive": 1,
-    "fxtwitter": 0,
-    "cached": 72,
+    "hololive": 9,
+    "fxtwitter": 5,
+    "cached": 73,
     "svg_fallback": 0
   }
 }

@@ -277,6 +277,9 @@ export function CaseArchiveView({
                   {pickReportHeadline(r, lang).slice(0, 90)}
                 </p>
                 <div className="op-lr-badges mono">
+                  {data.meta?.editionId === "all" && r.editionLabel && (
+                    <span className="is-ed">{r.editionLabel}</span>
+                  )}
                   {r.hasTimestampedYt && <span className="is-ts">TIMED</span>}
                   {!r.hasTimestampedYt && r.youtubeLinks.length > 0 && <span>YT</span>}
                   {r.videos.length > 0 && <span className="is-vid">MP4</span>}

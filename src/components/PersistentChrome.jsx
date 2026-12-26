@@ -5,18 +5,34 @@ import { makePose } from "../stage/easings.js";
 import { t, talentName } from "../i18n/translations.js";
 import { Barcode, Icon, TickRuler, VtuberAvatar, formatNumber } from "./TacticalPrimitives.jsx";
 
-export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, theme, onToggleTheme }) {
+export function CommandMenuCard({
+  route,
+  onNavigate,
+  data,
+  lang,
+  onToggleLang,
+  theme,
+  onToggleTheme,
+  edition = "2026",
+  editions = [],
+  editionLoading = false,
+  onSelectEdition,
+}) {
   const { viewport } = useStage();
   const s = t(lang);
   const isHq = route === "hq";
+  const meta = data?.meta || {};
+  const yearLabel = meta.year || s.brandYear;
+  const liveFull = lang === "ja" ? meta.liveFullJa || s.liveFull : meta.liveFullEn || s.liveFull;
+  const liveShort = lang === "ja" ? meta.liveShortJa || s.liveShort : meta.liveShortEn || s.liveShort;
 
   const officers = useMemo(() => {
     const list = data?.suspects || [];
     return {
       subaru: list.find((x) => x.id === "oozora_subaru"),
-      bae: list.find((x) => x.id === "hakos_baelz"),
+      bae: meta.hasBaeOfficer === false ? null : list.find((x) => x.id === "hakos_baelz"),
     };
-  }, [data]);
+  }, [data, meta.hasBaeOfficer]);
 
   const counts = useMemo(() => {
     const k = data?.kpis || {};
@@ -37,7 +53,7 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, t
             <span className="op-badge-mark">OP</span>
             <div>
               <b>{s.brandMain}</b>
-              <small className="mono">{s.brandYear}</small>
+              <small className="mono">{yearLabel}</small>
             </div>
           </div>
           <div className="narrow-top-actions">
@@ -61,6 +77,25 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, t
             </button>
           </div>
         </div>
+        {editions.length > 0 && onSelectEdition && (
+          <div className="narrow-editions" role="tablist" aria-label="Edition">
+            {editions.map((ed) => {
+              const active = edition === ed.id;
+              return (
+                <button
+                  key={ed.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`op-ed-pill ${ed.id === "all" ? "is-all" : ""} ${active ? "is-active" : ""} ${active && editionLoading ? "is-loading" : ""}`}
+                  onClick={() => onSelectEdition(ed.id)}
+                >
+                  {lang === "ja" ? ed.labelJa || ed.label : ed.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <nav className="narrow-nav" aria-label="Primary">
           {ROUTES.map((r) => (
             <button
@@ -103,7 +138,7 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, t
           </span>
           <div className="op-brand-text">
             <strong>{s.brandMain}</strong>
-            <span className="mono">{s.brandYear}</span>
+            <span className="mono">{yearLabel}</span>
           </div>
         </div>
       </div>
@@ -164,13 +199,13 @@ export function CommandMenuCard({ route, onNavigate, data, lang, onToggleLang, t
 
       <div className="op-menu-foot">
         <a
-          href={data?.meta?.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
+          href={meta.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
           target="_blank"
           rel="noopener noreferrer"
           className="op-stream-cta"
         >
           <Icon name="siren" size={14} />
-          <span>{isHq ? s.liveFull : s.liveShort}</span>
+          <span>{isHq ? liveFull : liveShort}</span>
           <Icon name="external" size={12} />
         </a>
       </div>
@@ -185,6 +220,10 @@ export function BroadcastBadgeCard({ data, route, lang }) {
 
   const isHq = route === "hq";
   const badge = computeStageLayout(viewport.w, viewport.h).hq.badge;
+  const meta = data?.meta || {};
+  const shortDate = lang === "ja" ? meta.shortDateJa || s.dec28 : meta.shortDateEn || s.dec28;
+  const badgeYear = meta.year || "2026";
+  const barcodeTxt = meta.barcode || "OP-2026-1228";
   return (
     <StageCard
       id="broadcast-badge"
@@ -203,14 +242,14 @@ export function BroadcastBadgeCard({ data, route, lang }) {
       <div className="op-badge-top">
         <span className="op-live-pill">
           <i className="op-live-dot" />
-          {s.dec28}
+          {shortDate}
         </span>
-        <span className="op-badge-date mono">2026</span>
+        <span className="op-badge-date mono">{badgeYear}</span>
       </div>
       <div className="op-badge-main">
-        <strong className="mono">21:00 JST</strong>
+        <strong className="mono">{meta.editionId === "all" ? "2021–2026" : "21:00 JST"}</strong>
         <a
-          href={data?.meta?.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
+          href={meta.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
           target="_blank"
           rel="noopener noreferrer"
           className="op-badge-link"
@@ -220,26 +259,38 @@ export function BroadcastBadgeCard({ data, route, lang }) {
         </a>
       </div>
       <div className="op-badge-foot">
-        <Barcode text="OP-2026-1228" height={13} />
+        <Barcode text={barcodeTxt} height={13} />
       </div>
     </StageCard>
   );
 }
 
-export function BottomGuideCard({ data, lang, onToggleLang, theme, onToggleTheme }) {
+export function BottomGuideCard({
+  data,
+  lang,
+  onToggleLang,
+  theme,
+  onToggleTheme,
+  edition = "2026",
+  editions = [],
+  editionLoading = false,
+  onSelectEdition,
+}) {
   const { viewport, reducedMotion, setReducedMotion, tiltEnabled, setTiltEnabled } = useStage();
   const s = t(lang);
+  const meta = data?.meta || {};
+  const liveShort = lang === "ja" ? meta.liveShortJa || s.liveShort : meta.liveShortEn || s.liveShort;
 
   if (viewport.narrow) {
     return (
       <footer className="narrow-footer mono">
-        <span>{s.brandMain} {s.brandYear}</span>
+        <span>{s.brandMain} {meta.year || s.brandYear}</span>
         <a
-          href={data?.meta?.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
+          href={meta.officialStreamUrl || "https://www.youtube.com/live/Cw94Sr0El3M"}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {s.liveShort} ↗
+          {liveShort} ↗
         </a>
       </footer>
     );
@@ -295,6 +346,35 @@ export function BottomGuideCard({ data, lang, onToggleLang, theme, onToggleTheme
       </div>
 
       <div className="op-guide-spacer" />
+
+      {editions.length > 0 && onSelectEdition && (
+        <div className="op-edition-bar" role="tablist" aria-label="Archive edition">
+          {editions.map((ed) => {
+            const active = edition === ed.id;
+            const shortLabel =
+              ed.id === "2021_july"
+                ? lang === "ja" ? "21夏" : "21 JUL"
+                : ed.id === "2021_march"
+                  ? lang === "ja" ? "21春" : "21 MAR"
+                  : lang === "ja"
+                    ? ed.labelJa || ed.label
+                    : ed.label;
+            return (
+              <button
+                key={ed.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                title={ed.verifiedReports ? `${ed.label}: ${ed.verifiedReports} reports` : ed.label}
+                className={`op-ed-pill ${ed.id === "all" ? "is-all" : ""} ${active ? "is-active" : ""} ${active && editionLoading ? "is-loading" : ""}`}
+                onClick={() => onSelectEdition(ed.id)}
+              >
+                {shortLabel}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="op-guide-keys">
         <kbd>1–5</kbd><span>{s.keysView}</span>

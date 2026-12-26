@@ -43,8 +43,30 @@ function LangBridge({ lang, theme }) {
 }
 
 const VALID_ROUTE_IDS = new Set(["hq", "evidence", "suspects", "stats", "archive"]);
+const VALID_EDITION_IDS = new Set([
+  "all",
+  "2026",
+  "2025",
+  "2024",
+  "2023",
+  "2022",
+  "2021_july",
+  "2021_march",
+]);
+
+const DEFAULT_EDITIONS = [
+  { id: "all", label: "ALL", labelJa: "全期間", file: "./data/oozora_police_all_enriched.json" },
+  { id: "2026", label: "2026", labelJa: "2026", file: "./data/oozora_police_2026_enriched.json" },
+  { id: "2025", label: "2025", labelJa: "2025", file: "./data/oozora_police_2025_enriched.json" },
+  { id: "2024", label: "2024", labelJa: "2024", file: "./data/oozora_police_2024_enriched.json" },
+  { id: "2023", label: "2023", labelJa: "2023", file: "./data/oozora_police_2023_enriched.json" },
+  { id: "2022", label: "2022", labelJa: "2022", file: "./data/oozora_police_2022_enriched.json" },
+  { id: "2021_july", label: "2021 JUL", labelJa: "2021 夏", file: "./data/oozora_police_2021_july_enriched.json" },
+  { id: "2021_march", label: "2021 MAR", labelJa: "2021 春", file: "./data/oozora_police_2021_march_enriched.json" },
+];
 
 const EMPTY_NAV = {
+  edition: "2026",
   route: "hq",
   selectedSuspectId: null,
   selectedEvidenceId: null,
@@ -57,6 +79,9 @@ const EMPTY_NAV = {
 function navToHash(n) {
   const params = new URLSearchParams();
   let path = `/${n.route}`;
+  if (n.edition && n.edition !== "2026") {
+    params.set("ed", n.edition);
+  }
   if (n.route === "suspects" && n.selectedSuspectId) {
     path += `/${encodeURIComponent(n.selectedSuspectId)}`;
   } else if (n.route === "evidence") {
@@ -78,7 +103,10 @@ function parseHashToNav(hash) {
   const segs = pathPart.split("/").filter(Boolean);
   const route = VALID_ROUTE_IDS.has(segs[0]) ? segs[0] : "hq";
   const params = new URLSearchParams(queryPart);
+  const rawEd = params.get("ed") || "2026";
+  const edition = VALID_EDITION_IDS.has(rawEd) ? rawEd : "2026";
   return {
+    edition,
     route,
     selectedSuspectId: route === "suspects" && segs[1] ? decodeURIComponent(segs[1]) : null,
     selectedEvidenceId: route === "evidence" ? params.get("ev") || null : null,
@@ -91,10 +119,13 @@ function parseHashToNav(hash) {
 
 function OozoraAppShell() {
   const [data, setData] = useState(null);
+  const [editions, setEditions] = useState(DEFAULT_EDITIONS);
+  const [editionLoading, setEditionLoading] = useState(false);
   const [error, setError] = useState(null);
   const [lang, setLang] = useState(() => getInitialLang());
   const [theme, setTheme] = useState(() => getInitialTheme());
   const [showThemeWelcome, setShowThemeWelcome] = useState(() => shouldShowThemeWelcome());
+  const editionCacheRef = useRef(new Map());
 
   const [nav, setNav] = useState(() =>
     typeof window !== "undefined" ? parseHashToNav(window.location.hash) : { ...EMPTY_NAV }
@@ -103,6 +134,7 @@ function OozoraAppShell() {
   navRef.current = nav;
 
   const {
+    edition,
     route,
     selectedSuspectId,
     selectedEvidenceId,
@@ -149,11 +181,12 @@ function OozoraAppShell() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = s.docTitle;
+    const title = lang === "ja" ? data?.meta?.eventJa || s.docTitle : data?.meta?.event || s.docTitle;
+    document.title = title;
     try {
       window.localStorage?.setItem("op2026_lang", lang);
     } catch {}
-  }, [lang, s.docTitle]);
+  }, [lang, s.docTitle, data]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -181,6 +214,27 @@ function OozoraAppShell() {
 
   useEffect(() => {
     let alive = true;
+    fetch("./data/editions.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((list) => {
+        if (alive && Array.isArray(list) && list.length) setEditions(list);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    const edId = VALID_EDITION_IDS.has(edition) ? edition : "2026";
+    const cached = editionCacheRef.current.get(edId);
+    if (cached) {
+      setData(cached);
+      setEditionLoading(false);
+      return;
+    }
+
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const preloadImg = (src) =>
       new Promise((resolve) => {
@@ -195,35 +249,59 @@ function OozoraAppShell() {
         }
       });
 
-    fetch("./data/oozora_police_2026_enriched.json")
+    const isInitialLoad = !data;
+    if (!isInitialLoad) setEditionLoading(true);
+
+    fetch(`./data/oozora_police_${edId}_enriched.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then(async (json) => {
-        // Re-hydrate omitted fullText / fullTextEn for single-tweet reports
         for (const r of json.reports || []) {
           if (!r.fullText) r.fullText = r.text || "";
           if (!r.fullTextEn) r.fullTextEn = r.textEn || r.fullText || "";
         }
-        // Pre-warm fonts + above-the-fold HQ images so entrance frames don't stall on decode
-        const heroUrls = [
-          json.meta?.officialBanner,
-          ...(json.suspects || []).filter((x) => x.reportCount > 0).slice(0, 8).map((x) => x.avatar),
-        ].filter(Boolean);
-        await Promise.all([
-          Promise.race([document.fonts?.ready || Promise.resolve(), sleep(180)]),
-          Promise.race([Promise.all(heroUrls.map(preloadImg)), sleep(160)]),
-        ]);
-        if (alive) setData(json);
+        if (isInitialLoad) {
+          const heroUrls = [
+            json.meta?.officialBanner,
+            ...(json.suspects || []).filter((x) => x.reportCount > 0).slice(0, 8).map((x) => x.avatar),
+          ].filter(Boolean);
+          await Promise.all([
+            Promise.race([document.fonts?.ready || Promise.resolve(), sleep(180)]),
+            Promise.race([Promise.all(heroUrls.map(preloadImg)), sleep(160)]),
+          ]);
+        }
+        editionCacheRef.current.set(edId, json);
+        if (alive) {
+          setData(json);
+          setEditionLoading(false);
+        }
       })
       .catch((err) => {
-        if (alive) setError(String(err));
+        if (alive) {
+          setEditionLoading(false);
+          if (isInitialLoad) setError(String(err));
+        }
       });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [edition]);
+
+  const selectEdition = useCallback(
+    (nextEdition) => {
+      const target = VALID_EDITION_IDS.has(nextEdition) ? nextEdition : "2026";
+      commitNav((prev) => ({
+        ...prev,
+        edition: target,
+        selectedEvidenceId: null,
+        selectedReportId: null,
+        archiveDateFilter: "",
+      }));
+    },
+    [commitNav]
+  );
 
   const navigate = useCallback(
     (nextRoute) => {
@@ -402,6 +480,10 @@ function OozoraAppShell() {
           onToggleLang={toggleLang}
           theme={theme}
           onToggleTheme={toggleTheme}
+          edition={edition}
+          editions={editions}
+          editionLoading={editionLoading}
+          onSelectEdition={selectEdition}
         />
         <BroadcastBadgeCard data={data} route={route} lang={lang} />
         <StageHost
@@ -469,6 +551,7 @@ function OozoraAppShell() {
                     onOpenDateArchive={openDateArchive}
                     onOpenReport={openReport}
                     onNavigate={navigate}
+                    onSelectEdition={selectEdition}
                   />
                 );
             }
@@ -480,6 +563,10 @@ function OozoraAppShell() {
           onToggleLang={toggleLang}
           theme={theme}
           onToggleTheme={toggleTheme}
+          edition={edition}
+          editions={editions}
+          editionLoading={editionLoading}
+          onSelectEdition={selectEdition}
         />
       </StageProvider>
       {showThemeWelcome && (

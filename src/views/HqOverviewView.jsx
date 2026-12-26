@@ -23,16 +23,27 @@ export function HqOverviewView({
   onOpenDateArchive,
   onOpenReport,
   onNavigate,
+  onSelectEdition,
 }) {
   const { viewport } = useStage();
   const L = computeStageLayout(viewport.w, viewport.h).hq;
   const s = t(lang);
   const k = data.kpis;
+  const meta = data.meta || {};
+  const isAllYears = meta.editionId === "all";
+  const heroTitle =
+    lang === "ja" ? meta.eventJa || "大空警察2026" : meta.event || "OOZORA POLICE 2026";
+  const heroDates =
+    lang === "ja" ? meta.dateRangeJa || s.dateRange : meta.dateRangeEn || s.dateRange;
+
   const topSuspects = useMemo(() => data.suspects.filter((x) => x.reportCount > 0).slice(0, 8), [data]);
   const maxReportCount = Math.max(1, topSuspects[0]?.reportCount || 1);
 
-  const kaelaPlea = useMemo(
-    () => data.reports.find((r) => r.recordKind === "talent_plea") || data.reports[0],
+  const featuredPlea = useMemo(
+    () =>
+      data.reports.find((r) => r.recordKind === "talent_plea") ||
+      data.reports.find((r) => r.recordKind === "case_report") ||
+      data.reports[0],
     [data]
   );
 
@@ -63,10 +74,10 @@ export function HqOverviewView({
         <CornerAccent color="#ffd026" size={18} />
         <div className="op-hq-hero-grid">
           <div className="op-hq-hero-copy">
-            <h1 className={`op-hero-title ${lang === "en" ? "is-en" : ""}`}>
-              {lang === "ja" ? "大空警察2026" : "OOZORA POLICE 2026"}
+            <h1 className={`op-hero-title ${lang === "en" ? "is-en" : ""} ${heroTitle.length > 18 ? "is-long" : ""}`}>
+              {heroTitle}
             </h1>
-            <span className="op-hero-dates mono">{s.dateRange}</span>
+            <span className="op-hero-dates mono">{heroDates}</span>
             <div className="op-hero-actions">
               <button type="button" className="op-btn op-btn-primary op-btn-lg" onClick={() => onNavigate("evidence")}>
                 <Icon name="play" size={13} />
@@ -76,26 +87,30 @@ export function HqOverviewView({
           </div>
 
           <div className="op-hq-banner-box">
-            {data.meta.officialBanner && (
+            {meta.officialBanner && (
               <img
-                src={data.meta.officialBanner}
-                alt="Oozora Police 2026 banner"
+                src={meta.officialBanner}
+                alt={`${heroTitle} banner`}
                 decoding="async"
                 className="op-hq-banner-img"
               />
             )}
-            {kaelaPlea && (
+            {featuredPlea && (
               <button
                 type="button"
                 className="op-plea-strip"
-                onClick={() => onOpenReport(kaelaPlea.id)}
+                onClick={() => onOpenReport(featuredPlea.id)}
               >
-                <span className="op-plea-badge mono">{s.pleaBadge}</span>
+                <span className="op-plea-badge mono">
+                  {featuredPlea.recordKind === "talent_plea" ? s.pleaBadge : "TOP"}
+                </span>
                 <span className="op-plea-txt">
-                  Kaela: &ldquo;hello please help&rdquo;
+                  {featuredPlea.id === "2123898706613399896"
+                    ? 'Kaela: "hello please help"'
+                    : `@${featuredPlea.author?.screenName}: ${pickReportHeadline(featuredPlea, lang).slice(0, 52)}`}
                 </span>
                 <span className="mono op-plea-likes">
-                  <Icon name="heart" size={10} /> {formatNumber(kaelaPlea.metrics.likes)}
+                  <Icon name="heart" size={10} /> {formatNumber(featuredPlea.metrics?.likes || 0)}
                 </span>
               </button>
             )}
@@ -251,27 +266,45 @@ export function HqOverviewView({
         className="op-plate op-hq-timeline"
         label={s.dailyReports}
       >
-        <SkewBand tone="amber" right={s.dateRange}>
-          <span>{s.dailyReports}</span>
+        <SkewBand tone="amber" right={heroDates}>
+          <span>{isAllYears ? (lang === "ja" ? "開催回別レポート" : "REPORTS BY EDITION") : s.dailyReports}</span>
         </SkewBand>
         <div className="op-wave-bars">
           {data.dailyTimeline.map((day, idx) => {
             const hPct = Math.max(4, Math.round((day.total / maxDaily) * 100));
             const isPeak = Boolean(day.annotation);
-            const showDate = idx % 3 === 0 || isPeak || idx === data.dailyTimeline.length - 1;
+            const showDate = isAllYears || idx % 3 === 0 || isPeak || idx === data.dailyTimeline.length - 1;
+            const handleBarClick = () => {
+              if (isAllYears && onSelectEdition) {
+                const map = {
+                  "2021 MAR": "2021_march",
+                  "2021 JUL": "2021_july",
+                  "2022": "2022",
+                  "2023": "2023",
+                  "2024": "2024",
+                  "2025": "2025",
+                  "2026": "2026",
+                };
+                if (map[day.date]) return onSelectEdition(map[day.date]);
+              }
+              onOpenDateArchive(day.date);
+            };
             return (
               <button
                 key={day.date}
                 type="button"
                 className={`op-wave-col ${isPeak ? "is-peak" : ""}`}
-                onClick={() => onOpenDateArchive(day.date)}
+                onClick={handleBarClick}
                 title={`${day.date}: ${day.total}`}
               >
-                {day.annotation && <span className="op-wave-pin mono">{day.annotation}</span>}
+                {day.annotation && !isAllYears && <span className="op-wave-pin mono">{day.annotation}</span>}
+                {isAllYears && <span className="op-wave-pin mono">{day.total}</span>}
                 <span className="op-wave-bar-track">
                   <span className="op-wave-bar-fill" style={{ height: `${hPct}%` }} />
                 </span>
-                <span className="op-wave-date mono">{showDate ? day.date.slice(5) : ""}</span>
+                <span className="op-wave-date mono">
+                  {showDate ? (isAllYears ? day.date : day.date.slice(5)) : ""}
+                </span>
               </button>
             );
           })}
