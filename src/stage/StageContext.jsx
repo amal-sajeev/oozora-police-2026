@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BackgroundCanvas } from "./BackgroundCanvas.js";
-import { StageEngine, ROUTES, getChoreoSpec } from "./StageEngine.js";
+import { StageEngine, ROUTES, getChoreoSpec, getEditionChoreoSpec } from "./StageEngine.js";
 import { ease, makePose } from "./easings.js";
 
 const StageCtx = createContext(null);
@@ -95,42 +95,50 @@ export function StageProvider({ children }) {
  * Keeps the outgoing route physically mounted in "leave" mode while the incoming route flies in.
  * Mirrors `ct()` in the reference demo so cards visibly cross over/behind each other.
  */
-export function StageHost({ route, renderRoute }) {
+export function StageHost({ route, editionKey = "2026", data, renderRoute }) {
   const { engine, viewport, reducedMotion } = useStage();
   const [entries, setEntries] = useState(() => [
     {
       id: route,
-      instanceKey: `${route}-0`,
+      editionKey,
+      data,
+      instanceKey: `${route}-${editionKey}-0`,
       mode: "enter",
       spec: getChoreoSpec(route, route),
       counter: { n: 0 },
     },
   ]);
-  const prevRouteRef = useRef(route);
+  const prevRef = useRef({ route, editionKey });
   const seqRef = useRef(1);
   const timersRef = useRef([]);
 
   useEffect(() => {
-    const prev = prevRouteRef.current;
-    if (prev === route) return;
-    prevRouteRef.current = route;
-    engine?.setRoute(route);
+    const prev = prevRef.current;
+    const routeChanged = prev.route !== route;
+    const editionChanged = prev.editionKey !== editionKey;
+    if (!routeChanged && !editionChanged) return;
+    prevRef.current = { route, editionKey };
 
-    const spec = getChoreoSpec(prev, route);
-    const nextKey = `${route}-${seqRef.current++}`;
+    let spec;
+    if (routeChanged) {
+      engine?.setRoute(route);
+      spec = getChoreoSpec(prev.route, route);
+    } else {
+      spec = getEditionChoreoSpec(prev.editionKey, editionKey);
+    }
+
+    const nextKey = `${route}-${editionKey}-${seqRef.current++}`;
 
     setEntries((curr) => {
       const kept = curr
         .filter((e) => e.mode !== "parked")
-        .map((e) =>
-          e.id === route
-            ? { ...e, mode: "leave", spec }
-            : { ...e, mode: "leave", spec }
-        );
+        .map((e) => ({ ...e, mode: "leave", spec }));
       return [
         ...kept,
         {
           id: route,
+          editionKey,
+          data,
           instanceKey: nextKey,
           mode: "enter",
           spec,
@@ -148,7 +156,7 @@ export function StageHost({ route, renderRoute }) {
     }, reducedMotion ? 0 : spec.leaveMs);
 
     timersRef.current.push(timer);
-  }, [route, engine, reducedMotion]);
+  }, [route, editionKey, data, engine, reducedMotion]);
 
   useEffect(() => {
     return () => {
@@ -157,7 +165,11 @@ export function StageHost({ route, renderRoute }) {
   }, []);
 
   if (viewport.narrow) {
-    return <div className="narrow-route-wrap">{renderRoute(route)}</div>;
+    return (
+      <div key={`${route}::${editionKey}`} className="narrow-route-wrap is-edition-enter">
+        {renderRoute(route, data)}
+      </div>
+    );
   }
 
   return (
@@ -169,9 +181,10 @@ export function StageHost({ route, renderRoute }) {
           spec: entry.spec,
           counter: entry.counter,
         };
+        const entryData = entry.mode === "leave" ? entry.data : data;
         return (
           <CardRouteCtx.Provider key={entry.instanceKey} value={ctxVal}>
-            {renderRoute(entry.id)}
+            {renderRoute(entry.id, entryData)}
           </CardRouteCtx.Provider>
         );
       })}

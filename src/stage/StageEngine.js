@@ -157,6 +157,128 @@ export function getChoreoSpec(fromId, toId) {
   };
 }
 
+export const EDITION_ORDER = [
+  "2021_march",
+  "2021_july",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026",
+  "all",
+];
+
+/**
+ * Physical 3D time-shift choreography when switching between Oozora Police editions
+ * on the same route (e.g. 2026 -> 2024 rewinds right-to-left; ALL unfolds from depth).
+ */
+export function getEditionChoreoSpec(fromEd, toEd) {
+  const fromIdx = EDITION_ORDER.indexOf(fromEd);
+  const toIdx = EDITION_ORDER.indexOf(toEd);
+  const toAll = toEd === "all";
+  const fromAll = fromEd === "all";
+  // dir = +1 moving forward in time (2022 -> 2026), -1 moving back in time (2026 -> 2022)
+  const dir = fromIdx >= 0 && toIdx >= 0 && fromIdx !== toIdx ? (toIdx > fromIdx ? 1 : -1) : 1;
+
+  return {
+    dir,
+    dur: 580,
+    leaveMs: 390,
+    enter: ({ target, i }) => {
+      const stagger = Math.min(5, i) * 38;
+      if (toAll) {
+        return {
+          pose: makePose({
+            ...target,
+            x: target.x + (i % 2 === 0 ? -120 : 120),
+            y: target.y + 70,
+            z: -240 - i * 24,
+            rx: -10,
+            ry: i % 2 === 0 ? 16 : -16,
+            rz: (i % 2 === 0 ? -1 : 1) * 2.4,
+            s: 0.88,
+            o: 0,
+          }),
+          dur: 580,
+          delay: stagger,
+          ease: ease.expoOut,
+        };
+      }
+      if (fromAll) {
+        return {
+          pose: makePose({
+            ...target,
+            x: target.x + (i % 2 === 0 ? 110 : -110),
+            y: target.y - 50,
+            z: 150 + i * 18,
+            rx: 8,
+            ry: i % 2 === 0 ? -14 : 14,
+            rz: (i % 2 === 0 ? 1 : -1) * 2,
+            s: 0.92,
+            o: 0,
+          }),
+          dur: 540,
+          delay: stagger,
+          ease: ease.expoOut,
+        };
+      }
+      return {
+        pose: makePose({
+          ...target,
+          x: target.x + dir * (300 + (i % 2) * 70),
+          y: target.y + (i % 2 === 0 ? 55 : -45),
+          z: -110 + i * 22,
+          rx: i % 2 === 0 ? 6 : -5,
+          ry: -dir * 22,
+          rz: dir * (i % 2 === 0 ? 3.2 : -2.4),
+          s: 0.9,
+          o: 0,
+        }),
+        dur: 560,
+        delay: stagger,
+        ease: ease.expoOut,
+      };
+    },
+    exit: ({ target, i }) => {
+      const stagger = Math.min(5, i) * 24;
+      if (toAll) {
+        return {
+          pose: makePose({
+            ...target,
+            x: target.x,
+            y: target.y - 35,
+            z: 160 + i * 18,
+            rx: 8,
+            ry: (i % 2 === 0 ? -1 : 1) * 10,
+            rz: 0,
+            s: 1.05,
+            o: 0,
+          }),
+          dur: 340,
+          delay: stagger,
+          ease: ease.in3,
+        };
+      }
+      return {
+        pose: makePose({
+          ...target,
+          x: target.x - dir * (260 + (i % 2) * 65),
+          y: target.y + (i % 2 === 0 ? -42 : 48),
+          z: -210 - i * 20,
+          rx: -6,
+          ry: dir * 20,
+          rz: -dir * 3.4,
+          s: 0.88,
+          o: 0,
+        }),
+        dur: 340,
+        delay: stagger,
+        ease: ease.in3,
+      };
+    },
+  };
+}
+
 /**
  * Imperative 60fps 3D stage controller. Owns all card pose tweens, pointer tilt,
  * camera rig transforms, shockwave pulses, and background canvas synchronization.
@@ -169,6 +291,8 @@ export class StageEngine {
     this.rafId = null;
     this.lastTime = 0;
     this.route = "hq";
+    this.editionId = "2026";
+    this.editionYear = "2026";
     this.lang = "en";
     this.theme =
       typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -218,9 +342,38 @@ export class StageEngine {
     this.theme = theme === "light" ? "light" : "dark";
   }
 
+  _defaultPosterForRoute(routeId) {
+    const def = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
+    if (routeId === "hq") {
+      const enPoster = this.editionId === "all" ? "ALL YEARS" : `OOZORA ${this.editionYear}`;
+      const jaVertical = this.editionId === "all" ? "全期間アーカイブ" : `大空警察 ${this.editionYear}`;
+      return { poster: enPoster, vertical: jaVertical };
+    }
+    return { poster: def.poster, vertical: def.vertical };
+  }
+
+  setEdition(editionId, yearLabel, { pulse = false } = {}) {
+    const nextEd = editionId || "2026";
+    const nextYr = yearLabel || "2026";
+    const changed = nextEd !== this.editionId || nextYr !== this.editionYear;
+    this.editionId = nextEd;
+    this.editionYear = nextYr;
+    if (this.route === "hq") {
+      const d = this._defaultPosterForRoute("hq");
+      this.posterText = d.poster;
+      this.posterVertical = this.lang === "ja" ? d.vertical : "";
+    }
+    if (changed && pulse) {
+      const tone = nextEd === "all" ? "#ffd026" : "#38d6ff";
+      this.spawnPulse(this.viewport.w * 0.54, this.viewport.h * 0.5, tone, 1.05);
+      this.impulseCard("persist:broadcast-badge", { z: -26, rx: 4, ry: -8, rz: -3.5 });
+      this.impulseCard("persist:command-menu", { z: -12, ry: 3.5, rz: -0.6 });
+    }
+  }
+
   setRoute(routeId, opts = {}) {
     this.route = routeId;
-    const def = ROUTES.find((r) => r.id === routeId) || ROUTES[0];
+    const def = this._defaultPosterForRoute(routeId);
     this.posterText = opts.posterText || def.poster;
     this.posterVertical = opts.posterVertical !== undefined ? opts.posterVertical : this.lang === "ja" ? def.vertical : "";
     const rc = ROUTE_CAMERA[routeId] || ROUTE_CAMERA.hq;
@@ -233,7 +386,7 @@ export class StageEngine {
   }
 
   setPosterOverride(posterText, posterVertical, accentColor) {
-    const def = ROUTES.find((r) => r.id === this.route) || ROUTES[0];
+    const def = this._defaultPosterForRoute(this.route);
     this.posterText = posterText || def.poster;
     if (posterVertical !== null && posterVertical !== undefined) {
       this.posterVertical = this.lang === "ja" ? posterVertical : "";
@@ -518,6 +671,7 @@ export class StageEngine {
         theme: this.theme,
         posterText: this.posterText,
         posterVertical: this.posterVertical,
+        editionYear: this.editionYear,
         accentColor: this.accentColor,
         viewport: this.viewport,
         pointer: this.pointer,

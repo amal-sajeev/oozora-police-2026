@@ -31,14 +31,20 @@ function shouldShowThemeWelcome() {
   }
 }
 
-function LangBridge({ lang, theme }) {
+function LangBridge({ lang, theme, editionId, editionYear }) {
   const { engine } = useStage();
+  const initializedRef = useRef(false);
   useEffect(() => {
     engine?.setLang(lang);
   }, [lang, engine]);
   useEffect(() => {
     engine?.setTheme(theme);
   }, [theme, engine]);
+  useEffect(() => {
+    if (!engine) return;
+    engine.setEdition(editionId, editionYear, { pulse: initializedRef.current });
+    initializedRef.current = true;
+  }, [editionId, editionYear, engine]);
   return null;
 }
 
@@ -468,10 +474,13 @@ function OozoraAppShell() {
     );
   }
 
+  const loadedEditionId = data?.meta?.editionId || "2026";
+  const loadedEditionYear = data?.meta?.year || "2026";
+
   return (
     <>
       <StageProvider>
-        <LangBridge lang={lang} theme={theme} />
+        <LangBridge lang={lang} theme={theme} editionId={loadedEditionId} editionYear={loadedEditionYear} />
         <CommandMenuCard
           route={route}
           onNavigate={navigate}
@@ -488,12 +497,15 @@ function OozoraAppShell() {
         <BroadcastBadgeCard data={data} route={route} lang={lang} />
         <StageHost
           route={route}
-          renderRoute={(routeId) => {
+          editionKey={loadedEditionId}
+          data={data}
+          renderRoute={(routeId, viewData) => {
+            const activeData = viewData || data;
             switch (routeId) {
               case "evidence":
                 return (
                   <EvidenceTheaterView
-                    data={data}
+                    data={activeData}
                     lang={lang}
                     selectedEvidenceId={selectedEvidenceId}
                     suspectFilter={evidenceSuspectFilter}
@@ -506,7 +518,7 @@ function OozoraAppShell() {
               case "suspects":
                 return (
                   <SuspectBoardView
-                    data={data}
+                    data={activeData}
                     lang={lang}
                     selectedSuspectId={selectedSuspectId}
                     onSelectSuspect={openSuspect}
@@ -518,7 +530,7 @@ function OozoraAppShell() {
               case "stats":
                 return (
                   <CrimeStatsView
-                    data={data}
+                    data={activeData}
                     lang={lang}
                     theme={theme}
                     onFilterCrime={openCrimeArchive}
@@ -529,7 +541,7 @@ function OozoraAppShell() {
               case "archive":
                 return (
                   <CaseArchiveView
-                    data={data}
+                    data={activeData}
                     lang={lang}
                     selectedReportId={selectedReportId}
                     initialCrimeFilter={archiveCrimeFilter}
@@ -543,7 +555,7 @@ function OozoraAppShell() {
               default:
                 return (
                   <HqOverviewView
-                    data={data}
+                    data={activeData}
                     lang={lang}
                     onSelectSuspect={openSuspect}
                     onPlaySuspectClips={openSuspectClips}

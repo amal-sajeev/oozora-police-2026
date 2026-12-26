@@ -259,7 +259,7 @@ export class BackgroundCanvas {
     g.restore();
   }
 
-  rebuildPosterLayer(posterText, posterVertical, lang, theme = this.theme) {
+  rebuildPosterLayer(posterText, posterVertical, lang, theme = this.theme, editionYear = "2026") {
     const isDark = theme === "dark";
     const c = this.posterLayer;
     c.width = DESIGN_W;
@@ -285,7 +285,8 @@ export class BackgroundCanvas {
     g.textAlign = "left";
     g.translate(250, DESIGN_H - 96);
     g.transform(1, 0, -0.18, 1, 0, 0);
-    g.fillText(lang === "ja" ? "大空警察 2026" : "2026 ARCHIVE", 0, 0);
+    const yr = editionYear || "2026";
+    g.fillText(lang === "ja" ? `大空警察 ${yr}` : `${yr} ARCHIVE`, 0, 0);
     g.restore();
 
     if (lang === "ja" && posterVertical) {
@@ -316,7 +317,7 @@ export class BackgroundCanvas {
     this.rebuildBaseLayer(viewport || { narrow: vw < 780, w: Math.min(vw, 1760), h: Math.min(vh, 1040) }, this.theme);
   }
 
-  render({ dt, route, lang, theme, posterText, posterVertical, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
+  render({ dt, route, lang, theme, posterText, posterVertical, editionYear, accentColor, viewport, pointer, cam, shadowCards, pulses, reducedMotion }) {
     const ctx = this.ctx;
     if (!ctx || this.width === 0 || this.height === 0) return;
 
@@ -392,16 +393,18 @@ export class BackgroundCanvas {
 
     // Giant kinetic outlined poster typography
     if (!viewport.narrow) {
-      if (posterText !== this.lastPoster) {
-        this.lastPoster = posterText;
-        this.posterOffsetX = 48;
+      const yr = editionYear || "2026";
+      const posterSlideKey = `${posterText}|${yr}`;
+      if (posterSlideKey !== this.lastPoster) {
+        this.lastPoster = posterSlideKey;
+        this.posterOffsetX = 56;
       }
       this.posterOffsetX *= Math.exp(-dt * 5.2);
 
-      const pKey = `${posterText}|${posterVertical}|${lang}|${nextTheme}`;
+      const pKey = `${posterText}|${posterVertical}|${yr}|${lang}|${nextTheme}`;
       if (pKey !== this.posterKey) {
         this.posterKey = pKey;
-        this.rebuildPosterLayer(posterText, posterVertical, lang, nextTheme);
+        this.rebuildPosterLayer(posterText, posterVertical, lang, nextTheme, yr);
       }
       ctx.drawImage(this.posterLayer, this.posterOffsetX + pxShift * 0.4, pyShift * 0.3, stageW, stageH);
     }
