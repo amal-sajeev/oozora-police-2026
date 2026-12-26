@@ -41,10 +41,12 @@
   "2124290230174056776": {
     "chargesEn": [
       "Food Theft",
+      "Theft Complicity",
       "Minecraft Murder"
     ],
     "chargesJa": [
       "食料窃盗罪",
+      "窃盗共犯罪",
       "マイクラ殺人罪"
     ],
     "crimeCategories": [
@@ -60,6 +62,10 @@
       ],
       "hyakuto_kyoko": [
         {
+          "ja": "窃盗共犯罪",
+          "en": "Theft Complicity"
+        },
+        {
           "ja": "マイクラ殺人罪",
           "en": "Minecraft Murder"
         }
@@ -70,6 +76,7 @@
         "theft"
       ],
       "hyakuto_kyoko": [
+        "theft",
         "assault"
       ]
     },
@@ -1134,15 +1141,56 @@
   "2126293019796406682": {
     "chargesEn": [
       "Harassment",
-      "Lewd Broadcast"
+      "Lewd Broadcast",
+      "Incitement to Harassment"
     ],
     "chargesJa": [
       "セクハラ罪",
-      "わいせつ発言罪"
+      "わいせつ発言罪",
+      "セクハラ教唆罪"
     ],
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "momosuzu_nene": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        },
+        {
+          "ja": "わいせつ発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "natsuiro_matsuri": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        },
+        {
+          "ja": "わいせつ発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "usada_pekora": [
+        {
+          "ja": "セクハラ教唆罪",
+          "en": "Incitement to Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "momosuzu_nene": [
+        "harassment"
+      ],
+      "natsuiro_matsuri": [
+        "harassment"
+      ],
+      "usada_pekora": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123754843634573615": {
@@ -1575,12 +1623,10 @@
   "2124220584750125302": {
     "chargesEn": [
       "Instigating Food Theft",
-      "Assault",
       "Minecraft Murder"
     ],
     "chargesJa": [
       "食料窃盗教唆罪",
-      "暴行罪",
       "マイクラ殺人罪"
     ],
     "crimeCategories": [
@@ -1594,8 +1640,8 @@
           "en": "Instigating Food Theft"
         },
         {
-          "ja": "暴行罪",
-          "en": "Assault"
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
         }
       ],
       "hyakuto_kyoko": [
@@ -2072,18 +2118,96 @@
     "chargesEn": [
       "Gambling Embezzlement",
       "Peeping & Stalking",
-      "Channel Ban Sabotage"
+      "Channel Ban Sabotage",
+      "Property Damage",
+      "Player Taunting",
+      "Abuse of Authority",
+      "Harassment",
+      "Public Indecency"
     ],
     "chargesJa": [
       "賭博横領罪",
       "盗撮・覗き罪",
-      "BAN妨害行為罪"
+      "BAN妨害行為罪",
+      "画面破壊罪",
+      "煽り行為罪",
+      "職権濫用罪",
+      "セクハラ妄想放送罪",
+      "公然わいせつ罪"
     ],
     "crimeCategories": [
       "theft",
       "harassment",
       "chaos"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "賭博横領罪",
+          "en": "Gambling Embezzlement"
+        },
+        {
+          "ja": "盗撮・覗き罪",
+          "en": "Peeping & Stalking"
+        },
+        {
+          "ja": "BAN妨害行為罪",
+          "en": "Channel Ban Sabotage"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "画面破壊罪",
+          "en": "Property Damage"
+        },
+        {
+          "ja": "煽り行為罪",
+          "en": "Player Taunting"
+        }
+      ],
+      "kazeshiro_yuki": [
+        {
+          "ja": "職権濫用罪",
+          "en": "Abuse of Authority"
+        },
+        {
+          "ja": "セクハラ妄想放送罪",
+          "en": "Harassment"
+        }
+      ],
+      "aki_rosenthal": [
+        {
+          "ja": "公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ],
+      "houshou_marine": [
+        {
+          "ja": "公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "theft",
+        "harassment",
+        "chaos"
+      ],
+      "otonose_kanade": [
+        "chaos",
+        "harassment"
+      ],
+      "kazeshiro_yuki": [
+        "harassment"
+      ],
+      "aki_rosenthal": [
+        "harassment"
+      ],
+      "houshou_marine": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129478414524616962": {
@@ -2698,14 +2822,38 @@
   },
   "2129177913094525210": {
     "chargesEn": [
-      "Incitement to Murder"
+      "Incitement to Murder",
+      "Murder Conspiracy"
     ],
     "chargesJa": [
-      "殺人教唆罪"
+      "殺人教唆罪",
+      "殺人予備・共謀罪"
     ],
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "ichijou_ririka": [
+        {
+          "ja": "殺人教唆罪",
+          "en": "Incitement to Murder"
+        }
+      ],
+      "achichi_mela": [
+        {
+          "ja": "殺人予備・共謀罪",
+          "en": "Murder Conspiracy"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ichijou_ririka": [
+        "assault"
+      ],
+      "achichi_mela": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129174241090404784": {

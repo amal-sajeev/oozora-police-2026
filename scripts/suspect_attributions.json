@@ -487,7 +487,9 @@
   },
   "2126293019796406682": {
     "suspects": [
-      "momosuzu_nene"
+      "momosuzu_nene",
+      "natsuiro_matsuri",
+      "usada_pekora"
     ],
     "mentioned": [
       "azki"
@@ -901,9 +903,15 @@
   },
   "2123781088694981091": {
     "suspects": [
-      "shirakami_fubuki"
+      "shirakami_fubuki",
+      "otonose_kanade",
+      "kazeshiro_yuki",
+      "aki_rosenthal",
+      "houshou_marine"
     ],
-    "mentioned": []
+    "mentioned": [
+      "hakui_koyori"
+    ]
   },
   "2129478414524616962": {
     "suspects": [
@@ -1140,11 +1148,10 @@
   },
   "2129177913094525210": {
     "suspects": [
-      "ichijou_ririka"
-    ],
-    "mentioned": [
+      "ichijou_ririka",
       "achichi_mela"
-    ]
+    ],
+    "mentioned": []
   },
   "2129174241090404784": {
     "suspects": [
