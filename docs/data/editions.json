@@ -6,8 +6,8 @@
     "fullLabel": "ALL (2021–26)",
     "fullLabelJa": "全期間 (2021–26)",
     "file": "./data/oozora_police_all_enriched.json",
-    "verifiedReports": 1523,
-    "playableVideos": 733,
+    "verifiedReports": 1527,
+    "playableVideos": 734,
     "accusedSuspects": 84
   },
   {
@@ -72,8 +72,8 @@
     "fullLabel": "OOZORA POLICE 2021 (JUL)",
     "fullLabelJa": "第2回 大空警察 (2021夏)",
     "file": "./data/oozora_police_2021_july_enriched.json",
-    "verifiedReports": 138,
-    "playableVideos": 35,
+    "verifiedReports": 141,
+    "playableVideos": 36,
     "accusedSuspects": 31
   },
   {
@@ -83,7 +83,7 @@
     "fullLabel": "OOZORA POLICE 2021 (MAR)",
     "fullLabelJa": "第1回 大空警察 (2021春)",
     "file": "./data/oozora_police_2021_march_enriched.json",
-    "verifiedReports": 22,
+    "verifiedReports": 23,
     "playableVideos": 3,
     "accusedSuspects": 8
   }
