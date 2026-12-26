@@ -421,8 +421,21 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
   let totalViews = 0;
   let skippedNecro = 0;
 
+  // Deduplicate standalone tweets that are already absorbed as continuation_tweets of another verified report
+  const absorbedContIds = new Set();
+  for (const rec of rawAll.tweets || []) {
+    const rid = String(rec.id);
+    const kind = classifications[rid]?.kind;
+    if (kind !== "case_report" && kind !== "talent_plea") continue;
+    for (const c of rec.continuation_tweets || []) {
+      const cid = String(c?.id || "");
+      if (cid && cid !== rid) absorbedContIds.add(cid);
+    }
+  }
+
   for (const rec of rawAll.tweets || []) {
     const id = String(rec.id);
+    if (absorbedContIds.has(id)) continue;
     const jstStr = rec.created_at_jst || "";
     const yr = Number(jstStr.slice(0, 4)) || 0;
     if (yr && (yr < cfg.minYear || yr > cfg.maxYear)) {
@@ -441,15 +454,20 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
     else unrelatedCount++;
 
     const baseText = rec.text || "";
+    const contList = Array.isArray(rec.continuation_tweets) ? rec.continuation_tweets : [];
+    const contText = contList.map((c) => c.text || "").filter(Boolean).join("\n\n");
     const quotedRaw = rec.quoted_status || null;
     const quotedText = quotedRaw?.text || "";
-    const normBase = baseText.normalize("NFKC");
-    const normCombined = `${baseText}\n${quotedText}`.normalize("NFKC");
+    const normBase = `${baseText}\n${contText}`.normalize("NFKC");
+    const normCombined = `${baseText}\n${contText}\n${quotedText}`.normalize("NFKC");
     const authorHandle = (rec.author?.screen_name || rec.author_handle || "").toLowerCase();
     const authorTalentId = talentHandleMap.get(authorHandle) || null;
 
     // URLs & YouTube
     const urlPool = new Set(rec.urls || []);
+    for (const c of contList) {
+      for (const u of c.urls || []) urlPool.add(u);
+    }
     if (quotedRaw?.url) urlPool.add(quotedRaw.url);
     for (const m of normCombined.match(/https?:\/\/[^\s)\]<>"']+/g) || []) {
       urlPool.add(m.replace(/[、。.,]+$/, ""));
@@ -483,6 +501,9 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
       });
     };
     for (const m of unwrapMediaList(rec.media)) addMedia(m, "root");
+    for (const c of contList) {
+      for (const m of unwrapMediaList(c.media)) addMedia(m, "thread");
+    }
     for (const m of unwrapMediaList(quotedRaw?.media)) addMedia(m, "quote");
 
     const videos = mediaPool.filter((m) => m.type === "video" || m.type === "gif");
@@ -583,6 +604,19 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
     const hasPlayableVideo = Boolean(primaryYt || videos.length > 0);
     const hasEvidence = Boolean(hasPlayableVideo || photos.length > 0);
     const textEn = pickEn(baseText);
+    const continuationsEn = contList.map((c) => {
+      const cText = c.text || "";
+      return {
+        id: String(c.id || ""),
+        createdAtJst: c.created_at_jst || "",
+        text: cText,
+        textEn: pickEn(cText),
+        media: unwrapMediaList(c.media),
+        urls: c.urls || [],
+      };
+    });
+    const fullText = [baseText, ...contList.map((c) => c.text || "").filter(Boolean)].join("\n\n---\n\n");
+    const fullTextEn = [textEn, ...continuationsEn.map((c) => c.textEn).filter(Boolean)].join("\n\n---\n\n");
     const quotedTextEn = quotedRaw ? pickEn(quotedText) : null;
     const summaryEn = cleanExcerpt(textEn, 118) || uniqueChargesEn[0] || null;
     const previewTextEn = cleanExcerpt(textEn, 140);
@@ -606,8 +640,9 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
       },
       text: baseText,
       textEn,
+      ...(continuationsEn.length > 0 ? { fullText, fullTextEn } : {}),
       summaryEn,
-      continuations: [],
+      continuations: continuationsEn,
       quotedStatus: quotedRaw
         ? {
             id: String(quotedRaw.id || ""),
@@ -895,7 +930,9 @@ function buildHistoricalEdition(cfg, { manifest, youtubeChannels }) {
       photoExhibits: evidenceItems.filter((e) => e.mediaKind === "photo").length,
       totalLikes,
       totalViews,
-      threadReports: 0,
+      threadReports: enrichedReports.filter(
+        (r) => (r.recordKind === "case_report" || r.recordKind === "talent_plea") && r.continuations.length > 0
+      ).length,
     },
     crimeCategories: CRIME_CATEGORIES.map((c) => ({
       ...c,
