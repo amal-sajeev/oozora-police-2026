@@ -487,9 +487,7 @@
   },
   "2126293019796406682": {
     "suspects": [
-      "momosuzu_nene",
-      "natsuiro_matsuri",
-      "usada_pekora"
+      "momosuzu_nene"
     ],
     "mentioned": [
       "azki"
@@ -903,15 +901,9 @@
   },
   "2123781088694981091": {
     "suspects": [
-      "shirakami_fubuki",
-      "otonose_kanade",
-      "kazeshiro_yuki",
-      "aki_rosenthal",
-      "houshou_marine"
+      "shirakami_fubuki"
     ],
-    "mentioned": [
-      "hakui_koyori"
-    ]
+    "mentioned": []
   },
   "2129478414524616962": {
     "suspects": [
@@ -1148,10 +1140,11 @@
   },
   "2129177913094525210": {
     "suspects": [
-      "ichijou_ririka",
-      "achichi_mela"
+      "ichijou_ririka"
     ],
-    "mentioned": []
+    "mentioned": [
+      "achichi_mela"
+    ]
   },
   "2129174241090404784": {
     "suspects": [
@@ -1412,7 +1405,12 @@
     ]
   },
   "2123798535036637647": {
-    "suspects": [],
+    "suspects": [
+      "sakura_miko",
+      "shirakami_fubuki",
+      "ookami_mio",
+      "oozora_subaru"
+    ],
     "mentioned": []
   },
   "2123786529999032556": {
@@ -2302,9 +2300,10 @@
     "mentioned": []
   },
   "2129585264108634322": {
-    "suspects": [],
+    "suspects": [
+      "isaki_riona"
+    ],
     "mentioned": [
-      "isaki_riona",
       "rindo_chihaya"
     ]
   },
@@ -3172,7 +3171,9 @@
     ]
   },
   "2124020001955033451": {
-    "suspects": [],
+    "suspects": [
+      "sakura_miko"
+    ],
     "mentioned": [
       "oozora_subaru"
     ]
@@ -3488,7 +3489,9 @@
     "mentioned": []
   },
   "2124124722808119516": {
-    "suspects": [],
+    "suspects": [
+      "raora_panthera"
+    ],
     "mentioned": [
       "oozora_subaru",
       "kaela_kovalskia",
@@ -4009,7 +4012,9 @@
     ]
   },
   "2123756448119193888": {
-    "suspects": [],
+    "suspects": [
+      "koseki_bijou"
+    ],
     "mentioned": []
   },
   "2123754636712825163": {

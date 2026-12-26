@@ -40,17 +40,39 @@
   },
   "2124290230174056776": {
     "chargesEn": [
-      "Theft",
+      "Food Theft",
       "Minecraft Murder"
     ],
     "chargesJa": [
-      "窃盗罪",
+      "食料窃盗罪",
       "マイクラ殺人罪"
     ],
     "crimeCategories": [
       "theft",
       "assault"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "食料窃盗罪",
+          "en": "Food Theft"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft"
+      ],
+      "hyakuto_kyoko": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2124378110405771349": {
@@ -80,7 +102,7 @@
   "2126528987908477084": {
     "chargesEn": [
       "Lewd Mishearing",
-      "Nuisance Ordinance"
+      "Nuisance Ordinance Violation"
     ],
     "chargesJa": [
       "下ネタ聞き間違い罪",
@@ -89,6 +111,36 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "shirogane_noel": [
+        {
+          "ja": "下ネタ聞き間違い罪",
+          "en": "Lewd Mishearing"
+        },
+        {
+          "ja": "迷惑防止条例違反",
+          "en": "Nuisance Ordinance Violation"
+        }
+      ],
+      "kikirara_vivi": [
+        {
+          "ja": "下ネタ聞き間違い罪",
+          "en": "Lewd Mishearing"
+        },
+        {
+          "ja": "迷惑防止条例違反",
+          "en": "Nuisance Ordinance Violation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirogane_noel": [
+        "harassment"
+      ],
+      "kikirara_vivi": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123992245003243687": {
@@ -103,6 +155,28 @@
     "crimeCategories": [
       "theft"
     ],
+    "chargesBySuspect": {
+      "kikirara_vivi": [
+        {
+          "ja": "カカオ窃盗罪",
+          "en": "Cocoa Theft"
+        }
+      ],
+      "usada_pekora": [
+        {
+          "ja": "窃盗指示罪",
+          "en": "Instigating Theft"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "kikirara_vivi": [
+        "theft"
+      ],
+      "usada_pekora": [
+        "theft"
+      ]
+    },
     "notAReport": false
   },
   "2123753006298775585": {
@@ -147,7 +221,7 @@
     "chargesEn": [
       "Gambling Embezzlement",
       "Unruly Call-in Conduct",
-      "Nuisance Prevention Ordinance Violation",
+      "Nuisance Ordinance Violation",
       "Defamation",
       "Poopy Tweet Offense"
     ],
@@ -160,6 +234,7 @@
     ],
     "crimeCategories": [
       "theft",
+      "chaos",
       "harassment"
     ],
     "chargesBySuspect": {
@@ -174,7 +249,7 @@
         },
         {
           "ja": "迷惑防止条例違反",
-          "en": "Nuisance Prevention Ordinance Violation"
+          "en": "Nuisance Ordinance Violation"
         },
         {
           "ja": "名誉毀損",
@@ -202,10 +277,10 @@
   },
   "2123751443333316941": {
     "chargesEn": [
-      "Unspecified Offense"
+      "New Year Stream Misconduct"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "元日配信証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -214,14 +289,36 @@
   },
   "2127059727251333364": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Out-of-Line Broadcast"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "放送アウト発言罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
+    "chargesBySuspect": {
+      "oozora_subaru": [
+        {
+          "ja": "放送アウト発言罪",
+          "en": "Out-of-Line Broadcast"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "放送アウト発言罪",
+          "en": "Out-of-Line Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "oozora_subaru": [
+        "chaos"
+      ],
+      "otonose_kanade": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2127896007967142279": {
@@ -264,24 +361,26 @@
   },
   "2125819610134200738": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Outrageous Stream Remark"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "過激発言罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
   "2124062169172209815": {
     "chargesEn": [
       "Arson",
-      "Excessive Self-Defense"
+      "Excessive Self-Defense",
+      "Excessive Force & Arson"
     ],
     "chargesJa": [
       "放火罪",
-      "過剰防衛罪"
+      "過剰防衛罪",
+      "過剰防衛と放火罪"
     ],
     "crimeCategories": [
       "chaos",
@@ -291,10 +390,12 @@
   },
   "2124758071599915095": {
     "chargesEn": [
-      "False Accusation"
+      "False Accusation",
+      "False Lewd Accusation"
     ],
     "chargesJa": [
-      "濡れ衣罪"
+      "濡れ衣罪",
+      "やーらし!濡れ衣罪"
     ],
     "crimeCategories": [
       "fraud"
@@ -329,10 +430,12 @@
   },
   "2123986634568012200": {
     "chargesEn": [
-      "Scooter Theft"
+      "Scooter Theft",
+      "Theft"
     ],
     "chargesJa": [
-      "スクーター窃盗罪"
+      "スクーター窃盗罪",
+      "窃盗罪"
     ],
     "crimeCategories": [
       "theft"
@@ -380,11 +483,13 @@
   "2123817941628252559": {
     "chargesEn": [
       "Murder",
-      "Attempted Murder"
+      "Attempted Murder",
+      "Minecraft Killing Spree"
     ],
     "chargesJa": [
       "殺人罪",
-      "殺人未遂罪"
+      "殺人未遂罪",
+      "コロシ★まわり罪"
     ],
     "crimeCategories": [
       "assault"
@@ -417,10 +522,12 @@
   },
   "2124102134774071640": {
     "chargesEn": [
-      "Embezzlement"
+      "Embezzlement",
+      "Ramen Shop Embezzlement"
     ],
     "chargesJa": [
-      "横領罪"
+      "横領罪",
+      "ラーメン屋のお金横領罪"
     ],
     "crimeCategories": [
       "theft"
@@ -461,6 +568,46 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "sakura_miko": [
+        {
+          "ja": "下ネタ店名罪",
+          "en": "Lewd Shop Name"
+        }
+      ],
+      "shirakami_fubuki": [
+        {
+          "ja": "下ネタ店名罪",
+          "en": "Lewd Shop Name"
+        }
+      ],
+      "ookami_mio": [
+        {
+          "ja": "下ネタ店名罪",
+          "en": "Lewd Shop Name"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "下ネタ店名罪",
+          "en": "Lewd Shop Name"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "sakura_miko": [
+        "harassment"
+      ],
+      "shirakami_fubuki": [
+        "harassment"
+      ],
+      "ookami_mio": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123808566142505470": {
@@ -478,16 +625,51 @@
   "2123978988662206579": {
     "chargesEn": [
       "Cursed Meal",
-      "Property Damage"
+      "Property Damage",
+      "Attempted Assassination",
+      "Property Damage Complicity"
     ],
     "chargesJa": [
       "限界飯テロ罪",
-      "車両爆破罪"
+      "車両爆破罪",
+      "暗殺未遂罪",
+      "車両爆破共犯罪"
     ],
     "crimeCategories": [
       "chaos",
       "assault"
     ],
+    "chargesBySuspect": {
+      "ichijou_ririka": [
+        {
+          "ja": "限界飯テロ罪",
+          "en": "Cursed Meal"
+        },
+        {
+          "ja": "車両爆破罪",
+          "en": "Property Damage"
+        },
+        {
+          "ja": "暗殺未遂罪",
+          "en": "Attempted Assassination"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "車両爆破共犯罪",
+          "en": "Property Damage Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ichijou_ririka": [
+        "chaos",
+        "assault"
+      ],
+      "oozora_subaru": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2124367705398731218": {
@@ -504,17 +686,47 @@
   },
   "2124064631459365058": {
     "chargesEn": [
+      "Food Theft",
       "False Accusation",
-      "Theft"
+      "Defamation"
     ],
     "chargesJa": [
+      "窃盗罪",
       "虚偽告訴罪",
-      "窃盗罪"
+      "同僚誹謗中傷罪"
     ],
     "crimeCategories": [
+      "theft",
       "fraud",
-      "theft"
+      "harassment"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "窃盗罪",
+          "en": "Food Theft"
+        },
+        {
+          "ja": "虚偽告訴罪",
+          "en": "False Accusation"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "同僚誹謗中傷罪",
+          "en": "Defamation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft",
+        "fraud"
+      ],
+      "hyakuto_kyoko": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2128900943731359911": {
@@ -582,10 +794,12 @@
   },
   "2123960576112271447": {
     "chargesEn": [
+      "Intimidating Holomems",
       "Assault",
       "Harassment"
     ],
     "chargesJa": [
+      "ホロメン脅迫罪",
       "暴行傷害罪",
       "セクハラ罪"
     ],
@@ -593,6 +807,33 @@
       "assault",
       "harassment"
     ],
+    "chargesBySuspect": {
+      "mizumiya_su": [
+        {
+          "ja": "ホロメン脅迫罪",
+          "en": "Intimidating Holomems"
+        },
+        {
+          "ja": "暴行傷害罪",
+          "en": "Assault"
+        }
+      ],
+      "isaki_riona": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "mizumiya_su": [
+        "assault",
+        "harassment"
+      ],
+      "isaki_riona": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2124773497776029749": {
@@ -633,10 +874,12 @@
   },
   "2123915049396043937": {
     "chargesEn": [
-      "Minecraft Murder"
+      "Minecraft Murder",
+      "Double-Killing a Junior"
     ],
     "chargesJa": [
-      "マイクラ殺人罪"
+      "マイクラ殺人罪",
+      "後輩をツーキル罪"
     ],
     "crimeCategories": [
       "assault"
@@ -670,11 +913,13 @@
   "2123754199867605119": {
     "chargesEn": [
       "Taboo Leak",
-      "Identity Theft"
+      "Identity Theft",
+      "Summoning Real Calliope"
     ],
     "chargesJa": [
       "禁忌暴露罪",
-      "なりすまし罪"
+      "なりすまし罪",
+      "本物の森カリオペを生成した疑い"
     ],
     "crimeCategories": [
       "pon",
@@ -684,7 +929,7 @@
   },
   "2124046366880182359": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement"
     ],
     "chargesJa": [
       "月曜煽り罪"
@@ -743,6 +988,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "koseki_bijou": [
+        {
+          "ja": "下ネタ共同行為罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "下ネタ共同行為罪",
+          "en": "Lewd Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "koseki_bijou": [
+        "harassment"
+      ],
+      "gigi_murin": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123958116655984689": {
@@ -808,6 +1075,46 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "sakura_miko": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "shishiro_botan": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "roboco": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "ookami_mio": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "sakura_miko": [
+        "harassment"
+      ],
+      "shishiro_botan": [
+        "harassment"
+      ],
+      "roboco": [
+        "harassment"
+      ],
+      "ookami_mio": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123839831277281778": {
@@ -831,7 +1138,7 @@
     ],
     "chargesJa": [
       "セクハラ罪",
-      "セクハラ誘導罪"
+      "わいせつ発言罪"
     ],
     "crimeCategories": [
       "harassment"
@@ -877,11 +1184,13 @@
   "2123803732446245312": {
     "chargesEn": [
       "Peeping & Stalking",
-      "Defamation"
+      "Defamation",
+      "Peeping & Unsolicited Critique"
     ],
     "chargesJa": [
       "盗み見・覗き罪",
-      "勝手な評論罪"
+      "勝手な評論罪",
+      "望遠鏡無断覗き見罪、クレームネズミ罪、および勝手な評論罪"
     ],
     "crimeCategories": [
       "harassment",
@@ -892,11 +1201,13 @@
   "2123781130818326678": {
     "chargesEn": [
       "Price-Gouging Scam",
-      "Fraud"
+      "Fraud",
+      "Fake Egg Price-Gouging"
     ],
     "chargesJa": [
       "ぼったくり詐欺罪",
-      "捏造出品罪"
+      "捏造出品罪",
+      "勝手に産卵捏造罪・悪徳ぼったくり商法罪"
     ],
     "crimeCategories": [
       "fraud"
@@ -905,13 +1216,13 @@
   },
   "2130010522582241411": {
     "chargesEn": [
-      "Unspecified Offense"
+      "GTA6 Mandy Offenses"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "GTA6マンディ関連違反"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -952,6 +1263,38 @@
       "theft",
       "assault"
     ],
+    "chargesBySuspect": {
+      "hyakuto_kyoko": [
+        {
+          "ja": "業務上横領罪",
+          "en": "Embezzlement"
+        },
+        {
+          "ja": "職権濫用罪",
+          "en": "Abuse of Authority"
+        }
+      ],
+      "suzuna_tsuzuri": [
+        {
+          "ja": "業務上横領罪",
+          "en": "Embezzlement"
+        },
+        {
+          "ja": "職権濫用罪",
+          "en": "Abuse of Authority"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "hyakuto_kyoko": [
+        "theft",
+        "assault"
+      ],
+      "suzuna_tsuzuri": [
+        "theft",
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2124048281949143345": {
@@ -968,10 +1311,12 @@
   },
   "2123943946397405281": {
     "chargesEn": [
-      "Excessive Spiciness"
+      "Excessive Spiciness",
+      "Too Spicy MV"
     ],
     "chargesJa": [
-      "MV刺激過多罪"
+      "MV刺激過多罪",
+      "MVエッッッッッ罪"
     ],
     "crimeCategories": [
       "charm"
@@ -1017,6 +1362,36 @@
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "oozora_subaru": [
+        {
+          "ja": "器物損壊罪",
+          "en": "Property Damage"
+        },
+        {
+          "ja": "危険運転罪",
+          "en": "Reckless Driving"
+        }
+      ],
+      "ichijou_ririka": [
+        {
+          "ja": "器物損壊罪",
+          "en": "Property Damage"
+        },
+        {
+          "ja": "危険運転罪",
+          "en": "Reckless Driving"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "oozora_subaru": [
+        "chaos"
+      ],
+      "ichijou_ririka": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2123769780532543692": {
@@ -1057,6 +1432,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "ookami_mio": [
+        {
+          "ja": "わいせつ強要罪",
+          "en": "Coerced Indecency"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ookami_mio": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129386101907636525": {
@@ -1141,13 +1538,13 @@
   },
   "2126914173745676579": {
     "chargesEn": [
-      "Unspecified Offense"
+      "On-Air Broadcast Misconduct"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "番組内暴走発言罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -1177,16 +1574,46 @@
   },
   "2124220584750125302": {
     "chargesEn": [
-      "Minecraft Murder",
-      "Assault"
+      "Instigating Food Theft",
+      "Assault",
+      "Minecraft Murder"
     ],
     "chargesJa": [
-      "マイクラ殺人罪",
-      "暴行罪"
+      "食料窃盗教唆罪",
+      "暴行罪",
+      "マイクラ殺人罪"
     ],
     "crimeCategories": [
+      "theft",
       "assault"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "食料窃盗教唆罪",
+          "en": "Instigating Food Theft"
+        },
+        {
+          "ja": "暴行罪",
+          "en": "Assault"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft",
+        "assault"
+      ],
+      "hyakuto_kyoko": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2124120222663938298": {
@@ -1238,6 +1665,28 @@
       "harassment",
       "chaos"
     ],
+    "chargesBySuspect": {
+      "ookami_mio": [
+        {
+          "ja": "公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "公務員副業違反",
+          "en": "Illegal Side Job"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ookami_mio": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2127740463134498996": {
@@ -1274,6 +1723,28 @@
     "crimeCategories": [
       "theft"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "賭博横領罪",
+          "en": "Gambling Embezzlement"
+        }
+      ],
+      "sakura_miko": [
+        {
+          "ja": "賭博横領罪",
+          "en": "Gambling Embezzlement"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "theft"
+      ],
+      "sakura_miko": [
+        "theft"
+      ]
+    },
     "notAReport": false
   },
   "2125451346761662547": {
@@ -1301,12 +1772,39 @@
       "harassment",
       "theft"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "盗撮・覗き罪",
+          "en": "Peeping & Stalking"
+        },
+        {
+          "ja": "賭博横領罪",
+          "en": "Gambling Embezzlement"
+        }
+      ],
+      "sakura_miko": [
+        {
+          "ja": "賭博横領罪",
+          "en": "Gambling Embezzlement"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "harassment",
+        "theft"
+      ],
+      "sakura_miko": [
+        "theft"
+      ]
+    },
     "notAReport": false
   },
   "2124091549927760056": {
     "chargesEn": [
       "Food Culture Crime",
-      "Breaking Pasta"
+      "Pasta Breaking"
     ],
     "chargesJa": [
       "食品文化毀損罪",
@@ -1448,11 +1946,13 @@
   "2128719723458445813": {
     "chargesEn": [
       "Intimidation",
-      "Assault"
+      "Assault",
+      "Intimidation & Assault"
     ],
     "chargesJa": [
       "脅迫罪",
-      "傷害罪"
+      "傷害罪",
+      "脅迫罪、傷害罪"
     ],
     "crimeCategories": [
       "assault"
@@ -1461,10 +1961,12 @@
   },
   "2128108755351171426": {
     "chargesEn": [
-      "Abusive Boyfriend Act"
+      "Abusive Boyfriend Act",
+      "Toxic Boyfriend Moves"
     ],
     "chargesJa": [
-      "DV彼氏ムーブ罪"
+      "DV彼氏ムーブ罪",
+      "金策優先・DV彼氏ムーブ罪"
     ],
     "crimeCategories": [
       "assault",
@@ -1512,17 +2014,46 @@
   },
   "2123942853995102522": {
     "chargesEn": [
+      "Monday Taunting Incitement",
       "Bratty Taunting",
-      "Intimidation"
+      "Axe Intimidation"
     ],
     "chargesJa": [
+      "月曜日煽動罪",
       "クソガキ煽り罪",
-      "脅迫罪"
+      "斧脅迫罪"
     ],
     "crimeCategories": [
       "harassment",
       "assault"
     ],
+    "chargesBySuspect": {
+      "otonose_kanade": [
+        {
+          "ja": "月曜日煽動罪",
+          "en": "Monday Taunting Incitement"
+        },
+        {
+          "ja": "クソガキ煽り罪",
+          "en": "Bratty Taunting"
+        }
+      ],
+      "mizumiya_su": [
+        {
+          "ja": "斧脅迫罪",
+          "en": "Axe Intimidation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "otonose_kanade": [
+        "harassment"
+      ],
+      "mizumiya_su": [
+        "assault",
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123886495723602231": {
@@ -1540,15 +2071,18 @@
   "2123781088694981091": {
     "chargesEn": [
       "Gambling Embezzlement",
-      "Harassment"
+      "Peeping & Stalking",
+      "Channel Ban Sabotage"
     ],
     "chargesJa": [
       "賭博横領罪",
-      "セクハラ罪"
+      "盗撮・覗き罪",
+      "BAN妨害行為罪"
     ],
     "crimeCategories": [
       "theft",
-      "harassment"
+      "harassment",
+      "chaos"
     ],
     "notAReport": false
   },
@@ -1590,24 +2124,59 @@
   },
   "2125794172539973668": {
     "chargesEn": [
-      "Lewd Broadcast"
+      "Lewd Broadcast",
+      "Lewd Broadcast Complicity"
     ],
     "chargesJa": [
-      "公然わいせつ罪"
+      "公然わいせつ罪",
+      "公然わいせつ共犯罪"
     ],
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "airani_iofifteen": [
+        {
+          "ja": "公然わいせつ罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "takanashi_kiara": [
+        {
+          "ja": "公然わいせつ共犯罪",
+          "en": "Lewd Broadcast Complicity"
+        }
+      ],
+      "kureiji_ollie": [
+        {
+          "ja": "公然わいせつ共犯罪",
+          "en": "Lewd Broadcast Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "airani_iofifteen": [
+        "harassment"
+      ],
+      "takanashi_kiara": [
+        "harassment"
+      ],
+      "kureiji_ollie": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2125625199899160707": {
     "chargesEn": [
       "Assault",
-      "Kidnapping & Confinement"
+      "Kidnapping & Confinement",
+      "Assault & Confinement"
     ],
     "chargesJa": [
       "傷害罪",
-      "監禁罪"
+      "監禁罪",
+      "傷害、及び監禁罪"
     ],
     "crimeCategories": [
       "assault"
@@ -1616,13 +2185,13 @@
   },
   "2125530100510953886": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Forbidden Alchemy Reference"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "禁断の錬金術発言罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -1636,16 +2205,49 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "nekomata_okayu": [
+        {
+          "ja": "オホ声配信罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "kureiji_ollie": [
+        {
+          "ja": "オホ声配信罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "ichijou_ririka": [
+        {
+          "ja": "オホ声配信罪",
+          "en": "Lewd Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "nekomata_okayu": [
+        "harassment"
+      ],
+      "kureiji_ollie": [
+        "harassment"
+      ],
+      "ichijou_ririka": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2125206242855674018": {
     "chargesEn": [
       "Lewd Mishearing",
-      "PON / Slip of the Tongue"
+      "PON / Slip of the Tongue",
+      "Down-Bad Thoughts"
     ],
     "chargesJa": [
       "卑猥聞き間違い罪",
-      "言い間違い罪"
+      "言い間違い罪",
+      "頭の中がやーらし過ぎ罪"
     ],
     "crimeCategories": [
       "harassment",
@@ -1680,10 +2282,12 @@
   },
   "2124711967042711859": {
     "chargesEn": [
-      "Peeping & Stalking"
+      "Peeping & Stalking",
+      "Indecent Peek"
     ],
     "chargesJa": [
-      "パンツ覗き罪"
+      "パンツ覗き罪",
+      "パンチラ行為"
     ],
     "crimeCategories": [
       "harassment"
@@ -1717,16 +2321,50 @@
   "2123840693189898739": {
     "chargesEn": [
       "Identity Theft",
-      "Staged Confession"
+      "Staged Confession",
+      "Catfish Fraud & Drama"
     ],
     "chargesJa": [
       "なりすまし罪",
-      "やらせ自首罪"
+      "やらせ自首罪",
+      "猫身分詐称・修羅場誘発罪"
     ],
     "crimeCategories": [
       "theft",
       "fraud"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "なりすまし罪",
+          "en": "Identity Theft"
+        }
+      ],
+      "laplus_darknesss": [
+        {
+          "ja": "やらせ自首罪",
+          "en": "Staged Confession"
+        }
+      ],
+      "vestia_zeta": [
+        {
+          "ja": "猫身分詐称・修羅場誘発罪",
+          "en": "Catfish Fraud & Drama"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "theft",
+        "fraud"
+      ],
+      "laplus_darknesss": [
+        "fraud"
+      ],
+      "vestia_zeta": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2123799341592990070": {
@@ -1750,13 +2388,36 @@
       "Chaos & Mayhem"
     ],
     "chargesJa": [
-      "ブッキー放置罪",
-      "暴走・迷惑罪"
+      "ブッキー放置・暴走罪",
+      "リッキー暴走・迷惑罪"
     ],
     "crimeCategories": [
       "pon",
       "chaos"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "ブッキー放置・暴走罪",
+          "en": "Leaving Bukky Unchecked"
+        }
+      ],
+      "isaki_riona": [
+        {
+          "ja": "リッキー暴走・迷惑罪",
+          "en": "Chaos & Mayhem"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "pon",
+        "chaos"
+      ],
+      "isaki_riona": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2123776553586962776": {
@@ -1849,11 +2510,13 @@
   "2130296948863492230": {
     "chargesEn": [
       "Crime Declaration",
-      "Bad Puns"
+      "Bad Puns",
+      "Crime Threats & Copper Puns"
     ],
     "chargesJa": [
       "犯罪予告罪",
-      "ダジャレ罪"
+      "ダジャレ罪",
+      "犯罪予告と銅のダジャレ"
     ],
     "crimeCategories": [
       "charm",
@@ -1863,10 +2526,12 @@
   },
   "2129950100172795935": {
     "chargesEn": [
-      "Bait & Switch"
+      "Bait & Switch",
+      "Bait Shorts Scam"
     ],
     "chargesJa": [
-      "釣りショート詐欺罪"
+      "釣りショート詐欺罪",
+      "フィッシングショート動画罪"
     ],
     "crimeCategories": [
       "fraud"
@@ -1895,6 +2560,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "nekomata_okayu": [
+        {
+          "ja": "犬プレイ罪",
+          "en": "Dog Play Offense"
+        }
+      ],
+      "hoshimachi_suisei": [
+        {
+          "ja": "犬プレイ罪",
+          "en": "Dog Play Offense"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "nekomata_okayu": [
+        "harassment"
+      ],
+      "hoshimachi_suisei": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129909520248004731": {
@@ -1911,10 +2598,12 @@
   },
   "2129823857745997953": {
     "chargesEn": [
-      "Lewd Broadcast"
+      "Lewd Broadcast",
+      "Curated Tier List Chaos"
     ],
     "chargesJa": [
-      "わいせつ配信罪"
+      "わいせつ配信罪",
+      "オカズTier表でホロライブ全土を困惑させる"
     ],
     "crimeCategories": [
       "harassment"
@@ -1959,10 +2648,12 @@
   },
   "2129591992326005061": {
     "chargesEn": [
-      "Gambling Embezzlement"
+      "Gambling Embezzlement",
+      "Embezzlement"
     ],
     "chargesJa": [
-      "賭博横領罪"
+      "賭博横領罪",
+      "横領"
     ],
     "crimeCategories": [
       "theft"
@@ -1981,6 +2672,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "ichijou_ririka": [
+        {
+          "ja": "殺人教唆罪",
+          "en": "Incitement to Murder"
+        }
+      ],
+      "achichi_mela": [
+        {
+          "ja": "殺人予備・共謀罪",
+          "en": "Murder Conspiracy"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ichijou_ririka": [
+        "assault"
+      ],
+      "achichi_mela": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129177913094525210": {
@@ -2005,6 +2718,28 @@
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "koganei_niko": [
+        {
+          "ja": "限界飯味付け罪",
+          "en": "Food Culture Crime"
+        }
+      ],
+      "kazama_iroha": [
+        {
+          "ja": "限界飯味付け罪",
+          "en": "Food Culture Crime"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "koganei_niko": [
+        "chaos"
+      ],
+      "kazama_iroha": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2129170619082436970": {
@@ -2055,6 +2790,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "hyakuto_kyoko": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ],
+      "suzuna_tsuzuri": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "hyakuto_kyoko": [
+        "assault"
+      ],
+      "suzuna_tsuzuri": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2128046149697482978": {
@@ -2110,10 +2867,10 @@
   },
   "2126501998212337804": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -2130,6 +2887,37 @@
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "とんでも文化交流罪",
+          "en": "Cursed Cultural Exchange"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "とんでも文化交流罪",
+          "en": "Cursed Cultural Exchange"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "とんでも文化交流罪",
+          "en": "Cursed Cultural Exchange"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "chaos"
+      ],
+      "gigi_murin": [
+        "chaos"
+      ],
+      "hyakuto_kyoko": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2126152783456027132": {
@@ -2210,23 +2998,51 @@
   "2125006046351790277": {
     "chargesEn": [
       "Lewd Broadcast",
-      "Harassment"
+      "Harassment",
+      "Lewd Rest-Area Escapade"
     ],
     "chargesJa": [
       "下ネタ連呼・公然わいせつ罪",
-      "セクハラ罪"
+      "セクハラ罪",
+      "わいせつ逃避行罪"
     ],
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "momosuzu_nene": [
+        {
+          "ja": "下ネタ連呼・公然わいせつ罪",
+          "en": "Lewd Broadcast"
+        },
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "rindo_chihaya": [
+        {
+          "ja": "わいせつ逃避行罪",
+          "en": "Lewd Rest-Area Escapade"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "momosuzu_nene": [
+        "harassment"
+      ],
+      "rindo_chihaya": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2124330945381863496": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -2290,14 +3106,48 @@
       "harassment",
       "chaos"
     ],
+    "chargesBySuspect": {
+      "hakui_koyori": [
+        {
+          "ja": "センシティブASMR罪",
+          "en": "Lewd Broadcast"
+        },
+        {
+          "ja": "パスタ冒涜罪",
+          "en": "Food Culture Crime"
+        }
+      ],
+      "airani_iofifteen": [
+        {
+          "ja": "センシティブASMR罪",
+          "en": "Lewd Broadcast"
+        },
+        {
+          "ja": "パスタ冒涜罪",
+          "en": "Food Culture Crime"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "hakui_koyori": [
+        "harassment",
+        "chaos"
+      ],
+      "airani_iofifteen": [
+        "harassment",
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2124069763878121585": {
     "chargesEn": [
-      "Minecraft Murder"
+      "Minecraft Murder",
+      "Serial m*rder"
     ],
     "chargesJa": [
-      "マイクラ連続殺人罪"
+      "マイクラ連続殺人罪",
+      "連続サツ人"
     ],
     "crimeCategories": [
       "assault"
@@ -2348,13 +3198,13 @@
   },
   "2123991763958296632": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bukky Repeat Offender"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキー常習犯告発"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -2398,17 +3248,58 @@
   },
   "2123848749969715697": {
     "chargesEn": [
+      "Power Harassment",
       "Minecraft Murder",
+      "Identity Fraud",
       "Harassment"
     ],
     "chargesJa": [
+      "パワハラ罪",
       "マイクラ連続殺人罪",
-      "パワハラ・セクハラ罪"
+      "虚偽名義・偽情報流布罪",
+      "セクハラ罪"
     ],
     "crimeCategories": [
+      "harassment",
       "assault",
-      "harassment"
+      "fraud"
     ],
+    "chargesBySuspect": {
+      "mizumiya_su": [
+        {
+          "ja": "パワハラ罪",
+          "en": "Power Harassment"
+        },
+        {
+          "ja": "マイクラ連続殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "虚偽名義・偽情報流布罪",
+          "en": "Identity Fraud"
+        }
+      ],
+      "kazeshiro_yuki": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "mizumiya_su": [
+        "harassment",
+        "assault"
+      ],
+      "otonose_kanade": [
+        "fraud"
+      ],
+      "kazeshiro_yuki": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123816024579637412": {
@@ -2440,7 +3331,7 @@
   },
   "2123807552031072397": {
     "chargesEn": [
-      "Breaking Pasta",
+      "Pasta Breaking",
       "Food Culture Crime"
     ],
     "chargesJa": [
@@ -2462,6 +3353,46 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "sakura_miko": [
+        {
+          "ja": "卑猥単語連呼罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "shirakami_fubuki": [
+        {
+          "ja": "卑猥単語連呼罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "ookami_mio": [
+        {
+          "ja": "卑猥単語連呼罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "卑猥単語連呼罪",
+          "en": "Lewd Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "sakura_miko": [
+        "harassment"
+      ],
+      "shirakami_fubuki": [
+        "harassment"
+      ],
+      "ookami_mio": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123786529999032556": {
@@ -2502,13 +3433,13 @@
   },
   "2123783242096713985": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Racetrack Misconduct"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキーホース暴走罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -2576,7 +3507,7 @@
   },
   "2134863223342170279": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement"
     ],
     "chargesJa": [
       "月曜日煽り罪"
@@ -2612,7 +3543,7 @@
   },
   "2132494907793412367": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement"
     ],
     "chargesJa": [
       "月曜日煽り罪"
@@ -2624,7 +3555,7 @@
   },
   "2132088844518576584": {
     "chargesEn": [
-      "Monday Taunting",
+      "Monday Taunting Incitement",
       "Post-Deadline Offense"
     ],
     "chargesJa": [
@@ -2692,10 +3623,10 @@
   },
   "2130702528539152409": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "悪行証拠クリップ告発"
     ],
     "crimeCategories": [
       "other"
@@ -2753,11 +3684,13 @@
   "2130144403314663569": {
     "chargesEn": [
       "Extortion",
-      "Abuse of Authority"
+      "Abuse of Authority",
+      "Coercion"
     ],
     "chargesJa": [
       "恐喝・強要罪",
-      "職権乱用罪"
+      "職権乱用罪",
+      "強要罪"
     ],
     "crimeCategories": [
       "assault"
@@ -2779,11 +3712,13 @@
   "2129949036472144251": {
     "chargesEn": [
       "Public Indecency",
-      "Harassment"
+      "Harassment",
+      "Immoral Conduct (NSFW)"
     ],
     "chargesJa": [
       "背徳・わいせつ罪",
-      "セクハラ罪"
+      "セクハラ罪",
+      "背徳罪(閲覧注意)"
     ],
     "crimeCategories": [
       "harassment"
@@ -2800,6 +3735,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "nekomata_okayu": [
+        {
+          "ja": "お姉さんいじりすぎ罪",
+          "en": "Harassment"
+        }
+      ],
+      "laplus_darknesss": [
+        {
+          "ja": "お姉さんいじりすぎ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "nekomata_okayu": [
+        "harassment"
+      ],
+      "laplus_darknesss": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129920306425086349": {
@@ -2835,11 +3792,13 @@
   "2129871216655904973": {
     "chargesEn": [
       "Human Experimentation",
-      "Incitement to Murder"
+      "Incitement to Murder",
+      "Human Experiments"
     ],
     "chargesJa": [
       "人体実験罪",
-      "殺人推奨罪"
+      "殺人推奨罪",
+      "人体実験罪、○人推奨罪"
     ],
     "crimeCategories": [
       "assault"
@@ -2868,6 +3827,37 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "himemori_luna": [
+        {
+          "ja": "動物虐待罪",
+          "en": "Animal Cruelty"
+        }
+      ],
+      "tsunomaki_watame": [
+        {
+          "ja": "動物虐待罪",
+          "en": "Animal Cruelty"
+        }
+      ],
+      "suzuna_tsuzuri": [
+        {
+          "ja": "動物虐待罪",
+          "en": "Animal Cruelty"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "himemori_luna": [
+        "assault"
+      ],
+      "tsunomaki_watame": [
+        "assault"
+      ],
+      "suzuna_tsuzuri": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129819619158626398": {
@@ -2880,16 +3870,40 @@
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "koseki_bijou": [
+        {
+          "ja": "危険遊戯・迷惑罪",
+          "en": "Reckless Endangerment"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "危険遊戯・迷惑罪",
+          "en": "Reckless Endangerment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "koseki_bijou": [
+        "chaos"
+      ],
+      "gigi_murin": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2129799776682295623": {
     "chargesEn": [
       "Assault",
-      "Embezzlement"
+      "Embezzlement",
+      "Assault & Embezzlement"
     ],
     "chargesJa": [
       "暴行罪",
-      "横領罪"
+      "横領罪",
+      "暴行罪、横領罪"
     ],
     "crimeCategories": [
       "assault",
@@ -2899,10 +3913,12 @@
   },
   "2129796852405178408": {
     "chargesEn": [
-      "Illegal Cloning"
+      "Illegal Cloning",
+      "Cloning and Mass Production"
     ],
     "chargesJa": [
-      "クローン量産罪"
+      "クローン量産罪",
+      "クローン作成及び量産罪"
     ],
     "crimeCategories": [
       "chaos"
@@ -2943,6 +3959,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "強要・勧誘罪",
+          "en": "Coercion"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "強要・勧誘罪",
+          "en": "Coercion"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "assault"
+      ],
+      "cecilia_immergreen": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129777837578022972": {
@@ -3051,6 +4089,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "拉致監禁罪",
+          "en": "Kidnapping & Confinement"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "拉致監禁罪",
+          "en": "Kidnapping & Confinement"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "assault"
+      ],
+      "cecilia_immergreen": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129762802151645679": {
@@ -3281,10 +4341,10 @@
   },
   "2129752389733253442": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "常習的クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -3342,17 +4402,47 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "無断舐め回し罪",
+          "en": "Unsolicited Licking"
+        },
+        {
+          "ja": "ハラスメント罪",
+          "en": "Harassment"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "無断舐め回し罪",
+          "en": "Unsolicited Licking"
+        },
+        {
+          "ja": "ハラスメント罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "harassment"
+      ],
+      "cecilia_immergreen": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129748898621305056": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Copycat Harassment"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "模倣ハラスメント罪"
     ],
     "crimeCategories": [
-      "other"
+      "harassment"
     ],
     "notAReport": false
   },
@@ -3382,26 +4472,48 @@
   },
   "2129747896983601543": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Facehugger Assault"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "フェイスハガー暴行罪"
     ],
     "crimeCategories": [
-      "other"
+      "assault"
     ],
     "notAReport": false
   },
   "2129747612060536995": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bannable Stream Conduct"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "BAN相当の配信違反"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
+    "chargesBySuspect": {
+      "raora_panthera": [
+        {
+          "ja": "BAN相当の配信違反",
+          "en": "Bannable Stream Conduct"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "BAN相当の配信違反",
+          "en": "Bannable Stream Conduct"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "raora_panthera": [
+        "chaos"
+      ],
+      "gigi_murin": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2129746356327600141": {
@@ -3430,10 +4542,10 @@
   },
   "2129745722945741078": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "証拠クリップ告発"
     ],
     "crimeCategories": [
       "other"
@@ -3480,7 +4592,7 @@
   },
   "2129743840542138522": {
     "chargesEn": [
-      "Nuisance Ordinance"
+      "Nuisance Ordinance Violation"
     ],
     "chargesJa": [
       "迷惑防止条例違反"
@@ -3492,17 +4604,49 @@
   },
   "2129743461935181836": {
     "chargesEn": [
-      "Harassment",
-      "Coercion"
+      "Coercion",
+      "Harassment"
     ],
     "chargesJa": [
-      "ハラスメント罪",
-      "強要罪"
+      "強要罪",
+      "ハラスメント罪"
     ],
     "crimeCategories": [
-      "harassment",
-      "assault"
+      "assault",
+      "harassment"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "強要罪",
+          "en": "Coercion"
+        },
+        {
+          "ja": "ハラスメント罪",
+          "en": "Harassment"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "強要罪",
+          "en": "Coercion"
+        },
+        {
+          "ja": "ハラスメント罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "assault",
+        "harassment"
+      ],
+      "cecilia_immergreen": [
+        "assault",
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129742572033876224": {
@@ -3587,14 +4731,38 @@
   },
   "2129681004617220576": {
     "chargesEn": [
-      "Attempted Murder"
+      "Attempted Murder",
+      "Attempted Murder Complicity"
     ],
     "chargesJa": [
-      "殺人未遂罪"
+      "殺人未遂罪",
+      "殺人未遂共犯罪"
     ],
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "殺人未遂罪",
+          "en": "Attempted Murder"
+        }
+      ],
+      "fuwamoco": [
+        {
+          "ja": "殺人未遂共犯罪",
+          "en": "Attempted Murder Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "assault"
+      ],
+      "fuwamoco": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129679794560266661": {
@@ -3683,17 +4851,39 @@
   },
   "2129670470895112580": {
     "chargesEn": [
-      "Theft",
+      "Underwear Theft",
       "Dereliction of Duty"
     ],
     "chargesJa": [
-      "窃盗罪",
+      "下着窃盗罪",
       "職務怠慢罪"
     ],
     "crimeCategories": [
       "theft",
-      "assault"
+      "other"
     ],
+    "chargesBySuspect": {
+      "takanashi_kiara": [
+        {
+          "ja": "下着窃盗罪",
+          "en": "Underwear Theft"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "職務怠慢罪",
+          "en": "Dereliction of Duty"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "takanashi_kiara": [
+        "theft"
+      ],
+      "oozora_subaru": [
+        "other"
+      ]
+    },
     "notAReport": false
   },
   "2129669944262427093": {
@@ -3713,10 +4903,12 @@
   },
   "2129669810133037524": {
     "chargesEn": [
-      "Theft"
+      "Theft",
+      "A holomem committing theft"
     ],
     "chargesJa": [
-      "窃盗罪"
+      "窃盗罪",
+      "ホロメンに窃盗罪"
     ],
     "crimeCategories": [
       "theft"
@@ -3766,10 +4958,10 @@
   },
   "2129619842214908205": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -3788,14 +4980,46 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "スタッフ虐待罪",
+          "en": "Staff Abuse"
+        },
+        {
+          "ja": "権力濫用罪",
+          "en": "Abuse of Authority"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "スタッフ虐待罪",
+          "en": "Staff Abuse"
+        },
+        {
+          "ja": "権力濫用罪",
+          "en": "Abuse of Authority"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "assault"
+      ],
+      "gigi_murin": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129618506148921648": {
     "chargesEn": [
+      "Coerced Fanservice",
       "Harassment",
       "Torture"
     ],
     "chargesJa": [
+      "不適切ファンサ強要罪",
       "ハラスメント罪",
       "拷問罪"
     ],
@@ -3803,6 +5027,32 @@
       "harassment",
       "assault"
     ],
+    "chargesBySuspect": {
+      "gigi_murin": [
+        {
+          "ja": "不適切ファンサ強要罪",
+          "en": "Coerced Fanservice"
+        },
+        {
+          "ja": "ハラスメント罪",
+          "en": "Harassment"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "拷問罪",
+          "en": "Torture"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "gigi_murin": [
+        "harassment"
+      ],
+      "cecilia_immergreen": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129618039918461119": {
@@ -3829,6 +5079,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "raora_panthera": [
+        {
+          "ja": "拉致監禁罪",
+          "en": "Kidnapping & Confinement"
+        }
+      ],
+      "elizabeth_rose_bloodflame": [
+        {
+          "ja": "共犯・黙認罪",
+          "en": "Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "raora_panthera": [
+        "assault"
+      ],
+      "elizabeth_rose_bloodflame": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129616140469211641": {
@@ -3922,6 +5194,36 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "拷問罪",
+          "en": "Torture"
+        },
+        {
+          "ja": "暴行罪",
+          "en": "Assault"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "拷問罪",
+          "en": "Torture"
+        },
+        {
+          "ja": "暴行罪",
+          "en": "Assault"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "assault"
+      ],
+      "gigi_murin": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2129612153439088795": {
@@ -3962,6 +5264,28 @@
     "crimeCategories": [
       "fraud"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "署名偽造罪",
+          "en": "Forgery"
+        }
+      ],
+      "elizabeth_rose_bloodflame": [
+        {
+          "ja": "黙認共犯罪",
+          "en": "Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "fraud"
+      ],
+      "elizabeth_rose_bloodflame": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2129606673316905223": {
@@ -3971,12 +5295,34 @@
     ],
     "chargesJa": [
       "逃亡企図罪",
-      "ガスライティング罪"
+      "悪徳弁護・ガスライティング罪"
     ],
     "crimeCategories": [
-      "fraud",
-      "chaos"
+      "chaos",
+      "fraud"
     ],
+    "chargesBySuspect": {
+      "koseki_bijou": [
+        {
+          "ja": "逃亡企図罪",
+          "en": "Evading Justice"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "悪徳弁護・ガスライティング罪",
+          "en": "Gaslighting"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "koseki_bijou": [
+        "chaos"
+      ],
+      "cecilia_immergreen": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2129606058863653366": {
@@ -4015,6 +5361,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "raora_panthera": [
+        {
+          "ja": "いじめ・ハラスメント罪",
+          "en": "Harassment"
+        }
+      ],
+      "takanashi_kiara": [
+        {
+          "ja": "いじめ・ハラスメント罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "raora_panthera": [
+        "harassment"
+      ],
+      "takanashi_kiara": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2129604972795011430": {
@@ -4046,7 +5414,7 @@
   },
   "2129604258765189567": {
     "chargesEn": [
-      "Assault",
+      "Torture",
       "Fraud"
     ],
     "chargesJa": [
@@ -4057,6 +5425,38 @@
       "assault",
       "fraud"
     ],
+    "chargesBySuspect": {
+      "cecilia_immergreen": [
+        {
+          "ja": "暴行・拷問罪",
+          "en": "Torture"
+        },
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "暴行・拷問罪",
+          "en": "Torture"
+        },
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "cecilia_immergreen": [
+        "assault",
+        "fraud"
+      ],
+      "gigi_murin": [
+        "assault",
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2129601295967297744": {
@@ -4109,10 +5509,10 @@
   },
   "2129580888849895883": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -4155,6 +5555,28 @@
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "仲間割れ罪",
+          "en": "Infighting"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "仲間割れ罪",
+          "en": "Infighting"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "chaos"
+      ],
+      "hyakuto_kyoko": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2129219344857239697": {
@@ -4167,6 +5589,28 @@
     "crimeCategories": [
       "fraud"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        }
+      ],
+      "mizumiya_su": [
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "fraud"
+      ],
+      "mizumiya_su": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2129205264268288428": {
@@ -4196,11 +5640,13 @@
   "2129171770062323993": {
     "chargesEn": [
       "Defamation",
-      "Attempted Murder"
+      "Attempted Murder",
+      "Defamation & attempted murder"
     ],
     "chargesJa": [
       "名誉毀損罪",
-      "殺人未遂罪"
+      "殺人未遂罪",
+      "名誉毀損罪&殺人未遂罪"
     ],
     "crimeCategories": [
       "fraud",
@@ -4380,6 +5826,37 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "sakura_miko": [
+        {
+          "ja": "猥褻カメレオン罪",
+          "en": "Public Indecency"
+        }
+      ],
+      "kureiji_ollie": [
+        {
+          "ja": "猥褻カメレオン罪",
+          "en": "Public Indecency"
+        }
+      ],
+      "airani_iofifteen": [
+        {
+          "ja": "猥褻カメレオン罪",
+          "en": "Public Indecency"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "sakura_miko": [
+        "harassment"
+      ],
+      "kureiji_ollie": [
+        "harassment"
+      ],
+      "airani_iofifteen": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2128278175713202369": {
@@ -4423,10 +5900,12 @@
   },
   "2128121691566195136": {
     "chargesEn": [
-      "Minecraft Murder"
+      "Minecraft Murder",
+      "Murder"
     ],
     "chargesJa": [
-      "マイクラ殺人罪"
+      "マイクラ殺人罪",
+      "●人罪"
     ],
     "crimeCategories": [
       "assault"
@@ -4472,11 +5951,13 @@
   "2127913224502976563": {
     "chargesEn": [
       "Forgetting Collab",
-      "Tardiness"
+      "Tardiness",
+      "Frieren Parody Crime"
     ],
     "chargesJa": [
       "約束すっぽかし罪",
-      "寝落ち・長風呂罪"
+      "寝落ち・長風呂罪",
+      "葬送のおかーレン罪"
     ],
     "crimeCategories": [
       "pon"
@@ -4493,6 +5974,28 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "momosuzu_nene": [
+        {
+          "ja": "カーンッンン罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "rindo_chihaya": [
+        {
+          "ja": "カーンッンン罪",
+          "en": "Lewd Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "momosuzu_nene": [
+        "harassment"
+      ],
+      "rindo_chihaya": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2127778378015207867": {
@@ -4555,6 +6058,36 @@
     "crimeCategories": [
       "fraud"
     ],
+    "chargesBySuspect": {
+      "oozora_subaru": [
+        {
+          "ja": "詐称企画罪",
+          "en": "Bait & Switch"
+        },
+        {
+          "ja": "ブランド破壊未遂罪",
+          "en": "Defamation"
+        }
+      ],
+      "nekomata_okayu": [
+        {
+          "ja": "詐称企画罪",
+          "en": "Bait & Switch"
+        },
+        {
+          "ja": "ブランド破壊未遂罪",
+          "en": "Defamation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "oozora_subaru": [
+        "fraud"
+      ],
+      "nekomata_okayu": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2127400360054759871": {
@@ -4631,11 +6164,43 @@
       "fraud",
       "harassment"
     ],
+    "chargesBySuspect": {
+      "natsuiro_matsuri": [
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        },
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "isaki_riona": [
+        {
+          "ja": "詐欺罪",
+          "en": "Fraud"
+        },
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "natsuiro_matsuri": [
+        "fraud",
+        "harassment"
+      ],
+      "isaki_riona": [
+        "fraud",
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2127189914530005281": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement"
     ],
     "chargesJa": [
       "月曜日煽り罪"
@@ -4699,10 +6264,10 @@
   },
   "2126884500676509743": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -4711,10 +6276,10 @@
   },
   "2126884406489170068": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -4735,10 +6300,10 @@
   },
   "2126841723951415648": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -4747,10 +6312,10 @@
   },
   "2126841552488325237": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -4777,8 +6342,8 @@
       "Lewd Broadcast"
     ],
     "chargesJa": [
-      "下ネタ教唆罪",
-      "セクハラ罪"
+      "セクハラ罪",
+      "下ネタ教唆罪"
     ],
     "crimeCategories": [
       "harassment"
@@ -4816,10 +6381,10 @@
   },
   "2126501364067193240": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Compiled Crime Dossier"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "大量余罪告発状"
     ],
     "crimeCategories": [
       "other"
@@ -4856,11 +6421,13 @@
   "2126317207349289205": {
     "chargesEn": [
       "Assault",
-      "Abuse of Authority"
+      "Abuse of Authority",
+      "Assault, Abuse of Authority"
     ],
     "chargesJa": [
       "暴行罪",
-      "職権乱用罪"
+      "職権乱用罪",
+      "暴行罪、職権乱用"
     ],
     "crimeCategories": [
       "assault"
@@ -4979,6 +6546,30 @@
       "theft",
       "pon"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "横領・賭博罪",
+          "en": "Gambling Embezzlement"
+        }
+      ],
+      "sakura_miko": [
+        {
+          "ja": "横領・賭博罪",
+          "en": "Gambling Embezzlement"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "theft",
+        "pon"
+      ],
+      "sakura_miko": [
+        "theft",
+        "pon"
+      ]
+    },
     "notAReport": false
   },
   "2125891388579696894": {
@@ -4997,10 +6588,12 @@
   },
   "2125873178153300038": {
     "chargesEn": [
-      "Intimidation"
+      "Intimidation",
+      "Pressuring Juniors"
     ],
     "chargesJa": [
-      "脅迫罪"
+      "脅迫罪",
+      "あそび★まわり隊の子に圧をかける"
     ],
     "crimeCategories": [
       "assault"
@@ -5063,11 +6656,13 @@
   "2125738552353042609": {
     "chargesEn": [
       "Trespassing",
-      "Theft"
+      "Theft",
+      "Illegal Dumping"
     ],
     "chargesJa": [
       "不法侵入・不退去罪",
-      "窃盗罪"
+      "窃盗罪",
+      "廃棄物処理法違反"
     ],
     "crimeCategories": [
       "chaos",
@@ -5089,10 +6684,12 @@
   },
   "2125619061828817293": {
     "chargesEn": [
-      "Assault"
+      "Assault",
+      "Assault and bodily injury"
     ],
     "chargesJa": [
-      "暴行・傷害罪"
+      "暴行・傷害罪",
+      "暴行、傷害罪"
     ],
     "crimeCategories": [
       "assault"
@@ -5125,10 +6722,10 @@
   },
   "2125535809277419563": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Suspect Arrest Referral"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "余罪容疑告発"
     ],
     "crimeCategories": [
       "other"
@@ -5149,16 +6746,38 @@
   },
   "2125530178818613496": {
     "chargesEn": [
-      "Theft",
-      "Instigating Theft"
+      "Instigating Theft",
+      "Theft"
     ],
     "chargesJa": [
-      "窃盗罪",
-      "窃盗教唆罪"
+      "窃盗教唆罪",
+      "窃盗罪"
     ],
     "crimeCategories": [
       "theft"
     ],
+    "chargesBySuspect": {
+      "usada_pekora": [
+        {
+          "ja": "窃盗教唆罪",
+          "en": "Instigating Theft"
+        }
+      ],
+      "kikirara_vivi": [
+        {
+          "ja": "窃盗罪",
+          "en": "Theft"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "usada_pekora": [
+        "theft"
+      ],
+      "kikirara_vivi": [
+        "theft"
+      ]
+    },
     "notAReport": false
   },
   "2125528966404690004": {
@@ -5321,16 +6940,46 @@
   },
   "2124854806540136764": {
     "chargesEn": [
-      "Theft",
-      "Making Mela Cry"
+      "Food Theft",
+      "Making Mela Cry",
+      "Theft Complicity"
     ],
     "chargesJa": [
-      "窃盗罪",
-      "後輩泣かせ罪"
+      "食料窃盗罪",
+      "後輩泣かせ罪",
+      "窃盗共犯罪"
     ],
     "crimeCategories": [
-      "theft"
+      "theft",
+      "harassment"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "食料窃盗罪",
+          "en": "Food Theft"
+        },
+        {
+          "ja": "後輩泣かせ罪",
+          "en": "Making Mela Cry"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "窃盗共犯罪",
+          "en": "Theft Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft",
+        "harassment"
+      ],
+      "hyakuto_kyoko": [
+        "theft"
+      ]
+    },
     "notAReport": false
   },
   "2124843783917547838": {
@@ -5355,6 +7004,28 @@
     "crimeCategories": [
       "assault"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "マイクラ殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "assault"
+      ],
+      "hyakuto_kyoko": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2124402256523284977": {
@@ -5383,17 +7054,58 @@
   },
   "2124371247714926696": {
     "chargesEn": [
-      "Murder",
-      "Theft"
+      "False Big-Sister Claim",
+      "Theft",
+      "Attempted Poisoning",
+      "Minecraft Murder"
     ],
     "chargesJa": [
-      "殺人・殺人未遂罪",
-      "窃盗罪"
+      "おねえさん虚偽罪",
+      "窃盗罪",
+      "フグ毒殺未遂罪",
+      "後輩殺人罪"
     ],
     "crimeCategories": [
-      "assault",
-      "theft"
+      "fraud",
+      "theft",
+      "assault"
     ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "おねえさん虚偽罪",
+          "en": "False Big-Sister Claim"
+        },
+        {
+          "ja": "窃盗罪",
+          "en": "Theft"
+        }
+      ],
+      "sakura_miko": [
+        {
+          "ja": "フグ毒殺未遂罪",
+          "en": "Attempted Poisoning"
+        }
+      ],
+      "mizumiya_su": [
+        {
+          "ja": "後輩殺人罪",
+          "en": "Minecraft Murder"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "fraud",
+        "theft"
+      ],
+      "sakura_miko": [
+        "assault"
+      ],
+      "mizumiya_su": [
+        "assault"
+      ]
+    },
     "notAReport": false
   },
   "2124337346409902330": {
@@ -5424,13 +7136,13 @@
   },
   "2124300838961361269": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bukky Repeat Offender"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキー常習犯告発"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -5507,6 +7219,28 @@
     "crimeCategories": [
       "fraud"
     ],
+    "chargesBySuspect": {
+      "oozora_subaru": [
+        {
+          "ja": "キャラ偽造罪",
+          "en": "Character Forgery"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "キャラ偽造罪",
+          "en": "Character Forgery"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "oozora_subaru": [
+        "fraud"
+      ],
+      "otonose_kanade": [
+        "fraud"
+      ]
+    },
     "notAReport": false
   },
   "2124089343140917514": {
@@ -5535,19 +7269,19 @@
   },
   "2124031948381471155": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Racetrack Misconduct"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "競馬場暴走罪"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
   "2124029923405013084": {
     "chargesEn": [
-      "Breaking Pasta"
+      "Pasta Breaking"
     ],
     "chargesJa": [
       "パスタ折り罪"
@@ -5559,25 +7293,25 @@
   },
   "2124020001955033451": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Scooter Theft"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "スクーター窃盗罪"
     ],
     "crimeCategories": [
-      "other"
+      "theft"
     ],
     "notAReport": false
   },
   "2124011419230421341": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bukky Repeat Offender"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキー常習犯告発"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -5696,10 +7430,10 @@
   },
   "2123901215583170735": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -5760,6 +7494,50 @@
     "crimeCategories": [
       "harassment"
     ],
+    "chargesBySuspect": {
+      "shirakami_fubuki": [
+        {
+          "ja": "カスハラ・肖像権侵害罪",
+          "en": "Harassment"
+        },
+        {
+          "ja": "卑猥発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "卑猥発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "ookami_mio": [
+        {
+          "ja": "卑猥発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ],
+      "sakura_miko": [
+        {
+          "ja": "卑猥発言罪",
+          "en": "Lewd Broadcast"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "shirakami_fubuki": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "harassment"
+      ],
+      "ookami_mio": [
+        "harassment"
+      ],
+      "sakura_miko": [
+        "harassment"
+      ]
+    },
     "notAReport": false
   },
   "2123823719969595693": {
@@ -5800,10 +7578,10 @@
   },
   "2123785823623716972": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -5812,13 +7590,13 @@
   },
   "2123785219782394208": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bukky Repeat Offender"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキー常習犯告発"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -5851,16 +7629,69 @@
   },
   "2123773196298301911": {
     "chargesEn": [
-      "Property Damage",
-      "Reckless Driving"
+      "Prison Break & Vandalism",
+      "Dam Destruction",
+      "Reckless Driving",
+      "Planet Destruction"
     ],
     "chargesJa": [
-      "器物損壊罪",
-      "速度違反"
+      "脱獄幇助・器物損壊罪",
+      "ダム破壊罪",
+      "速度違反罪",
+      "惑星破壊罪"
     ],
     "crimeCategories": [
       "chaos"
     ],
+    "chargesBySuspect": {
+      "tokino_sora": [
+        {
+          "ja": "脱獄幇助・器物損壊罪",
+          "en": "Prison Break & Vandalism"
+        }
+      ],
+      "roboco": [
+        {
+          "ja": "ダム破壊罪",
+          "en": "Dam Destruction"
+        }
+      ],
+      "shiranui_flare": [
+        {
+          "ja": "速度違反罪",
+          "en": "Reckless Driving"
+        }
+      ],
+      "rindo_chihaya": [
+        {
+          "ja": "速度違反罪",
+          "en": "Reckless Driving"
+        }
+      ],
+      "otonose_kanade": [
+        {
+          "ja": "惑星破壊罪",
+          "en": "Planet Destruction"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "tokino_sora": [
+        "chaos"
+      ],
+      "roboco": [
+        "chaos"
+      ],
+      "shiranui_flare": [
+        "chaos"
+      ],
+      "rindo_chihaya": [
+        "chaos"
+      ],
+      "otonose_kanade": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2123765067988758688": {
@@ -5877,22 +7708,47 @@
   },
   "2123764720561959253": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement",
+      "Bukky Gang Rampage"
     ],
     "chargesJa": [
-      "月曜日煽り罪"
+      "月曜日煽動罪",
+      "ブッキー集団暴走罪"
     ],
     "crimeCategories": [
-      "harassment"
+      "harassment",
+      "chaos"
     ],
+    "chargesBySuspect": {
+      "otonose_kanade": [
+        {
+          "ja": "月曜日煽動罪",
+          "en": "Monday Taunting Incitement"
+        }
+      ],
+      "shirakami_fubuki": [
+        {
+          "ja": "ブッキー集団暴走罪",
+          "en": "Bukky Gang Rampage"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "otonose_kanade": [
+        "harassment"
+      ],
+      "shirakami_fubuki": [
+        "chaos"
+      ]
+    },
     "notAReport": false
   },
   "2123764347029905798": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
@@ -5901,13 +7757,13 @@
   },
   "2123763042718826800": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Bukky Repeat Offender"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "ブッキー常習犯告発"
     ],
     "crimeCategories": [
-      "other"
+      "chaos"
     ],
     "notAReport": false
   },
@@ -5932,7 +7788,8 @@
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2130140294696108225": {
     "chargesEn": [
@@ -5946,18 +7803,42 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124795963264925707": {
     "chargesEn": [
       "Bathroom Bullying"
     ],
     "chargesJa": [
-      "トイレでのいじめ"
+      "トイレでのいじめ罪"
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "irys": [
+        {
+          "ja": "トイレでのいじめ罪",
+          "en": "Bathroom Bullying"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "トイレでのいじめ罪",
+          "en": "Bathroom Bullying"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "irys": [
+        "harassment"
+      ],
+      "gigi_murin": [
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2125413203265912978": {
     "chargesEn": [
@@ -5968,7 +7849,8 @@
     ],
     "crimeCategories": [
       "theft"
-    ]
+    ],
+    "notAReport": false
   },
   "2131454256150725101": {
     "chargesEn": [
@@ -5980,7 +7862,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124293853499052465": {
     "chargesEn": [
@@ -5992,7 +7875,8 @@
     "crimeCategories": [
       "harassment",
       "charm"
-    ]
+    ],
+    "notAReport": false
   },
   "2129943639245950980": {
     "chargesEn": [
@@ -6006,7 +7890,8 @@
     "crimeCategories": [
       "chaos",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124521913150296206": {
     "chargesEn": [
@@ -6018,7 +7903,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124486359389966483": {
     "chargesEn": [
@@ -6030,7 +7916,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124291881781928345": {
     "chargesEn": [
@@ -6041,7 +7928,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124225292957049322": {
     "chargesEn": [
@@ -6053,7 +7941,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124139637837074922": {
     "chargesEn": [
@@ -6065,18 +7954,22 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124124722808119516": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Assault",
+      "Basement Kidnapping"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "暴行罪",
+      "地下室誘拐罪"
     ],
     "crimeCategories": [
-      "other"
-    ]
+      "assault"
+    ],
+    "notAReport": false
   },
   "2124137224832970955": {
     "chargesEn": [
@@ -6088,7 +7981,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124104395952681457": {
     "chargesEn": [
@@ -6101,18 +7995,20 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124027758263341081": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124019732450042111": {
     "chargesEn": [
@@ -6123,7 +8019,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124043756638732473": {
     "chargesEn": [
@@ -6135,19 +8032,23 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123977415542088151": {
     "chargesEn": [
-      "Defamation & Slander"
+      "Defamation & Slander",
+      "Slander"
     ],
     "chargesJa": [
-      "名誉毀損・デマ流布"
+      "名誉毀損・デマ流布",
+      "Slander"
     ],
     "crimeCategories": [
       "fraud",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124008120842371331": {
     "chargesEn": [
@@ -6161,7 +8062,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123936627575959671": {
     "chargesEn": [
@@ -6172,7 +8074,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124019653207064903": {
     "chargesEn": [
@@ -6183,7 +8086,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123952800711540810": {
     "chargesEn": [
@@ -6197,7 +8101,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123951225204879745": {
     "chargesEn": [
@@ -6211,7 +8116,8 @@
     "crimeCategories": [
       "theft",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123876214775652527": {
     "chargesEn": [
@@ -6222,7 +8128,8 @@
     ],
     "crimeCategories": [
       "charm"
-    ]
+    ],
+    "notAReport": false
   },
   "2123859755563102503": {
     "chargesEn": [
@@ -6234,7 +8141,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123815763324830141": {
     "chargesEn": [
@@ -6246,7 +8154,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123779187660165459": {
     "chargesEn": [
@@ -6258,7 +8167,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123775188634669310": {
     "chargesEn": [
@@ -6270,7 +8180,8 @@
     "crimeCategories": [
       "harassment",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123775588959924729": {
     "chargesEn": [
@@ -6284,7 +8195,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123935825133994172": {
     "chargesEn": [
@@ -6292,13 +8204,14 @@
       "Basement Confinement"
     ],
     "chargesJa": [
-      "誘拐",
-      "地下室監禁"
+      "誘拐罪",
+      "地下室監禁罪"
     ],
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123770739442712953": {
     "chargesEn": [
@@ -6309,18 +8222,20 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123768004332630044": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2123769099008483388": {
     "chargesEn": [
@@ -6333,7 +8248,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123766186332811499": {
     "chargesEn": [
@@ -6345,7 +8261,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123757008931389595": {
     "chargesEn": [
@@ -6357,7 +8274,32 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "ookami_mio": [
+        {
+          "ja": "猥褻ラーメン罪",
+          "en": "Lewd Ramen Conduct"
+        }
+      ],
+      "shirakami_fubuki": [
+        {
+          "ja": "猥褻ラーメン罪",
+          "en": "Lewd Ramen Conduct"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ookami_mio": [
+        "harassment",
+        "chaos"
+      ],
+      "shirakami_fubuki": [
+        "harassment",
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2123764180214001980": {
     "chargesEn": [
@@ -6371,7 +8313,68 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "elizabeth_rose_bloodflame": [
+        {
+          "ja": "誘拐の共謀・隠蔽",
+          "en": "Kidnapping Collusion"
+        },
+        {
+          "ja": "通報者への脅迫",
+          "en": "Witness Intimidation"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "誘拐の共謀・隠蔽",
+          "en": "Kidnapping Collusion"
+        },
+        {
+          "ja": "通報者への脅迫",
+          "en": "Witness Intimidation"
+        }
+      ],
+      "cecilia_immergreen": [
+        {
+          "ja": "誘拐の共謀・隠蔽",
+          "en": "Kidnapping Collusion"
+        },
+        {
+          "ja": "通報者への脅迫",
+          "en": "Witness Intimidation"
+        }
+      ],
+      "raora_panthera": [
+        {
+          "ja": "誘拐の共謀・隠蔽",
+          "en": "Kidnapping Collusion"
+        },
+        {
+          "ja": "通報者への脅迫",
+          "en": "Witness Intimidation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "elizabeth_rose_bloodflame": [
+        "assault",
+        "harassment"
+      ],
+      "gigi_murin": [
+        "assault",
+        "harassment"
+      ],
+      "cecilia_immergreen": [
+        "assault",
+        "harassment"
+      ],
+      "raora_panthera": [
+        "assault",
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2123759424967934358": {
     "chargesEn": [
@@ -6383,7 +8386,32 @@
     "crimeCategories": [
       "fraud",
       "pon"
-    ]
+    ],
+    "chargesBySuspect": {
+      "inugami_korone": [
+        {
+          "ja": "名称詐称容疑",
+          "en": "False Squad Name Fraud"
+        }
+      ],
+      "takane_lui": [
+        {
+          "ja": "名称詐称容疑",
+          "en": "False Squad Name Fraud"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "inugami_korone": [
+        "fraud",
+        "pon"
+      ],
+      "takane_lui": [
+        "fraud",
+        "pon"
+      ]
+    },
+    "notAReport": false
   },
   "2123759362699305045": {
     "chargesEn": [
@@ -6395,7 +8423,8 @@
     "crimeCategories": [
       "assault",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124086302736076988": {
     "chargesEn": [
@@ -6409,7 +8438,8 @@
     "crimeCategories": [
       "assault",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123849015662133575": {
     "chargesEn": [
@@ -6420,16 +8450,17 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123766314913440091": {
     "chargesEn": [
       "Racetrack & Call-In Chaos",
-      "HoloDreams Voice Incident"
+      "HoloDreams Voice Misconduct"
     ],
     "chargesJa": [
-      "自認凸待ち・競馬場の件",
-      "ホロドリボイス関連の件"
+      "自認凸待ち・競馬場暴走罪",
+      "ホロドリボイス不正疑惑"
     ],
     "crimeCategories": [
       "chaos",
@@ -6438,14 +8469,14 @@
     "chargesBySuspect": {
       "shirakami_fubuki": [
         {
-          "ja": "自認凸待ち・競馬場の件",
+          "ja": "自認凸待ち・競馬場暴走罪",
           "en": "Racetrack & Call-In Chaos"
         }
       ],
       "otonose_kanade": [
         {
-          "ja": "ホロドリボイス関連の件",
-          "en": "HoloDreams Voice Incident"
+          "ja": "ホロドリボイス不正疑惑",
+          "en": "HoloDreams Voice Misconduct"
         }
       ]
     },
@@ -6456,7 +8487,8 @@
       "otonose_kanade": [
         "other"
       ]
-    }
+    },
+    "notAReport": false
   },
   "2124504098229870727": {
     "chargesEn": [
@@ -6468,7 +8500,8 @@
     "crimeCategories": [
       "assault",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124171892265463932": {
     "chargesEn": [
@@ -6479,29 +8512,32 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124144082754863581": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Suspect Arrest Referral"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "常習犯告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124109377384874142": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124104478156623941": {
     "chargesEn": [
@@ -6512,18 +8548,20 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124101122046455979": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Suspect Arrest Referral"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "問題行動告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124095434046218387": {
     "chargesEn": [
@@ -6534,7 +8572,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123955738712420636": {
     "chargesEn": [
@@ -6548,18 +8587,20 @@
     "crimeCategories": [
       "harassment",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123955371471757326": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2123921025285116134": {
     "chargesEn": [
@@ -6570,7 +8611,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123900406921384433": {
     "chargesEn": [
@@ -6582,18 +8624,20 @@
     "crimeCategories": [
       "assault",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123947438780322124": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124512160235835756": {
     "chargesEn": [
@@ -6605,7 +8649,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124437535095140512": {
     "chargesEn": [
@@ -6617,18 +8662,20 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124434713515630751": {
     "chargesEn": [
-      "Sexual Harassment"
+      "Harassment"
     ],
     "chargesJa": [
       "セクハラ行為罪"
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124396320190509329": {
     "chargesEn": [
@@ -6640,7 +8687,8 @@
     "crimeCategories": [
       "chaos",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124422342747238712": {
     "chargesEn": [
@@ -6652,7 +8700,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124434797556871273": {
     "chargesEn": [
@@ -6663,7 +8712,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124342381659271169": {
     "chargesEn": [
@@ -6675,7 +8725,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124340845013086433": {
     "chargesEn": [
@@ -6687,7 +8738,8 @@
     "crimeCategories": [
       "charm",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124064797465694422": {
     "chargesEn": [
@@ -6698,7 +8750,8 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2124270476046504174": {
     "chargesEn": [
@@ -6710,7 +8763,8 @@
     "crimeCategories": [
       "assault",
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2124053731495014497": {
     "chargesEn": [
@@ -6724,7 +8778,40 @@
     "crimeCategories": [
       "theft",
       "assault"
-    ]
+    ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "つまみ食い罪",
+          "en": "Food Sneaking"
+        },
+        {
+          "ja": "証人キル罪",
+          "en": "Witness Silencing"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "つまみ食い罪",
+          "en": "Food Sneaking"
+        },
+        {
+          "ja": "証人キル罪",
+          "en": "Witness Silencing"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft",
+        "assault"
+      ],
+      "hyakuto_kyoko": [
+        "theft",
+        "assault"
+      ]
+    },
+    "notAReport": false
   },
   "2123975012273242424": {
     "chargesEn": [
@@ -6736,7 +8823,32 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "yukihana_lamy": [
+        {
+          "ja": "アイドルライン破壊の下ネタ罪",
+          "en": "Idol Line Violation"
+        }
+      ],
+      "momosuzu_nene": [
+        {
+          "ja": "アイドルライン破壊の下ネタ罪",
+          "en": "Idol Line Violation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "yukihana_lamy": [
+        "chaos",
+        "harassment"
+      ],
+      "momosuzu_nene": [
+        "chaos",
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2123944998077153598": {
     "chargesEn": [
@@ -6747,7 +8859,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123933887558750293": {
     "chargesEn": [
@@ -6758,24 +8871,26 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123911961712976239": {
     "chargesEn": [
       "Disrespecting a Senior"
     ],
     "chargesJa": [
-      "大先輩呼び捨て・迷誉毀損"
+      "大先輩呼び捨て・名誉毀損"
     ],
     "crimeCategories": [
       "pon",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123920890140496380": {
     "chargesEn": [
       "False Big-Sister Claim",
-      "Serial PON Blunders"
+      "Serial PON Offenses"
     ],
     "chargesJa": [
       "おねえさん虚偽罪",
@@ -6784,29 +8899,63 @@
     "crimeCategories": [
       "fraud",
       "pon"
-    ]
+    ],
+    "notAReport": false
   },
   "2123932126190207210": {
     "chargesEn": [
-      "Sexual Harassment"
+      "Harassment"
     ],
     "chargesJa": [
       "セクハラ罪"
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "natsuiro_matsuri": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "momosuzu_nene": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ],
+      "oozora_subaru": [
+        {
+          "ja": "セクハラ罪",
+          "en": "Harassment"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "natsuiro_matsuri": [
+        "harassment"
+      ],
+      "momosuzu_nene": [
+        "harassment"
+      ],
+      "oozora_subaru": [
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2123798179477078180": {
     "chargesEn": [
-      "Sexual Harassment"
+      "Harassment"
     ],
     "chargesJa": [
       "セクハラ発言容疑"
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123792240397148170": {
     "chargesEn": [
@@ -6817,7 +8966,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123775534362759500": {
     "chargesEn": [
@@ -6828,7 +8978,30 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "houshou_marine": [
+        {
+          "ja": "尻晒し公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ],
+      "kikirara_vivi": [
+        {
+          "ja": "尻晒し公然わいせつ罪",
+          "en": "Public Indecency"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "houshou_marine": [
+        "harassment"
+      ],
+      "kikirara_vivi": [
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2123771720779927868": {
     "chargesEn": [
@@ -6839,7 +9012,30 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "chargesBySuspect": {
+      "momosuzu_nene": [
+        {
+          "ja": "わいせつ物陳列罪",
+          "en": "Obscene Display"
+        }
+      ],
+      "nekomata_okayu": [
+        {
+          "ja": "わいせつ物陳列罪",
+          "en": "Obscene Display"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "momosuzu_nene": [
+        "harassment"
+      ],
+      "nekomata_okayu": [
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2123758454343078381": {
     "chargesEn": [
@@ -6850,11 +9046,34 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "akai_haato": [
+        {
+          "ja": "パスタ折り罪",
+          "en": "Pasta Breaking"
+        }
+      ],
+      "ichijou_ririka": [
+        {
+          "ja": "パスタ折り罪",
+          "en": "Pasta Breaking"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "akai_haato": [
+        "chaos"
+      ],
+      "ichijou_ririka": [
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2123758096195694685": {
     "chargesEn": [
-      "Monday Taunting"
+      "Monday Taunting Incitement"
     ],
     "chargesJa": [
       "月曜煽り罪"
@@ -6862,7 +9081,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123757269255135475": {
     "chargesEn": [
@@ -6876,29 +9096,34 @@
     "crimeCategories": [
       "fraud",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123757800216252611": {
     "chargesEn": [
-      "Bust Size Fraud"
+      "Bust Size Fraud",
+      "Fraud"
     ],
     "chargesJa": [
-      "おっぱい詐欺罪"
+      "おっぱい詐欺罪",
+      "びっくらおっぱい詐欺罪"
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2123756448119193888": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Public Indecency"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "公然わいせつ罪"
     ],
     "crimeCategories": [
-      "other"
-    ]
+      "harassment"
+    ],
+    "notAReport": false
   },
   "2123754636712825163": {
     "chargesEn": [
@@ -6909,7 +9134,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123754627548258732": {
     "chargesEn": [
@@ -6923,7 +9149,8 @@
     "crimeCategories": [
       "fraud",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123753210490011827": {
     "chargesEn": [
@@ -6934,7 +9161,8 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2125987958356340858": {
     "chargesEn": [
@@ -6945,19 +9173,47 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2125201721706291433": {
     "chargesEn": [
-      "Mass Gold Bikini"
+      "Mass Gold Bikini",
+      "Gold Bikini Complicity"
     ],
     "chargesJa": [
-      "集団金ビキニ罪"
+      "集団金ビキニ罪",
+      "集団金ビキニ黙認罪"
     ],
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "nekomata_okayu": [
+        {
+          "ja": "集団金ビキニ罪",
+          "en": "Mass Gold Bikini"
+        }
+      ],
+      "hakos_baelz": [
+        {
+          "ja": "集団金ビキニ黙認罪",
+          "en": "Gold Bikini Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "nekomata_okayu": [
+        "harassment",
+        "chaos"
+      ],
+      "hakos_baelz": [
+        "harassment",
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2125084710414229828": {
     "chargesEn": [
@@ -6968,7 +9224,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124874991552565502": {
     "chargesEn": [
@@ -6980,7 +9237,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124689181318480379": {
     "chargesEn": [
@@ -6992,7 +9250,8 @@
     "crimeCategories": [
       "chaos",
       "pon"
-    ]
+    ],
+    "notAReport": false
   },
   "2124798656482250919": {
     "chargesEn": [
@@ -7003,7 +9262,30 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "inugami_korone": [
+        {
+          "ja": "大喜利・漫才サボり罪",
+          "en": "Slacking & Comedy Bits"
+        }
+      ],
+      "kikirara_vivi": [
+        {
+          "ja": "大喜利・漫才サボり罪",
+          "en": "Slacking & Comedy Bits"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "inugami_korone": [
+        "chaos"
+      ],
+      "kikirara_vivi": [
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2124278716423721370": {
     "chargesEn": [
@@ -7015,7 +9297,8 @@
     "crimeCategories": [
       "assault",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124668232351273017": {
     "chargesEn": [
@@ -7027,7 +9310,8 @@
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2128990921111056722": {
     "chargesEn": [
@@ -7038,7 +9322,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2124169172108337308": {
     "chargesEn": [
@@ -7051,7 +9336,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123951767448887341": {
     "chargesEn": [
@@ -7062,7 +9348,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124131844207903135": {
     "chargesEn": [
@@ -7070,13 +9357,41 @@
       "False Accusation"
     ],
     "chargesJa": [
-      "食料窃盗",
-      "虚偽告発"
+      "食料窃盗罪",
+      "虚偽告発罪"
     ],
     "crimeCategories": [
       "theft",
       "fraud"
-    ]
+    ],
+    "chargesBySuspect": {
+      "suzuna_tsuzuri": [
+        {
+          "ja": "食料窃盗罪",
+          "en": "Food Theft"
+        },
+        {
+          "ja": "虚偽告発罪",
+          "en": "False Accusation"
+        }
+      ],
+      "hyakuto_kyoko": [
+        {
+          "ja": "虚偽告発罪",
+          "en": "False Accusation"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "suzuna_tsuzuri": [
+        "theft",
+        "fraud"
+      ],
+      "hyakuto_kyoko": [
+        "fraud"
+      ]
+    },
+    "notAReport": false
   },
   "2123954572821487951": {
     "chargesEn": [
@@ -7087,7 +9402,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123905151421526322": {
     "chargesEn": [
@@ -7099,7 +9415,8 @@
     "crimeCategories": [
       "pon",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2126815148837102058": {
     "chargesEn": [
@@ -7113,7 +9430,8 @@
     "crimeCategories": [
       "theft",
       "charm"
-    ]
+    ],
+    "notAReport": false
   },
   "2123984135148720208": {
     "chargesEn": [
@@ -7124,7 +9442,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123788469466022020": {
     "chargesEn": [
@@ -7138,7 +9457,8 @@
     "crimeCategories": [
       "charm",
       "theft"
-    ]
+    ],
+    "notAReport": false
   },
   "2124233666607865884": {
     "chargesEn": [
@@ -7182,19 +9502,46 @@
       "hyakuto_kyoko": [
         "assault"
       ]
-    }
+    },
+    "notAReport": false
   },
   "2123880434023199100": {
     "chargesEn": [
-      "4545 Incident"
+      "Lewd 4545 Broadcast",
+      "Lewd Broadcast Complicity"
     ],
     "chargesJa": [
-      "4545事件"
+      "4545わいせつ発言罪",
+      "4545わいせつ共犯罪"
     ],
     "crimeCategories": [
       "harassment",
       "pon"
-    ]
+    ],
+    "chargesBySuspect": {
+      "koseki_bijou": [
+        {
+          "ja": "4545わいせつ発言罪",
+          "en": "Lewd 4545 Broadcast"
+        }
+      ],
+      "gigi_murin": [
+        {
+          "ja": "4545わいせつ共犯罪",
+          "en": "Lewd Broadcast Complicity"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "koseki_bijou": [
+        "harassment",
+        "pon"
+      ],
+      "gigi_murin": [
+        "harassment"
+      ]
+    },
+    "notAReport": false
   },
   "2124126666070888704": {
     "chargesEn": [
@@ -7207,7 +9554,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123884785039036481": {
     "chargesEn": [
@@ -7218,63 +9566,74 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123759786110198022": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2124008821710631356": {
     "chargesEn": [
-      "Unairable Incident"
+      "Unairable Stream Conduct"
     ],
     "chargesJa": [
-      "放送不可レベルのやらかし"
+      "放送不可レベルのわいせつ罪"
     ],
     "crimeCategories": [
-      "chaos"
-    ]
+      "chaos",
+      "harassment"
+    ],
+    "notAReport": false
   },
   "2125034154568143244": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Suspect Arrest Referral"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "指名手配告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2123760112842219851": {
     "chargesEn": [
-      "Unspecified Offense"
+      "Contraband Clip Evidence"
     ],
     "chargesJa": [
-      "詳細不明の容疑"
+      "クリップ証拠告発"
     ],
     "crimeCategories": [
       "other"
-    ]
+    ],
+    "notAReport": false
   },
   "2123978893522833520": {
     "chargesEn": [
-      "Kidnapping & Confinement",
+      "Clone Kidnapping",
+      "Attempted Live Burial",
+      "Assault & Confinement",
       "Failure to Supervise"
     ],
     "chargesJa": [
-      "拉致監禁・生き埋め未遂",
+      "クローン拉致（常習）",
+      "生き埋め未遂",
+      "暴行・不法監禁",
       "監督不行き届き"
     ],
     "crimeCategories": [
       "assault",
+      "chaos",
       "other"
     ],
     "chargesBySuspect": {
@@ -7317,7 +9676,8 @@
       "elizabeth_rose_bloodflame": [
         "other"
       ]
-    }
+    },
+    "notAReport": false
   },
   "2123859672922984552": {
     "chargesEn": [
@@ -7328,7 +9688,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124179690563027454": {
     "chargesEn": [
@@ -7341,7 +9702,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124324660984868877": {
     "chargesEn": [
@@ -7354,7 +9716,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2123973982378692732": {
     "chargesEn": [
@@ -7365,7 +9728,8 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2123815528129233396": {
     "chargesEn": [
@@ -7377,7 +9741,8 @@
     "crimeCategories": [
       "pon",
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2124034908163375118": {
     "chargesEn": [
@@ -7388,7 +9753,8 @@
     ],
     "crimeCategories": [
       "pon"
-    ]
+    ],
+    "notAReport": false
   },
   "2124067180459467075": {
     "chargesEn": [
@@ -7402,7 +9768,8 @@
     "crimeCategories": [
       "chaos",
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123778640370712802": {
     "chargesEn": [
@@ -7413,19 +9780,45 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2123926243813060923": {
     "chargesEn": [
-      "Suspicious On-Stream Acts"
+      "Lewd On-Stream Acts"
     ],
     "chargesJa": [
-      "配信で何してる？罪"
+      "わいせつ配信行為罪"
     ],
     "crimeCategories": [
       "harassment",
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "laplus_darknesss": [
+        {
+          "ja": "わいせつ配信行為罪",
+          "en": "Lewd On-Stream Acts"
+        }
+      ],
+      "nekomata_okayu": [
+        {
+          "ja": "わいせつ配信行為罪",
+          "en": "Lewd On-Stream Acts"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "laplus_darknesss": [
+        "harassment",
+        "chaos"
+      ],
+      "nekomata_okayu": [
+        "harassment",
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2123784587574976800": {
     "chargesEn": [
@@ -7437,7 +9830,8 @@
     "crimeCategories": [
       "chaos",
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124025202719776882": {
     "chargesEn": [
@@ -7448,7 +9842,8 @@
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "notAReport": false
   },
   "2123767010744295795": {
     "chargesEn": [
@@ -7459,7 +9854,8 @@
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   },
   "2124085246245437699": {
     "chargesEn": [
@@ -7470,7 +9866,8 @@
     ],
     "crimeCategories": [
       "harassment"
-    ]
+    ],
+    "notAReport": false
   },
   "2123816835602841855": {
     "chargesEn": [
@@ -7481,31 +9878,83 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "chargesBySuspect": {
+      "sakura_miko": [
+        {
+          "ja": "確率不正罪",
+          "en": "Gacha Odds Rigging"
+        }
+      ],
+      "takane_lui": [
+        {
+          "ja": "確率不正罪",
+          "en": "Gacha Odds Rigging"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "sakura_miko": [
+        "fraud"
+      ],
+      "takane_lui": [
+        "fraud"
+      ]
+    },
+    "notAReport": false
   },
   "2123771251164602841": {
     "chargesEn": [
-      "Pasta Manslaughter"
+      "Pasta Breaking"
     ],
     "chargesJa": [
-      "パスタ致死罪"
+      "パスタ折り罪"
     ],
     "crimeCategories": [
       "chaos"
-    ]
+    ],
+    "chargesBySuspect": {
+      "ichijou_ririka": [
+        {
+          "ja": "パスタ折り罪",
+          "en": "Pasta Breaking"
+        }
+      ],
+      "akai_haato": [
+        {
+          "ja": "パスタ折り罪",
+          "en": "Pasta Breaking"
+        }
+      ]
+    },
+    "crimeCategoriesBySuspect": {
+      "ichijou_ririka": [
+        "chaos"
+      ],
+      "akai_haato": [
+        "chaos"
+      ]
+    },
+    "notAReport": false
   },
   "2123791559737135192": {
     "chargesEn": [
       "Gacha Voice Fraud",
-      "Kidnapping & Assault"
+      "Unlawful Confinement",
+      "Intimidation & Murder",
+      "Multiple Offenses"
     ],
     "chargesJa": [
       "ガチャボイス詐欺罪",
-      "拉致監禁・殺害容疑"
+      "拉致監禁容疑",
+      "脅迫・殺害容疑",
+      "多数の犯罪行為"
     ],
     "crimeCategories": [
       "fraud",
-      "assault"
+      "assault",
+      "harassment",
+      "chaos"
     ],
     "chargesBySuspect": {
       "otonose_kanade": [
@@ -7547,7 +9996,8 @@
       "shirakami_fubuki": [
         "chaos"
       ]
-    }
+    },
+    "notAReport": false
   },
   "2123954401127920066": {
     "chargesEn": [
@@ -7558,17 +10008,19 @@
     ],
     "crimeCategories": [
       "fraud"
-    ]
+    ],
+    "notAReport": false
   },
   "2124154602409034046": {
     "chargesEn": [
-      "Minecraft Murder Spree"
+      "Minecraft Murder"
     ],
     "chargesJa": [
-      "殺人罪"
+      "マイクラ殺人罪"
     ],
     "crimeCategories": [
       "assault"
-    ]
+    ],
+    "notAReport": false
   }
 }
