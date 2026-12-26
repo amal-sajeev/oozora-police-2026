@@ -331,8 +331,20 @@ export function categoryName(cat, lang) {
   return lang === "ja" ? cat.labelJa : cat.labelEn;
 }
 
-export function pickCharges(obj, lang) {
+export function pickCharges(obj, lang, suspectId = null) {
   if (!obj) return [];
+  if (suspectId) {
+    const bySusp = obj.chargesBySuspect?.[suspectId];
+    if (Array.isArray(bySusp) && bySusp.length > 0) {
+      return bySusp
+        .map((pair) => (lang === "ja" ? pair.ja || pair.en : pair.en || pair.ja))
+        .filter(Boolean);
+    }
+    // For multi-suspect reports without per-suspect mapping yet, never leak another suspect's charges
+    if (Array.isArray(obj.suspects) && obj.suspects.length > 1) {
+      return [];
+    }
+  }
   if (lang === "ja") return obj.charges || [];
   if (obj.chargesEn && obj.chargesEn.length > 0) return obj.chargesEn;
   return [];

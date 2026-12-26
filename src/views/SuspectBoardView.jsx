@@ -139,7 +139,7 @@ export function SuspectBoardView({
     if (!activeSuspect) return [];
     const map = new Map();
     for (const r of suspectReports) {
-      const rCharges = pickCharges(r, lang);
+      const rCharges = pickCharges(r, lang, activeSuspect.id);
       for (const lbl of rCharges) {
         if (!lbl) continue;
         if (!map.has(lbl)) map.set(lbl, { label: lbl, reportIds: new Set() });
@@ -451,7 +451,7 @@ export function SuspectBoardView({
             <div className="op-case-stack-list">
               {displayedReports.map((r) => {
                 const ev = evidenceByReportId.get(r.id);
-                const rCharges = pickCharges(r, lang);
+                const rCharges = pickCharges(r, lang, activeSuspect.id);
                 const rBody = pickReportText(r, lang).replace(/\s+/g, " ").trim();
                 return (
                   <div
